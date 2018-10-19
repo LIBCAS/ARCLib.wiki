@@ -1,0 +1,44 @@
+This page describes the organization of data in ARCLib so that the administrator can explore and debug the data. Moreover, it describes the debugging process of a running instance of ARCLib.
+
+# Organization of data
+## Transfer area
+- transfer area is by default mapped to the `fileStorage` folder located at the root of the project, the folder path is configurable in `application.yml` (it can be mapped to an external storage as `NFS` or `SFTP`)
+- every producer has its own folder in transfer area
+- producer adds SIP packages to be ingested into his folder or to subfolders of this folder
+- SIP packages are stored in the format: **packageName.zip** + **packageName.sums**, the file extensions **.zip** a **.sums** are compulsory
+- the name of the root folder contained in the zipped file has the same name as the zipped file (without the `.zip` file extension)
+- encoding of **packageName.sums** is UTF-8
+- file content of **packageName.sums** respects the format:
+    **{FIXITY TYPE}** **{FIXITY VALUE}**, fixity type is one of: `MD5, Crc32, Sha512`, e.g. _MD5 8501E49E4A2A5FA4BD1843E674C1B1D5_
+- if the parameter `deleteSipFromTransferArea` in `application.yml` is set to true, SIP packages are deleted after the successfull finish of ingest workflow process
+
+## Workspace
+
+- workspace is by default mapped to `workspace` folder located at the root of the project (created automatically if it does not exits), path to the folder is configurable in `application.yml`
+- every ingest workflow has its own folder in Workspace with the name same as the XML id, e.g. `ARCLIB_000000004`
+- this folder contains the `.zip` file with the SIP content and the unpacked SIP content represented by a folder with the same name as the name of the `.zip` file
+- after the ingest workflow has finished, the folder belonging ingest workflow is deleted
+
+## Quarantine
+- quarantine folder is by default mapped to `quarantine` folder located in the Workspace folder (created automatically if it does not exits), the folder path is configurable in `application.yml`
+- in the moment when SIP is moved to quarantine, a folder is created in the quarantine folder with the name same as the XML ID (e.g. `ARCLIB_000000004`) and both the `.zip` file with SIP content as well as the unzipped SIP content is moved to this folder
+
+## Debug archival storage
+- place to which the SIP packages are stored instead of the real Archival storage when the debugging mode is activated
+- represented by a folder named `arcStorageData` located in Workspace
+
+## Lists of indexed attributes of ARClibXml
+The indexation of ARCLibXml is defined in the file `resources/index/arclibXmlDefinition.csv`
+
+Its content is identical with the document: https://docs.google.com/spreadsheets/d/1OR_NyrTfajZo5emu4PV2c0-pA3D6s2E6lcyx2cJXzLU/edit
+
+# Debugging
+Debugging the Arclib running as a system service with name `arclib`:
+1.  `sudo systemctl status arclib`
+
+2.  `journalctl -u arclib --since "2018-01-24 23:25:50" --no-pager`, replace 2018-01-24 23:25:50 with a date in the format `YYYY-MM-DD HH:MM:SS`
+
+Accessing the debugging version of Archival storage running at `/arclib/debug`:
+1.  **exportAip**: `/aip/export/{aipId}` - exports AIP
+2.  **exportXml**:`/aip/export/{aipId}/xml` - exports the latest or the specified version of ARCLibXml
+3.  **forget**: `/{batchId}/forget` - deletes batch and all its respective ingest workflows, applicable only for batches processed using a producer profile in the **debugging mode**, accessible for user with `Roles.ADMIN, Roles.SUPER_ADMIN and Roles.ARCHIVIST`
