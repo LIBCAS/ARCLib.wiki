@@ -74,3 +74,10 @@ create database arclib owner arclib;
 sudo cp /home/{name of user}/{file name of jar} /opt/arclib/arclib.jar
 sudo systemctl start arclib
 ```
+During startup the system performs the following actions:
+- control whether the transfer areas for all producers are available
+- schedulling of the automatic updates of format library using PRONOM sever
+- clean up of the workspace (only in the staging mode)
+- clean up of the database and index and initialization with test data (only in the staging mode)
+
+System has started up properly if the console states `Started Initializer in XYZ seconds`.
