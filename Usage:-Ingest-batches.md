@@ -22,9 +22,8 @@ the batch can be resumed again
 have either successfully or unsuccessfully finished
 
 - **Canceled** – execution of batch has been canceled on request of
-
-the user or because of multiple failures of SIP ingest workﬂows, batch is canceled automatically in the moment when more
-than half of SIPs belonging the batch have fnished with failure, the batch cannot be resumed again
+the user or because of multiple failures of SIP ingest workﬂows, batch is canceled automatically in the moment when more 
+than half of SIPs belonging the batch have finished with failure and there is a SIP package to be processed, the batch cannot be resumed again
 
 ![](https://github.com/LIBCAS/ARCLib/blob/master/wiki/img/Batch_state_diagram.svg)
 
