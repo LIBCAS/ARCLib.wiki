@@ -91,7 +91,7 @@ This table describes the detailed mapping of generated values to the elements of
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:linkingEventIdentifier/<br>premis:linkingEventIdentifierValue | one of: `ingestion_event`, `validation_event`, `quarantine_event`, `message_digest_calculation_event`, `metadata_extraction_event`, `fixity_check_event`, `format_check_event`, `format_identifiation_event`, `virus_check_event`, `metadata_modification_event` |
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:formatRegistryKey | `x-fmt/263` |
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:formatRegistryName | `PRONOM` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:creatingApplicationName| `DROID format identifier` |
+|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:creatingApplicationName| `DROID format identification tool` |
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:creatingApplicationVersion| application version, e.g. DROID: version: 6.4, Signature files: 1. Type: Container Version: 20171130 File name: container-signature-20171130.xml 2. Type: Binary Version: 93 File name: DROID_SignatureFile_V93.xml |
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:dateCreatedByApplication | date of identification, e.g. `2018-07-30` |
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:fileCount| count of files with the format |
@@ -119,10 +119,8 @@ This table describes the detailed mapping of generated values to the elements of
 | /METS:mets/METS:structMap/@ID | `Physical_Structure` |
 | /METS:mets/METS:structMap/@TYPE | `PHYSICAL` |
 | /METS:mets/METS:structMap/METS:div/@TYPE | `Archival Information Package` |
-| /METS:mets/METS:structMap/METS:div/METS:div/@TYPE | `directory` |
 | /METS:mets/METS:structMap/*{METS:div}/METS:div/@LABEL | path to the directory |
 | /METS:mets/METS:structMap/*{METS:div}/METS:fptr/@FILEID | id of the object, e.g. `obj-021` |
-
 
 ### Archival storage
 This task stores AIP to archival storage. The archival storage is accessed using *REST interface* and depending on the level of versioning of SIP it is differentiated between calling the endpoint for *XML update* and the endpoint for *storing of AIP*. In case of the *debugging mode* set to `active`, an internal *debugging version of archival storage* is used instead of the real archival storage. The Workflow definition file specifies a *failed job retry time cycle* on this task to ensure that ARCLib repeatedly tries to store the AIP package to archival storage. This handles the temporary break downs of the connection to Archival storage. The retry time cycle is specified in the format `R5/PT1M` where the part before slash denotes the number of retry times and the parts after slash states the time to wait between the retries.
