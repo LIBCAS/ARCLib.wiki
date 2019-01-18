@@ -7,8 +7,7 @@ Ingest routines are the second way to ingest SIPs next to the direct ingestion o
 | -------- | -------- |
 | **Name** | name of the ingest routine|
 | **Producer profile** | producer profile to be used in the ingest process |
-| **CRON expression** | CRON expression specifying when the batch ingestion should be triggered, expression must consist of six fields: http://www.quartz-scheduler.org/documentation/quartz-2.x/tutorials/crontrigger.html		
-25		 |
+| **CRON expression** | CRON expression specifying when the batch ingestion should be triggered, expression must consist of six fields: http://www.quartz-scheduler.org/documentation/quartz-2.x/tutorials/crontrigger.html |
 | **Active** | boolean value, if it is set to true, the ingest routine is activated, otherwise deactivated |
 | **Workflow configuration** | JSON configuration of the ingest workflow |
 | **Tranfsfer area path** | file path to a folder which the ingest routine will be scanning for an occurence of new data to be ingested, this path is relative to the path of the transfera area of the producer |
