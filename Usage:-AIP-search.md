@@ -25,7 +25,7 @@ For reseting the formular and the list of results click the button **Reset** at 
 ## Actions
 | Action | Description|
 | -------- | -------- |
-| **Save search query** | User clicks on Save button and saves search query that can be later retrieved on page `Search queries` |
+| **Save search query** | User fills the query name and clicks on Save button and saves search query that can be later retrieved on page `Search queries` |
 |**Perform search** | User clisks on *Send* button and performs new search based on the query |
 
 After hitting the *Send* button a list of AIPs found is shown at the botton of the page. The results are organized in a table consitings of four columns:
@@ -45,4 +45,5 @@ Each line represents a single ARCLib Xml. After clicking on one of the search re
 | **Edit** |  User clicks on the *Edit* button in the AIP detail to start editation of XML. The action is available only for that ARCLib Xml of AIP that has the latest xml version and latest physical verison. Accessible only for users with ROLE_EDITOR and ROLE_SUPER_ADMIN. See page *Editation of arclib xml* for further information. |
 | **Remove AIP** | User clicks on the *Remove* aip button in the AIP detail. Removing performs a logical deletion of a package. A logicaly deleted package can be renewed again. Available only for packages with state PERSITED. Accessible for users with ROLE_ARCHIVIST, ROLE_ADMIN and ROLE_SUPER_ADMIN. |
 | **Renew AIP** |  User clisks on the *Renew aip* button in the AIP detail. Available only for package with state REMOVED. Accessible for users with ROLE_ARCHIVIST, ROLE_ADMIN and ROLE_SUPER_ADMIN. |
-| **Delete AIP** | User clicks on the *Delete aip* button in the AIP detail. Deletion creates a deletion request that has to be confirmed by two other users. Available only for packages with state PERSITED or REMOVED. Accessible for users with ROLE_ARCHIVIST, ROLE_ADMIN and ROLE_SUPER_ADMIN. | 
+| **Delete AIP** | User clicks on the *Delete aip* button in the AIP detail. Deletion creates a deletion request that has to be confirmed by two other users. Available only for packages with state PERSITED or REMOVED. Accessible for users with ROLE_ARCHIVIST, ROLE_ADMIN and ROLE_SUPER_ADMIN. |
+| **Test on Storage** | User clicks on the *Test on storage* select box in the AIP detail and chose the logical storage. The object is looked up at the selected storage and its checksum is verified. Result of the verification is displayed to the user in a popup window. |
