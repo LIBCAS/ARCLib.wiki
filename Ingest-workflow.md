@@ -149,12 +149,12 @@ Each of these tasks is optional (although it is not ensured that the resulting A
 ### Fixity generator
 This task generates three types of fixity for the whole SIP (.zip archive with the SIP content) using algorithms `MD5`, `Sha512` and `Crc32`. The result is written in ARCLibXml to the `premis:objectCharacteristics` element of `premis:object` and the respective event is recorded in the `premis:event` of type `message digest calculation`.
 
-###  Format identifier
+###  Format identification tool
 This task performs the format analysis of files in SIP. For every file of SIP it uniquely determines a single file format.  The result is writen in ARClibXml to the element `ARCLIB:formats` as the **aggregated formats** and the tool used in the identification is written as `premis:agent` (*tool name*, *tool version*). The version in case of `DROID` contains also the signature files. Moreover, the associated events are written as `premis:events`. This includes the event of a successful identification and also the events when the identification tool failed to uniquely determine the format.
 
 In some cases the identification tool identifies a file with multiple formats. It is possible to resolve the format ambiguity with the predefined values specified in *Workflow config*. If the predefined values helped to resolve the ambiguity, the config used is written to respective `premis:event` created specially for the ambiguity problem. If there are any files that are unable to be determied by the config, an new incident is created that contains information about the problematic files. After that Arclib waits for the user to provide a new config that manually resolves the format conflic.
 
-The type of format identifier is intialized based on the Workflow config. Currently there is only single format identification tool: `DROID`.
+The type of format identification tool is intialized based on the Workflow config. Currently there is only single format identification tool: `DROID`.
 
 Format identification with **DROID** consists of these stages:
 1. **run profile**: DROID is passed with variables to perform recursive search `-R`, to create profile from SIP `-a` and `-p` to save result to the specified file
@@ -201,19 +201,19 @@ The ingest workflow process is able to be configured with the provided JSON conf
 
 Sample JSON config (contains all possible configuration parameters):
 ```
-{"fixityCheck": { "continueOnMissingFiles": true, "continueOnUnsupportedChecksumType": true, "continueOnInvalidChecksums": true },"antivirus":{"type":"CLAMAV","cmd":["clamscan","-r"],"infectedSipAction":"QUARANTINE"}, "format_identifier":{"type":"DROID","parsed_column": "PUID", "paths_to_formats":[ {\"file_path\":\"this/is/a/filepath\", \"format\":\"fmt/101\"}, {\"file_path\":\"this/is/another/filepath\", \"format\":\"fmt/993\"} ]}}
+{"fixityCheck": { "continueOnMissingFiles": true, "continueOnUnsupportedChecksumType": true, "continueOnInvalidChecksums": true },"antivirus":{"type":"CLAMAV","cmd":["clamscan","-r"],"infectedSipAction":"QUARANTINE"}, "formatIdentification":{"type":"DROID","parsedColumn": "PUID", "pathsAndFormats":[ {\"filePath\":\"this/is/a/filepath\", \"format\":\"fmt/101\"}, {\"filePath\":\"this/is/another/filepath\", \"format\":\"fmt/993\"} ]}}
 ```
 
-Currently there are three tasks there are configurable by workflow config: *Format identifier*, *Fixity checker* and *Antivirus*.
+Currently there are three tasks there are configurable by workflow config: *Format identification tool*, *Fixity checker* and *Antivirus*.
 
-## Format identifier
+## Format identification tool
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|
-| `/format_identifier/type` | format identifier type | currently only one supported type: `DROID` |
-| `/format_identifier/parsed_column` | column parsed from the CSV file with results of the identification created by DROID | one of the values specified in `cz.cas.lib.arclib.service.formatidentifier.droid.CsvResultColumn` |
-| `/format_identifier/paths_and_formats`| file paths to files and respective predefined formats | - |
-| `/format_identifier/paths_and_formats/file_path` | regex specifying file paths to files | e.g. this/is/a/filepath |
-| `/format_identifier/paths_and_formats/format`| PUID of the predefined format | e.g. fmt/993 |
+| `/formatIdentification/type` | type of format identification tool| currently only one supported type: `DROID` |
+| `/formatIdentification/parsedColumn` | column parsed from the CSV file with results of the identification created by DROID | one of the values specified in `cz.cas.lib.arclib.service.formatIdentification.droid.CsvResultColumn` |
+| `/formatIdentification/pathsAndFormats`| file paths to files and respective predefined formats | - |
+| `/formatIdentification/pathsAndFormats/filePath` | regex specifying file paths to files | e.g. this/is/a/filepath |
+| `/formatIdentification/pathsAndFormats/format`| PUID of the predefined format | e.g. fmt/993 |
 
 ## Fixity checker
 | JSON path | Description | Supported values |
@@ -226,7 +226,8 @@ Currently there are three tasks there are configurable by workflow config: *Form
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|
 | `/antivirus/infectedSipAction`| action to perform if an infected file is found | one of `QUARANTINE`, `IGNORE`, `CANCEL` |
-|`/antivirus/cmd` | type of antivirus tool | currently only single one: `CLAMAV`|
+| `/antivirus/type` | type of antivirus tool | currently only single one: `CLAMAV`|
+| `/antivirus/cmd` | antivirus executable, with full path if not in $PATH variable, with switches |
 
 # Error handling
 There the following types of exceptions:
