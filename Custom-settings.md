@@ -56,7 +56,16 @@
 
 **security.ldap**
 
-- server: `ldap://10.132.0.2:32670`
+- enabled: `true`
+- server: `ldap://x.x.x.x:port`
+- startTls: `true` - whether the starttls encription is used
+- bind.dn: `cn=systemAccountUsername,dc=libj,dc=cas,dc=cz` - dn used by arclib system to search through the LDAP server for users when they logs in
+- bind.pwd: `systemAccountPassword`
+- user.type: `filter`
+- user.search-base: `ou=users,ou=Archive,o=KNAV,dc=libj,dc=cas,dc=cz` - where to search for users of the ARCLib system
+- user.filter: `(cn={0})` - attribute of the ldap entry which is used as a short username of the user's dn
+
+Example: User logs in with username *bob*. ARCLib system logs in to the LDAP server with system account and searches at `ou=users,ou=Archive,o=KNAV,dc=libj,dc=cas,dc=cz` for an entry with `cn`=*bob*. Full bob's LDAP dn is: *cn=bob,ou=users,ou=Archive,o=KNAV,dc=libj,dc=cas,dc=cz*
 
 ### Paths to folders
 **arclib.path**
