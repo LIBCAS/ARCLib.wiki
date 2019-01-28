@@ -26,3 +26,19 @@
 | **ROLE\_EDITOR** | updates metadata of AIP |
 | **ROLE\_DELETION\_ACKNOWLEDGE** | acknowledges deletion of AIP packages |
 | **ROLE\_JOB** | receives notifications about scheduled job results |
+
+## Adding new user
+
+New ARCLib user can be added in two ways:
+
+Login first:
+1) Responsible person creates LDAP account on a LDAP server connected to ARCLib*
+2) User logs in (with the username/password obtained from LDAP admin) and see an information that he/she has to wait for ARCLib admin to assign him/her with permissions
+3) ARCLib user with SUPERADMIN role find user in the ARCLib GUI and assign him/her with roles
+
+Create user first:
+1) (or 2.) ARCLib user with SUPERADMIN role (admin) creates new user in the User section of ARCLib GUI. Admin can also assign roles to the created user straight away. The username filled when creating the user must match the username/id under which the user is looked up in the LDAP (see LDAP section of application.yml file: https://github.com/LIBCAS/ARCLib/wiki/Custom-settings).
+2) (or 1.) Responsible person creates LDAP account on LDAP server connected to ARCLib*
+3) User logs in
+
+*The domain name must match the pattern of the organisation running the ARCLib instance. The pattern is configured in LDAP section of the application.yml file: https://github.com/LIBCAS/ARCLib/wiki/Custom-settings
