@@ -1,7 +1,7 @@
 * **Accessible to:** all users
 * **Usecase:** administration of SIP profiles
 
-SIP profle is a structured file that contains rules for mapping of the compulsory and non-compulsory metadata contained in the original SIP to the ARCLibXml.
+SIP profile is a structured file that contains rules for mapping of the compulsory and non-compulsory metadata contained in the original SIP to the ARCLibXml.
 
 | Attribute | Description|
 | -------- | -------- |
