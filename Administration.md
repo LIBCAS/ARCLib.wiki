@@ -6,7 +6,6 @@ This page describes the organization of data in ARCLib so that the administrator
 - every producer has its own folder in transfer area
 - producer adds SIP packages to be ingested into his folder or to subfolders of this folder
 - SIP packages are stored in the format: **packageName.zip** + **packageName.sums**, the file extensions **.zip** a **.sums** are compulsory
-- the name of the root folder contained in the zipped file has the same name as the zipped file (without the `.zip` file extension)
 - encoding of **packageName.sums** is UTF-8
 - file content of **packageName.sums** respects the format:
     **{FIXITY TYPE}** **{FIXITY VALUE}**, fixity type is one of: `MD5, Crc32, Sha512`, e.g. _MD5 8501E49E4A2A5FA4BD1843E674C1B1D5_
@@ -16,7 +15,7 @@ This page describes the organization of data in ARCLib so that the administrator
 
 - workspace is by default mapped to `workspace` folder located at the root of the project (created automatically if it does not exits), path to the folder is configurable in `application.yml`
 - every ingest workflow has its own folder in Workspace with the name same as the XML id, e.g. `ARCLIB_000000004`
-- this folder contains the `.zip` file with the SIP content and the unpacked SIP content represented by a folder with the same name as the name of the `.zip` file
+- this folder contains the `.zip` file with the SIP content and the unpacked SIP content
 - after the ingest workflow has finished, the folder belonging ingest workflow is deleted
 
 ## Quarantine
