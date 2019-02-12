@@ -81,3 +81,9 @@ During startup the system performs the following actions:
 - clean up of the database and index and initialization with test data (only in the staging mode)
 
 System has started up properly if the console states `Started Initializer in XYZ seconds`.
+
+## Initializing file format index
+When deploying the application for the first time, the file format database should be updated. Admin can do that in Formats section of the GUI.
+
+## Staging server
+If the `env:` *staging* property is set, the database is recreated with test data with every service restart. Together with database most of the indexes are recreated, only format indexes are not recreated because of their size. To create/recreate the index to match the database call POST /api/administration/refresh/format and POST /api/administration/refresh/format_definition with Authorization: Bearer *token* header, providing the admin token.
