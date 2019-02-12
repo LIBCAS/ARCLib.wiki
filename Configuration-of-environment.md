@@ -22,7 +22,7 @@ This page describes the configuration of external tools needed for executing ARC
 
 ## Solr
 
-* download and install **Solr 6.0.1** (https://archive.apache.org/dist/lucene/solr/6.0.1/)
+* download and install **Solr 7.6.0** (https://archive.apache.org/dist/lucene/solr/7.6.0/)
 * add **solr** command to the PATH variables
 * port **8983** should be available for Solr
 * see the GUI of the running instance of SOLR: *host:***8983/**
