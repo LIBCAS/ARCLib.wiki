@@ -1,5 +1,6 @@
 # Application.yml
-**Application.yml** is the main configuration file of ARClib. This is the list of the most important configuration parameters together with the preconfigured values.
+**Application.yml** located at /src/main/resources is the main configuration file of ARClib. This is the list of the most important configuration parameters together with the preconfigured values.
+The configuration file located at /src/main/resources/application.yml is packed in the .jar file. You can overwrite those value you want by creating another configuration file (application.yml/application.properties) and placing it to the same folder as the .jar file of the application on the server. This is useful e.g. for configuring sensitive information.
 
 ### Database
 **spring.datasource**
@@ -25,11 +26,10 @@
  **archivalStorage**
 - api: `http://localhost:8081/api`
 
-**archivalStorage.authorization.bearer**
-
-- read: `eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkNjdmNGYyMi02NWVmLTQwMDUtOTRjYi1lYTg5MzNjZWRhMzMiLCJuYW1lIjoiYXJjbGliLXJlYWQiLCJhdXQiOlsiUk9MRV9SRUFEIl0sImlhdCI6MTUzMDY5MzY3MiwiZXhwIjoxNTYwNjkzNjcyfQ.DvRCR6SQS8ZjzQ6CIsAIMx2fmopEgN1LmAeVq8PQT2M`<br>
-- readWrite: `eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3ODNkNDIyNC0zZWEyLTQ5N2MtOWEzMC02Nzg3ODg2MTljNDciLCJuYW1lIjoiYXJjbGliLXJlYWQtd3JpdGUiLCJhdXQiOlsiUk9MRV9SRUFEX1dSSVRFIl0sImlhdCI6MTUzMDY5MzQ5NSwiZXhwIjoxNTYwNjkzNDk1fQ.pEroOcl2agtSjv2TSykHOtakgBoZR5MLtPDcZOs1hR0`<br>
-- admin: `eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkZDVhZDJmMC00NDg2LTQ0MjktYTBlNS02NGY3OGRhYTkxOGQiLCJuYW1lIjoiYWRtaW4iLCJhdXQiOlsiUk9MRV9BRE1JTiJdLCJpYXQiOjE1MzM1MTE2ODUsImV4cCI6MTU2MzUxMTY4NX0.GseWdK1CEJ1J8QacXwEz_VX0iez7Fohu-rVX2_LDsCY`<br>
+**archivalStorage.authorization.basic** - fill the right values in the configuration file on the server
+- .read: `base64encode(arclib-read:password)`<br>
+- .readWrite: `base64encode(arclib-read-write:password)`<br>
+- .admin: `base64encode(admin:password)`<br>
 
 ### Mail
 **spring.mail**
@@ -96,6 +96,8 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 - keepAliveUpdateScript: `classpath:keepAliveUpdate.groovy` - groovy script for checking of active editation of ARClibXml at fronted and keeping alive the editation lock at authorial package <br>
 - exportRoutineAipExportScript: `classpath:aipExport.groovy` - groovy script for exporting of AIP packages
 - exportRoutineXmlExportScript: `classpath:xmlExport.groovy` - groovy script for exporting of XMLs of AIP packages
+- formatsRevisionNotificationScript: `classpath:formatsRevisionNotification.groovy` - groovy script for notifications about necessary revisions of formats
+- formatLibraryUpdateScript: `classspath:formatLibraryUpdate.groovy` - groovy script for updating of format library using PRONOM definitions
 
 ### Namespaces
 - mets: `http://www.loc.gov/METS/`<br>
@@ -104,6 +106,11 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 - oai_dc: `http://www.openarchives.org/OAI/2.0/oai_dc/`<br>
 - dc: `http://purl.org/dc/elements/1.1/`<br>
 - dcterms: `http://purl.org/dc/terms/`<br>
+
+### Pronom
+- formatDetailListUrl: `http://www.nationalarchives.gov.uk/PRONOM/Format/proFormatDetailListAction.aspx` - URL to fetch PRONOM format detail
+- formatListUrl: `http://www.nationalarchives.gov.uk/PRONOM/Format/proFormatListAction.aspx` - URL to fetch PRONOM list of formats
+- formatLibraryUpdateCron: `0 0 0 1 * ?` - periodicity of scheduled updates from PRONOM
 
 ### Other parameters
 **arclib**
@@ -115,4 +122,4 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 - keepAliveUpdateTimeout: `10` - minimal interval in which the frontend needs to call keep alive endpoint during the editation of ARCLibXml <br>
 
 # Application.properties
-`application.properties` is the configuration file for the test environment of Arclib.
+**Application.properties** file located at /src/test/resources is the configuration file for the test environment of Arclib.
