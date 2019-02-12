@@ -1,5 +1,6 @@
 # Application.yml
 **Application.yml** located at /src/main/resources is the main configuration file of ARClib. This is the list of the most important configuration parameters together with the preconfigured values.
+
 The configuration file located at /src/main/resources/application.yml is packed in the .jar file. You can overwrite those value you want by creating another configuration file (application.yml/application.properties) and placing it to the same folder as the .jar file of the application on the server. This is useful e.g. for configuring sensitive information.
 
 ### Database
