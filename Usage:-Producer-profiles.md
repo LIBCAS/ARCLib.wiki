@@ -15,6 +15,8 @@ Producer profiles are data entities collecting all necessary information for per
 | **Debugging mode active** | boolean value, if `true` a **debugging mode** of producer profile is activated, in this case the AIP is saved to a debugging archival storage |
 
 For user with ROLE.SUPER_ADMIN the dashboard lists all producer profiles in the system, for other users only the producer profiles of their respective producer. The list allows sorting and filtering.
+
+Attribute *external ID* is assigned internally by system, but is to be used as an external identifier of entities. System internally uses for joining of entities in database attribute *id* of type UUID, this is not shown in front end. The reason for this solution is systems robustness, otherwise it would be difficult to migrate data from other instance of Arclib without solving collision of identifiers.
  
 | Action | Description|
 | -------- | -------- |
