@@ -42,6 +42,8 @@ To access format detail user clicks on one of the formats.
 ### Format detail
 In the format detail under the tab *Format definition* user can see all format definitions of the given format.
 
+For every format there is a list of local and upstream definitions of format. In both lists the definitions are sorted according to an incremental attribute of integer type that indicates their order according to the date of creation. Always only single definition from both lists together is marked as preferred. This definition is consequently used during new ingestions of the format.
+
 | Attribute | Description|
 | -------- | -------- |
 | **Format version** | Format version from the PRONOM registry |
