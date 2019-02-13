@@ -34,6 +34,8 @@ For the detail of a specific batch click the batch in the dashboard. This page c
 - list of associated *ingest workflows*
 - list of related *incidents*
 
+Attribute *external ID* at ingest workflow is assigned internally by system, but is to be used as an external identifier of entities. System internally uses for joining of entities in database attribute *id* of type UUID, this is not shown in front end. The reason for this solution is systems robustness, otherwise it would be difficult to migrate data from other instance of Arclib without solving collision of identifiers.
+
 | Action | Description |
 | ------ | ----------- |
 | **Solve incident** | user selects checkboxes for incidents that he wants to resolve with a new workflow configuration, from the drop down list chooses the operation **Solve** and in the text area **Workflow configuration** provides the new configuration |
