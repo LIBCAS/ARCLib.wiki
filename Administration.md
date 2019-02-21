@@ -41,3 +41,21 @@ Accessing the debugging version of Archival storage running at `/arclib/debug`:
 1.  **exportAip**: `/aip/export/{aipId}` - exports AIP
 2.  **exportXml**:`/aip/export/{aipId}/xml` - exports the latest or the specified version of ARCLibXml
 3.  **forget**: `/{batchId}/forget` - deletes batch and all its respective ingest workflows, applicable only for batches processed using a producer profile in the **debugging mode**, accessible for user with `Roles.ADMIN, Roles.SUPER_ADMIN and Roles.ARCHIVIST`
+
+# Logging
+Each day there are three files created containing the specific groups of logs: 
+1. **arclib.{DATE}.log** - info log file
+
+2. **arclib.debug.{DATE}.log** - debug log file
+
+3. **arclib.error.{DATE}.log** - error log file
+
+There are five levels of logs:
+
+| **Log level** | **Output** | **Description** |
+| -------- | -------- | --------- |
+| **INFO** | console, info log file, debug log file | high level information | 
+| **DEBUG** | console, debug log file | medium level information | 
+| **TRACE** | console | low level information | 
+| **ERROR** | console, info log file, debug log file, error log file | fatal errors |
+| **WARN** | console, info log file, debug log file | unexpected states that are not fatal errors | 
