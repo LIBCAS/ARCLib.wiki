@@ -52,7 +52,7 @@ Each day there are three files created containing the specific groups of logs:
 
 There are five levels of logs:
 
-| **Log level** | **Console** | **Info log file ** | ** Debug log file ** | **Error log file** | **Description** |
+| **Log level** | **Console** | **Info log file** | **Debug log file** | **Error log file** | **Description** |
 | -------- | -------- | --------- | --------- | --------- | --------- |
 | **INFO** | X | X | X | - | high level information | 
 | **DEBUG** | X | - | X | -  | medium level information | 
