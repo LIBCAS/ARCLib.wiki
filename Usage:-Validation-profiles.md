@@ -21,6 +21,6 @@ of three parts:
     *  **value / regex** - value or regex expression against which
 the node value is compared
 3.  **fileExistenceCheck** - check of existence of a file, has only one part:
-    * **filePath** - glob pattern expression describing path to a file in scope of a SIP package
+    * **filePathGlobPattern** - glob pattern expression describing path to a file in scope of a SIP package
 
 The precise definition of the format can be seen at `src/main/resources/xmlSchemas/validationProfile.xsd` and a sample validation profile at `src/test/resources/validation/validationProfileMixedChecks.xml`.
