@@ -40,6 +40,14 @@ This page lists all available file formats managed in ARCLib. The table allows s
 | **Import format definition** | To import a single format definition (from other instance of ARCLib) stored in a file user clicks button *Import format definitions*. User can select from two file types, *json* and *bytearray*. This features is accessible to users with ROLE_SUPER_ADMIN. |
 | **Export format definitions** | To export format definitions to a file user clicks button *Export format definitions*. User can select from two file types, *json* and *bytearray*. This features is accessible for all users. |
 
+During the import of a format definition the systems performs these additional steps:
+1. sets attribute **local definition** to `true`
+2. sets attribute **format occurrences** to empty
+3. sets the attribute **internal version number** according to current highest version in DB
+4. if attribute **preferred** is `true` the currently preferred version is set to not preferred (if exists),
+if there is no currently preferred version, this version is set to preferred
+5. sets attribute **preservation file** to `null`
+
 To access format detail user clicks on one of the formats.
 
 ### Format detail
@@ -59,6 +67,7 @@ For every format there is a list of local and upstream definitions of format. In
 | -------- | -------- |
 | **Update format using PRONOM** | To trigger the update process of format with the current PRONOM definition user clicks button *Update format using PRONOM now*. This feature is available for the situations when the user does not want to wait until the scheduled format update is performed automatically. |
 | **Update with local definition** | To create a new local format definition user clicks *Update with local definition*. The form is prefilled with the values of the current *preferred* format definition. To save the new local definition user clicks on the *Submit* button. This definition is added to the list of local definitions with the attribute *internal version number* incrementaly larger than the previously newest local definition. If the attribute *preferred* is set to true the new local definition is set to be the preferred. |
+| **Export format definition** | To export format definition to a file user clicks button *Export format definition* in the line with the format definition in within the table with the list of format definitions. User can select two types of file format, *json* and *bytearray*.|
 
 ### Format definition detail
 
