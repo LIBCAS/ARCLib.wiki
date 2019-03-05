@@ -39,6 +39,7 @@ This page lists all available file formats managed in ARCLib. The table allows s
 | **Import format definitions** | To import format definitions (from other instance of ARCLib) stored in a file user clicks button *Import format definitions*. User can select from two file types, *json* and *bytearray*. This features is accessible to users with ROLE_SUPER_ADMIN. |
 | **Import format definition** | To import a single format definition (from other instance of ARCLib) stored in a file user clicks button *Import format definitions*. User can select from two file types, *json* and *bytearray*. This features is accessible to users with ROLE_SUPER_ADMIN. |
 | **Export format definitions** | To export format definitions to a file user clicks button *Export format definitions*. User can select from two file types, *json* and *bytearray*. This features is accessible for all users. |
+
 To access format detail user clicks on one of the formats.
 
 ### Format detail
