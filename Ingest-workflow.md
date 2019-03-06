@@ -251,12 +251,12 @@ These exceptions are handled unequally:
     2.  kills Ingest workflow process
     3.  deactivates **AIP update lock**
 
-![Error_handling_in_Arclib__1_.svg](/uploads/ff5d5d533d4fd145faa21128d0a94a30/Error_handling_in_Arclib__1_.svg)
+![](https://github.com/LIBCAS/ARCLib/blob/master/wiki/img/Error_handling_in_Arclib__1_.svg)
 
 # Lifecycle of an Ingest process
 Ingest workflow throughout the processing of SIP transitions between the following states: `New`, `Processing`, `Processed` / `Failed`, `Persisted`.
 
-![Copy_of_SIP_state_diagram.svg](/uploads/6abc17d991a5a8ce3b1348d07dd3032b/Copy_of_SIP_state_diagram.svg)
+![](https://github.com/LIBCAS/ARCLib/blob/master/wiki/img/Copy_of_SIP_state_diagram.svg)
 
 | Ingest workflow state | Moment when IW comes to the state |
 | --------------------- |-------------|
