@@ -1,7 +1,7 @@
 This page describes the transformation process of SIP package to AIP package using the BPM process called Ingest worflow.
-Ingest worflow consists of mandatory and voluntary BPM tasks that represent the elementary parts of the transformation process. Compulsory tasks are grouped together in the subprocess labeled `finalize ingest`, other tasks (from `format identifier` to `fixity generator`) are optional. The SIP processsing starts in the `init event` and finishes in the `ingest success event` in case of success or `ingest error event` in case of unsuccess.
+Ingest worflow consists of mandatory and voluntary BPM tasks that represent the elementary parts of the transformation process. Compulsory tasks are grouped together in the subprocess labeled `finalize ingest`, other tasks (from `format identification tool` to `fixity generator`) are optional. The SIP processsing starts in the `init event` and finishes in the `ingest success event` in case of success or `ingest error event` in case of unsuccess.
 
-![](https://github.com/LIBCAS/ARCLib/blob/master/wiki/img/ingestWorkflow.svg)
+![ingestWorkflow.svg](/uploads/ea72a9959dbc29aa71bab1bbe5ad1e50/ingestWorkflow.svg)
 
 The picture shows the BPM process definition of `resources/bpmn/ingestWorkflow.bpmn` opened in Camunda BPMN software.
 
@@ -50,7 +50,7 @@ The sample XSLT template located at `resources/sipProfiles/comprehensiveSipProfi
 
 **Aggregated mapping:**
 
-Elements `ARCLIB:formats`, `ARCLIB:devices`, `ARCLIB:eventAgents`, `ARCLIB:imageCaptureMetadata` and `ARCLIB:creatingApplication` are computed using aggregation. The source values are extracted from files located in folder `amdSec` with filenames matching regex `amd*.xml`. For the details see the template.
+Elements `ARCLIB:formats`, `ARCLIB:devices`, `ARCLIB:eventAgents`, `ARCLIB:ImageCaptureMetadata` and `ARCLIB:creatingApplications` are computed using aggregation. The source values are extracted from files located in folder `amdSec` with filenames matching regex `amd*.xml`. For the details see the template.
 
 #### Metadata generation:
 It consists of the following phases:
@@ -70,14 +70,15 @@ This table describes the detailed mapping of generated values to the elements of
 |/METS:mets/@OBJID | id of SIP package - UUID |
 | /METS:mets/METS:metsHdr/@CREATEDATE | date and time of start of ingest workflow process |
 | /METS:mets/METS:metsHdr/@LASTMODDATE | date and time of finish of ingest workflow process |
+| /METS:mets/METS:metsHdr/METS:altRecordID[@TYPE='original SIP identifier'] | authorial id|
 | /METS:mets/METS:metsHdr/@ID | XML ID, e.g. ARCLIIB_000000004 |
 | /METS:mets/METS:metsHdr/METS:agent/@ROLE | `CREATOR` |
 | /METS:mets/METS:metsHdr/METS:agent/@TYPE | `ORGANIZATION` |
 | /METS:mets/METS:metsHdr/METS:agent/METS:name | name of the producer |
 | /METS:mets/METS:dmdSec/METS:mdWrap[@MDTYPE='DC']<br>/METS:xmlData/dcterms:sipVersionNumber | number of the SIP version |
-| /METS:mets/METS:dmdSec/METS:mdWrap[@MDTYPE='DC']<br/METS:xmlData/dcterms:sipVersionOf | ID of the prevoius version SIP |
+| /METS:mets/METS:dmdSec/METS:mdWrap[@MDTYPE='DC']<br/METS:xmlData/dcterms:sipVersionOf | ID of the previous version SIP |
 | /METS:mets/METS:dmdSec/METS:mdWrap[@MDTYPE='DC']<br/METS:xmlData/dcterms:xmlVersionNumber | number of the XML version |
-| /METS:mets/METS:dmdSec/METS:mdWrap[@MDTYPE='DC']<br/METS:xmlData/dcterms:xmlVersionOf | ID of the prevoius version XML |
+| /METS:mets/METS:dmdSec/METS:mdWrap[@MDTYPE='DC']<br/METS:xmlData/dcterms:xmlVersionOf | ID of the previous version XML |
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:objectIdentifier/premis:objectIdentifierType | `local` |
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:objectIdentifier/premis:objectIdentifierValue | `obj-package` |
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:objectCharacteristics/premis:compositionLevel | `0` |
@@ -121,6 +122,7 @@ This table describes the detailed mapping of generated values to the elements of
 | /METS:mets/METS:structMap/METS:div/@TYPE | `Archival Information Package` |
 | /METS:mets/METS:structMap/*{METS:div}/METS:div/@LABEL | path to the directory |
 | /METS:mets/METS:structMap/*{METS:div}/METS:fptr/@FILEID | id of the object, e.g. `obj-021` |
+
 
 ### Archival storage
 This task stores AIP to archival storage. The archival storage is accessed using *REST interface* and depending on the level of versioning of SIP it is differentiated between calling the endpoint for *XML update* and the endpoint for *storing of AIP*. In case of the *debugging mode* set to `active`, an internal *debugging version of archival storage* is used instead of the real archival storage. The Workflow definition file specifies a *failed job retry time cycle* on this task to ensure that ARCLib repeatedly tries to store the AIP package to archival storage. This handles the temporary break downs of the connection to Archival storage. The retry time cycle is specified in the format `R5/PT1M` where the part before slash denotes the number of retry times and the parts after slash states the time to wait between the retries.
@@ -249,12 +251,12 @@ These exceptions are handled unequally:
     2.  kills Ingest workflow process
     3.  deactivates **AIP update lock**
 
-![](https://github.com/LIBCAS/ARCLib/blob/master/wiki/img/Error_handling_in_Arclib__1_.svg)
+![Error_handling_in_Arclib__1_.svg](/uploads/ff5d5d533d4fd145faa21128d0a94a30/Error_handling_in_Arclib__1_.svg)
 
 # Lifecycle of an Ingest process
 Ingest workflow throughout the processing of SIP transitions between the following states: `New`, `Processing`, `Processed` / `Failed`, `Persisted`.
 
-![](https://github.com/LIBCAS/ARCLib/blob/master/wiki/img/Copy_of_SIP_state_diagram.svg)
+![Copy_of_SIP_state_diagram.svg](/uploads/6abc17d991a5a8ce3b1348d07dd3032b/Copy_of_SIP_state_diagram.svg)
 
 | Ingest workflow state | Moment when IW comes to the state |
 | --------------------- |-------------|
