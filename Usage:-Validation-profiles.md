@@ -21,11 +21,10 @@ If there is no file matching the glob pattern found, then no check is performed,
 of three parts:
     *  **filePathGlobPattern** - pattern expression describing path to a file in scope of a SIP package
     *  **xPath** - XPath to a node in within the file
-    *  **value / regex** - value or regex expression against which
+    *  **value / regex** - value or regex expression against which the node value is compared
 
 If there is no file matching the glob pattern found, then no check is performed, check succeeds automatically.
 
-the node value is compared
 3.  **fileExistenceCheck** - check of existence of a file, has only one part:
     *  **filePathGlobPattern** - glob pattern expression describing path to a file in scope of a SIP package
 
