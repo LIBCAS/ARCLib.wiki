@@ -11,7 +11,7 @@ https://maven.apache.org/guides/mini/guide-3rd-party-jars-local.html
 ### Creation/change of core for entities
 *NOTE: This guide assumes that the SOLR instance is installed at the path `/var/solr` as a system service named `solr` and there is a privileged user account for SOLR with username:password combination equal to `solr:solr`*
 
-Repeat the folowing process for core entities: `batch`, `ingestIssue`, `job`, `jobRun`, `producerProfile`, `solrref`, `test`, `user`:
+Repeat the folowing process for core entities: `batch`, `ingestIssue`, `producerProfile`, `test`, `user`:
 
 If the core entity already exists, first it should be removed in SOLR GUI (*host:***8983/solr/**).
 
