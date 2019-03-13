@@ -12,15 +12,15 @@ Validation profile is a structured XML file that specifes the process of SIP val
 Validation profile consist of a list of validation rules. Validation rule is an elementary test of a property related to the SIP package that is used during the process of SIP validation. There are three types of validation rules:
 
 1.  **validationSchemaCheck** - check of a file against Validation scheme, consists of two parts:
-    *  **filePath** - path to a file in scope of a SIP package
+    *  **filePathGlobPattern** - pattern expression describing path to a file in scope of a SIP package
     *  **schema** - XML schema used for the validation encoded in the Base64 format
 2.  **nodeCheck** - check of value of an element/attribute, consists
 of three parts:
-    *  **filePath** - path to a file in scope of a SIP package
+    *  **filePathGlobPattern** - pattern expression describing path to a file in scope of a SIP package
     *  **xPath** - XPath to a node in within the file
     *  **value / regex** - value or regex expression against which
 the node value is compared
 3.  **fileExistenceCheck** - check of existence of a file, has only one part:
-    * **filePathGlobPattern** - glob pattern expression describing path to a file in scope of a SIP package
+    *  **filePathGlobPattern** - glob pattern expression describing path to a file in scope of a SIP package
 
 The precise definition of the format can be seen at `src/main/resources/xmlSchemas/validationProfile.xsd` and a sample validation profile at `src/test/resources/validation/validationProfileMixedChecks.xml`.
