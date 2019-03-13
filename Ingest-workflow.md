@@ -71,7 +71,7 @@ This table describes the detailed mapping of generated values to the elements of
 | /METS:mets/METS:metsHdr/@CREATEDATE | date and time of start of ingest workflow process |
 | /METS:mets/METS:metsHdr/@LASTMODDATE | date and time of finish of ingest workflow process |
 | /METS:mets/METS:metsHdr/METS:altRecordID[@TYPE='original SIP identifier'] | authorial id|
-| /METS:mets/METS:metsHdr/@ID | XML ID, e.g. ARCLIIB_000000004 |
+| /METS:mets/METS:metsHdr/@ID | XML ID, e.g. `ARCLIIB_000000004` |
 | /METS:mets/METS:metsHdr/METS:agent/@ROLE | `CREATOR` |
 | /METS:mets/METS:metsHdr/METS:agent/@TYPE | `ORGANIZATION` |
 | /METS:mets/METS:metsHdr/METS:agent/METS:name | name of the producer |
@@ -93,20 +93,20 @@ This table describes the detailed mapping of generated values to the elements of
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:formatRegistryKey | `x-fmt/263` |
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:formatRegistryName | `PRONOM` |
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:creatingApplicationName| `DROID format identification tool` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:creatingApplicationVersion| application version, e.g. DROID: version: 6.4, Signature files: 1. Type: Container Version: 20171130 File name: container-signature-20171130.xml 2. Type: Binary Version: 93 File name: DROID_SignatureFile_V93.xml |
+|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:creatingApplicationVersion| application version, e.g. `DROID: version: 6.4, Signature files: 1. Type: Container Version: 20171130 File name: container-signature-20171130.xml 2. Type: Binary Version: 93 File name: DROID_SignatureFile_V93.xml` |
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:dateCreatedByApplication | date of identification, e.g. `2018-07-30` |
 |/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:fileCount| count of files with the format |
-| /METS:mets/METS:amdSec/METS:digiprovMD/@ID | ID of the agent, e.g. AGENT_003 |
+| /METS:mets/METS:amdSec/METS:digiprovMD/@ID | ID of the agent, e.g. `AGENT_003` |
 | /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:agent/premis:agentIdentifierType | `AgentID` |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:agent/premis:agentIdentifierValue | unique identifier of the agent, e.g. agent_DROID |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:agent/premis:agentName | name of the agent, e.g. DROID, Clam Av |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:agent/premis:agentType | type of agent, e.g. software |
+| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:agent/premis:agentIdentifierValue | unique identifier of the agent, e.g. `agent_DROID` |
+| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:agent/premis:agentName | name of the agent, e.g. `DROID`, `Clam Av` |
+| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:agent/premis:agentType | type of agent, e.g. `software` |
 | /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:agent/premis:agentNote| other information about the agent, e.g. the version number |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventIdentifier/premis:eventIdentifierValue | unique identifier of the event, e.g. EVENT_7 |
+| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventIdentifier/premis:eventIdentifierValue | unique identifier of the event, e.g. `EVENT_7` |
 | /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventIdentifier/premis:eventIdentifierType | `EventId`|
 | METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:linkingAgentIndentifier/<br>premis:linkingAgentIdentifierType | `AgentId` |
-| METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:linkingAgentIndentifier/<br>premis:linkingAgentIdentifierValue | unique identifier of the agent, e.g. agent_DROID, agent_ClamAv |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventDetail | non comulsory additional information, e.g. *XML was modified from the reason: XYZ* |
+| METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:linkingAgentIndentifier/<br>premis:linkingAgentIdentifierValue | unique identifier of the agent, e.g. `agent_DROID`, `agent_ClamAv` |
+| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventDetail | non comulsory additional information, e.g. `XML was modified from the reason: XYZ` |
 | /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventType | one of: `ingestion`, `validation`, `fixity check`, `format identification`, `metadata extraction`, `quarantine`, `message digest calculation`, `virus check`, `metadata modification` |
 | /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventDateTime | e.g. `2018-04-08T10:14:41Z` |
 | /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventOutcomeInformation/premis:eventOutcome | `successful` or `unsuccessful` |
@@ -114,7 +114,7 @@ This table describes the detailed mapping of generated values to the elements of
 | /METS:mets/METS:fileSec/METS:fileGrp/METS:file/@ID | object identifier, e.g. `obj-003` |
 | /METS:mets/METS:fileSec/METS:fileGrp/METS:file/METS:FLocat/@LOCTYPE | `OTHER` |
 | /METS:mets/METS:fileSec/METS:fileGrp/METS:file/METS:FLocat/@xlink:href| file path in scope of the SIP |
-| /METS:mets/METS:fileSec/METS:fileGrp/METS:file/@CHECKSUMTYPE| checksum type, e.g. MD5 |
+| /METS:mets/METS:fileSec/METS:fileGrp/METS:file/@CHECKSUMTYPE| checksum type, e.g. `MD5` |
 | /METS:mets/METS:fileSec/METS:fileGrp/METS:file/@CHECKSUM| checksum value |
 | /METS:mets/METS:fileSec/METS:fileGrp/METS:file/@SIZE| size in bytes |
 | /METS:mets/METS:structMap/@ID | `Physical_Structure` |
@@ -122,7 +122,6 @@ This table describes the detailed mapping of generated values to the elements of
 | /METS:mets/METS:structMap/METS:div/@TYPE | `Archival Information Package` |
 | /METS:mets/METS:structMap/*{METS:div}/METS:div/@LABEL | path to the directory |
 | /METS:mets/METS:structMap/*{METS:div}/METS:fptr/@FILEID | id of the object, e.g. `obj-021` |
-
 
 ### Archival storage
 This task stores AIP to archival storage. The archival storage is accessed using *REST interface* and depending on the level of versioning of SIP it is differentiated between calling the endpoint for *XML update* and the endpoint for *storing of AIP*. In case of the *debugging mode* set to `active`, an internal *debugging version of archival storage* is used instead of the real archival storage. The Workflow definition file specifies a *failed job retry time cycle* on this task to ensure that ARCLib repeatedly tries to store the AIP package to archival storage. This handles the temporary break downs of the connection to Archival storage. The retry time cycle is specified in the format `R5/PT1M` where the part before slash denotes the number of retry times and the parts after slash states the time to wait between the retries.
