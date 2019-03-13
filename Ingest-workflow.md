@@ -241,7 +241,7 @@ There the following types of exceptions:
 These exceptions are handled unequally:
 1.  `BpmErrorHandlerDelegate`: handles **BpmErrors**, triggers `IngestErrorHandler`
 
-2.  `CustomIncidentHandler`: handler for exceptions not caught by `BpmErrorHandlerDelegate`. It differentiaties between the **reconfigurable errors** (that are soluble by the Workflow config, `IncidentException` and its subclasses) and **non-reconfigurable errors**. **Reconfigurable errors** cause creation of an `Incident` and **non-reconfigurable errors** trigger execution of `IngestErrorHandler`.
+2.  `CustomIncidentHandler`: handler for exceptions not caught by `BpmErrorHandlerDelegate`. It differentiaties between the **reconfigurable errors** (that are soluble by the Workflow config (`IncidentException` and its subclasses) and **non-reconfigurable errors**. **Reconfigurable errors** cause creation of an `Incident` and **non-reconfigurable errors** trigger execution of `IngestErrorHandler`.
 
 3. `IngestErrorHandler`: not triggered by any exception, but by the programmer from the code, does the following:
 
