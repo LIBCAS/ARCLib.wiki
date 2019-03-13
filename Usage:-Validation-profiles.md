@@ -14,6 +14,7 @@ Validation profile consist of a list of validation rules. Validation rule is an 
 1.  **validationSchemaCheck** - check of a file against Validation scheme, consists of two parts:
     *  **filePathGlobPattern** - pattern expression describing path to a file in scope of a SIP package
     *  **schema** - XML schema used for the validation encoded in the Base64 format
+
 If there is no file matching the glob pattern found, then no check is performed, check succeeds automatically.
 
 2.  **nodeCheck** - check of value of an element/attribute, consists
@@ -21,6 +22,7 @@ of three parts:
     *  **filePathGlobPattern** - pattern expression describing path to a file in scope of a SIP package
     *  **xPath** - XPath to a node in within the file
     *  **value / regex** - value or regex expression against which
+
 If there is no file matching the glob pattern found, then no check is performed, check succeeds automatically.
 
 the node value is compared
