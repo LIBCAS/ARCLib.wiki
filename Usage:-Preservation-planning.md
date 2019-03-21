@@ -35,18 +35,23 @@ This page lists all available file formats managed in ARCLib. The table allows s
 
 | Action | Description|
 | -------- | -------- |
-| **Update formats using PRONOM** | To trigger the update process of formats with the current PRONOM definitions user clicks button *Update formats using PRONOM now*. This feature is available for the situations when the user does not want to wait until the scheduled format update is performed automatically. |
+| **Update formats using PRONOM** | To trigger the update process of formats with the current PRONOM definitions user clicks button *Update formats using PRONOM now*. This feature is available for the situations when the user does not want to wait until the scheduled format update is performed automatically.|
 | **Import format definitions** | To import format definitions (from other instance of ARCLib) stored in a file user clicks button *Import format definitions*. User can select from two file types, *json* and *bytearray*. This features is accessible to users with ROLE_SUPER_ADMIN. |
 | **Import format definition** | To import a single format definition (from other instance of ARCLib) stored in a file user clicks button *Import format definitions*. User can select from two file types, *json* and *bytearray*. This features is accessible to users with ROLE_SUPER_ADMIN. |
 | **Export format definitions** | To export format definitions to a file user clicks button *Export format definitions*. User can select from two file types, *json* and *bytearray*. This features is accessible for all users. |
 
-During the import of a format definition the systems performs these additional steps:
+During the import of a local format definition, system performs these additional steps:
 1. sets attribute **local definition** to `true`
 2. sets attribute **format occurrences** to empty
-3. sets the attribute **internal version number** according to current highest version in DB
-4. if attribute **preferred** is `true` the currently preferred version is set to not preferred (if exists),
-if there is no currently preferred version, this version is set to preferred
-5. sets attribute **preservation file** to `null`
+3. sets attribute **preservation file** to `null`
+4. sets the attribute **internal version number** according to current highest version local definition in DB  (local and upstream definitions are numbered separately)
+5. if attribute **preferred** is `true` the currently preferred version is set to not preferred (if exists),
+if there is no currently preferred version, this version is set as preferred
+
+During the update of format from upstream, system performs these additional steps:
+1. sets attribute **local definition** to `false`
+2. sets the attribute **internal version number** according to current highest version upstream definition in DB (local and upstream definitions are numbered separately)
+3. sets attribute **preferred** to `true` except the case when the previous version upstream definition has **preferred** set to false
 
 To access format detail user clicks on one of the formats.
 
