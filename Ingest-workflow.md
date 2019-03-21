@@ -171,8 +171,8 @@ This task verifies fixity of files specified in SIP META XML (e.g. main METS). T
 
 It is possible to set any of these three types of errors to be ignored using the Workflow config. The error and its subsequent solution is later written to the ARCLibXml as a respective `premis:event`. The fixity checker supports two types of SIP package types: `METS`, `BAGIT`.
 
-##Antivirus
-Scans SIP package for viruses. Type of antivirus software is inicialized in the Workflow config. Currently the only supported tool is `ClamAV`. In case of a virus found, it is performed one of the actions depending on the configuration in Workflow config:
+### Antivirus
+Scans SIP package for viruses. Type of antivirus software is initialized in the Workflow config. Currently the only supported tool is `ClamAV`. In case of a virus found, it is performed one of the actions depending on the configuration in Workflow config:
 1. `IGNORE`: the infected files are ignored and Ingest workflow process continues
 2. `QUARANTINE`: the infected files are moved to the quarantine and the Ingest workflow process is stopped
 3. `CANCEL`: the Ingest workflow process is stopped
