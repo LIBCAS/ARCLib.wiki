@@ -21,7 +21,7 @@ sudo su solr
 cd /var/solr/data
 rm -rf {name of the entity}
 cp -r example {name of the entity}
-chmod -R 775 {name of the entity}
+chmod -R 755 {name of the entity}
 exit
 sudo systemctl start solr
 ```
