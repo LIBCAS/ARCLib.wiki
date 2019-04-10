@@ -73,7 +73,7 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 
 - workspace: `workspace`<br>
 - quarantine: `workspace/quarantine`<br>
-- fileStorage: `fileStorage` - this the transfer area for storing of SIP package before the ingestion<br>
+- fileStorage: `fileStorage` - this is the transfer area for storing of SIP package before the ingestion<br>
 
 ### ARCLibXml validation
 **arclib.arclibXmlValidator**<br>
