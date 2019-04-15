@@ -200,7 +200,7 @@ The ingest workflow process is able to be configured with the provided JSON conf
 
 Sample JSON config (contains all possible configuration parameters):
 ```
-{"fixityCheck": [{ "continueOnMissingFiles": true, "continueOnUnsupportedChecksumType": true, "continueOnInvalidChecksums": true }],"antivirus":[{"type":"CLAMAV","cmd":["clamscan","-r"],"infectedSipAction":"QUARANTINE"}], "formatIdentification":[{"type":"DROID","parsedColumn": "PUID", "pathsAndFormats":[ {\"filePath\":\"this/is/a/filepath\", \"format\":\"fmt/101\"}, {\"filePath\":\"this/is/another/filepath\", \"format\":\"fmt/993\"} ]}]}
+{"fixityCheck": [{ "continueOnMissingFiles": true, "continueOnUnsupportedChecksumType": true, "continueOnInvalidChecksums": true },"antivirus":{"type":"CLAMAV","cmd":["clamscan","-r"],"infectedSipAction":"QUARANTINE"}], "formatIdentification":[{"type":"DROID","parsedColumn": "PUID", "pathsAndFormats":[ {"filePath":"this/is/a/filepath", "format":"fmt/101"}, {"filePath":"this/is/another/filepath", "format":"fmt/993"} ]}]}
 ```
 
 Currently there are three tasks there are configurable by workflow config: *Format identification tool*, *Fixity checker* and *Antivirus*.
