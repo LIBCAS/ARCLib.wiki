@@ -11,6 +11,7 @@ SIP profile is a structured file that contains rules for mapping of the compulso
 | **XPath to node with authorial ID in within XML file** | XPath specifying the node with authorial ID in within the aforementioned file |
 | **Path to main metadata file of SIP (e.g. METS.xml) specified by glob pattern** |  glob pattern expression describing path to main metadata file of SIP that is used in the XSL template as the starting point for ARClibXml generation |
 | **Type of SIP package** | One of *METS* or *BAGIT*, determines the fixity verification process during ingest. |
+| **Editable** | `True` if the sip profile is able to be edited, `false` otherwise. Initial value is `true`, switches to `false` automatically in the moment when the sip profile is used in a producer profile with the attribute **debugging mode** set to `false`. |
 
 A template for creation of XSL transformation files for SIP profiles can be found at `src/test/resources/sipProfiles/xslts/templateSipProfile.xsl`. A sample XSL transformation file containing complete mapping of attributes is accessible at `src/test/resources/sipProfiles/xslts/comprehensiveSipProfile.xsl`.
 
