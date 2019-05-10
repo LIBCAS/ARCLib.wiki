@@ -55,7 +55,7 @@ Each day there are four files created containing the specific groups of logs:
 There are five levels of logs + the audit logs:
 
 | **Log level** | **Console** | **Debug log file** | **Info log file** | **Error log file** | **Audit log file** | **Description** |
-| -------- | -------- | --------- | --------- | --------- | --------- |
+| -------- | -------- | --------- | --------- | --------- | --------- | ----------- |
 | **ERROR** | X | X | X | X | - | fatal errors |
 | **WARN** | X | X | X | - | - | unexpected states that are not fatal errors | 
 | **INFO** | X | X | X | - | - | high level information | 
