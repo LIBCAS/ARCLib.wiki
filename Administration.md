@@ -68,7 +68,6 @@ There are five levels of logs + audit logs:
 ON LOCALHOST:
 1. **generate sample ArclibXml** - run ingest on a test package and save resulting ArclibXml
 2. **generate all version of ArclibXml** - call endpoint `/api/administration/generateSampleArclibXmls`, with the path to the sample ArclibXml from the step one:
-	
         a) rewrites test data in folder `sampleData` (ArclibXMLs and their hashes)
 	b) rewrites test data (init.sql) for database
 3. **copy data to archival storage** - call endpoint `/api/administration/copy_to_archival_storage_data`, with the path to `arclib/src/main/resources/sampleData` and absolute path to `archival-storage/data/arclib`
