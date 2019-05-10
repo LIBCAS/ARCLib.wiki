@@ -50,7 +50,6 @@ Elements `ARCLIB:formats`, `ARCLIB:devices`, `ARCLIB:eventAgents`, `ARCLIB:Image
 ### ArclibXML generator
 This task generates additional parts of ARCLibXML using the extracted metadata and the values computed during the ingest workflow process. It appends these parts to the extracted metadata from the task **ARCLibXML extractor**. The generated ARCLibXML is validated using **ArclibXmlValidator**:
 
-#### Validation of ARCLib Xml
 Validation process consists of six parts:
 1.  **XML schema validation** - METS, ARCLIB_XSD, PREMIS
 2.  **Checking existence of required nodes** - `src/main/resources/arclibXmlValidationChecks.txt`
