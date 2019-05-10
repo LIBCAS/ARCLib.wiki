@@ -62,7 +62,7 @@ It consists of the following phases:
 7.  adding `METS:fileSec`
 8.  adding `METS:structMap`
 
-The generated ARCLibXML is validated using **ArclibXmlValidator**, validation process consists of six parts:
+The generated ARCLibXML is validated using **ArclibXmlValidator**. Validation process consists of six parts:
 1.  **XML schema validation** - METS, ARCLIB_XSD, PREMIS
 2.  **Checking existence of required nodes** - `src/main/resources/arclibXmlValidationChecks.txt`
 3.  **Checking content of node with AIP id** - checking the consistence with the value in entity saved in database
