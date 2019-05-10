@@ -48,17 +48,7 @@ The sample XSLT template located at `resources/sipProfiles/comprehensiveSipProfi
 Elements `ARCLIB:formats`, `ARCLIB:devices`, `ARCLIB:eventAgents`, `ARCLIB:ImageCaptureMetadata` and `ARCLIB:creatingApplications` are computed using aggregation. The source values are extracted from files located in folder `amdSec` with filenames matching regex `amd*.xml`. For the details see the template.
 
 ### ArclibXML generator
-This task generates additional parts of ARCLibXML using the extracted metadata and the values computed during the ingest workflow process. It appends these parts to the extracted metadata from the task **ARCLibXML extractor**. The generated ARCLibXML is validated using **ArclibXmlValidator**:
-
-Validation process consists of six parts:
-1.  **XML schema validation** - METS, ARCLIB_XSD, PREMIS
-2.  **Checking existence of required nodes** - `src/main/resources/arclibXmlValidationChecks.txt`
-3.  **Checking content of node with AIP id** - checking the consistence with the value in entity saved in database
-4.  **Checking content of node with authorial id** - checking the consistence with the value in entity saved in database
-5.  **Checking content of node with physicalVersionNumber** - checking the consistence with the value in entity saved in database
-6.  **Checking content of node with physicalVersionOf** - consistence with the value in entity saved in database
-
-In case of success the ARCLib Xml is stored to index using the state **PROCESSED**.
+This task generates additional parts of ARCLibXML using the extracted metadata and the values computed during the ingest workflow process. It appends these parts to the extracted metadata from the task **ARCLibXML extractor**. 
 
 The ArclibXML generation consists of the following phases:
 
@@ -71,6 +61,16 @@ It consists of the following phases:
 6.  adding `premis:object` for whole package
 7.  adding `METS:fileSec`
 8.  adding `METS:structMap`
+
+The generated ARCLibXML is validated using **ArclibXmlValidator**, validation process consists of six parts:
+1.  **XML schema validation** - METS, ARCLIB_XSD, PREMIS
+2.  **Checking existence of required nodes** - `src/main/resources/arclibXmlValidationChecks.txt`
+3.  **Checking content of node with AIP id** - checking the consistence with the value in entity saved in database
+4.  **Checking content of node with authorial id** - checking the consistence with the value in entity saved in database
+5.  **Checking content of node with physicalVersionNumber** - checking the consistence with the value in entity saved in database
+6.  **Checking content of node with physicalVersionOf** - consistence with the value in entity saved in database
+
+In case of success the ARCLib Xml is stored to index using the state **PROCESSED**.
 
 This table describes the detailed mapping of generated values to the elements of ARCLibXml.
 
