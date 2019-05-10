@@ -202,7 +202,7 @@ Sample JSON config (contains all possible configuration parameters):
 
 If there are more instances of the same task in the Workflow definition, e.g. multiple Antivirus instances, it is needed to write separate configuration for every instance. The configuration is mapped to the instances in the order as they are mentioned in JSON. 
 
-E.g {"antivirus":[ {"type":"CLAMAV","cmd":["clamscan","-r"],"infectedSipAction":"QUARANTINE"}, {"type":"CLAMAV","cmd":["clamscan","-r"],"infectedSipAction":"IGNORE"}]} would mean that the first CLAMAV instance in the Workflow definition is configured to QUARANTINE infected files while the second one to IGNORE them.
+E.g ```{"antivirus":[ {"type":"CLAMAV","cmd":["clamscan","-r"],"infectedSipAction":"QUARANTINE"}, {"type":"CLAMAV","cmd":["clamscan","-r"],"infectedSipAction":"IGNORE"}]}``` would mean that the first CLAMAV instance in the Workflow definition is configured to QUARANTINE infected files while the second one to IGNORE them.
 
 Currently there are three tasks there are configurable by workflow config: *Format identification tool*, *Fixity checker* and *Antivirus*.
 
