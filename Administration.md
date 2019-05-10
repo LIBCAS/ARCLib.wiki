@@ -43,19 +43,22 @@ Accessing the debugging version of Archival storage running at `/arclib/debug`:
 3.  **forget**: `/{batchId}/forget` - deletes batch and all its respective ingest workflows, applicable only for batches processed using a producer profile in the **debugging mode**, accessible for user with `Roles.ADMIN, Roles.SUPER_ADMIN and Roles.ARCHIVIST`
 
 # Logging
-Each day there are three files created containing the specific groups of logs: 
+Each day there are four files created containing the specific groups of logs: 
 1. **arclib.{DATE}.log** - info log file
 
 2. **arclib.debug.{DATE}.log** - debug log file
 
 3. **arclib.error.{DATE}.log** - error log file
 
-There are five levels of logs:
+4. **arclib.audit.{DATE}.log** - audit log file
 
-| **Log level** | **Console** | **Debug log file** | **Info log file** | **Error log file** | **Description** |
+There are five levels of logs + the audit logs:
+
+| **Log level** | **Console** | **Debug log file** | **Info log file** | **Error log file** | **Audit log file** | **Description** |
 | -------- | -------- | --------- | --------- | --------- | --------- |
-| **ERROR** | X | X | X | X | fatal errors |
-| **WARN** | X | X | X | - | unexpected states that are not fatal errors | 
-| **INFO** | X | X | X | - | high level information | 
-| **DEBUG** | X | X | - | -  | medium level information | 
-| **TRACE** | X | - | - | - | low level information | 
+| **ERROR** | X | X | X | X | - | fatal errors |
+| **WARN** | X | X | X | - | - | unexpected states that are not fatal errors | 
+| **INFO** | X | X | X | - | - | high level information | 
+| **DEBUG** | X | X | - | - | - | medium level information | 
+| **TRACE** | X | - | - | - | - | low level information | 
+| **AUDIT** | X | - | - | - | X | audit information |
