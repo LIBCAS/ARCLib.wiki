@@ -52,7 +52,7 @@ Each day there are four files created containing the specific groups of logs:
 
 4. **arclib.audit.{DATE}.log** - audit log file
 
-There are five levels of logs + the audit logs:
+There are five levels of logs + audit logs:
 
 | **Log level** | **Console** | **Debug log file** | **Info log file** | **Error log file** | **Audit log file** | **Description** |
 | -------- | -------- | --------- | --------- | --------- | --------- | ----------- |
