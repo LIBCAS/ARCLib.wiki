@@ -64,15 +64,16 @@ There are five levels of logs + audit logs:
 | **AUDIT** | X | - | - | - | X | audit information |
 
 # Process of generation of sample data
+To generate new ArclibXml sample data and store them to the appropriate folder, perform the following steps (on localhost and production server respectively).
 
 ON LOCALHOST:
 1. **generate sample ArclibXml** - run ingest on a test package and save resulting ArclibXml
 2. **generate all version of ArclibXml** - call endpoint `/api/administration/generateSampleArclibXmls`, with the path to the sample ArclibXml from the step one:
-        a) rewrites test data in folder `sampleData` (ArclibXMLs and their hashes)
-	b) rewrites test data (init.sql) for database
+   2.1 rewrites test data in folder `sampleData` (ArclibXMLs and their hashes)
+   2.2 rewrites test data (init.sql) for database
 3. **copy data to archival storage** - call endpoint `/api/administration/copy_to_archival_storage_data`, with the path to `arclib/src/main/resources/sampleData` and absolute path to `archival-storage/data/arclib`
 
 ON REMOTE:
 1. **deploy Arclib**
 2. copy folder `arclib/src/main/resources/sampleData` from localhost to `/tmp` folder on server (accessible to all users)
-3. **copy data to archival storage** - call endpoint `/api/administration/copySampleDataToArchivalStorage`, wth the path to `sampleData` a path to `archival-storage/data/arclib`
+3. **copy data to archival storage** - call endpoint `/api/administration/copySampleDataToArchivalStorage`, with the path to `sampleData` and path to `archival-storage/data/arclib`
