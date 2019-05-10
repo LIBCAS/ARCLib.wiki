@@ -63,7 +63,7 @@ There are five levels of logs + audit logs:
 | **TRACE** | X | - | - | - | - | low level information | 
 | **AUDIT** | X | - | - | - | X | audit information |
 
-# Process of generation of sample data ArclibXml
+# Process of generation of sample data
 
 ON LOCALHOST:
 1. **generate sample ArclibXml** - run ingest on a test package and save resulting ArclibXml
