@@ -64,7 +64,7 @@ It consists of the following phases:
 
 The generated ARCLibXML is validated using **ArclibXmlValidator**. Validation process consists of six parts:
 1.  **XML schema validation** - METS, ARCLIB_XSD, PREMIS
-2.  **Checking existence of required nodes** - `src/main/resources/arclibXmlValidationChecks.txt`
+2.  **Checking existence of required nodes** - `src/main/resources/index/arclibXmlDefinition.csv`
 3.  **Checking content of node with AIP id** - checking the consistence with the value in entity saved in database
 4.  **Checking content of node with authorial id** - checking the consistence with the value in entity saved in database
 5.  **Checking content of node with physicalVersionNumber** - checking the consistence with the value in entity saved in database
