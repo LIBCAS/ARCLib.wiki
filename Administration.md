@@ -64,7 +64,7 @@ There are five levels of logs + audit logs:
 | **AUDIT** | X | - | - | - | X | audit information |
 
 # Process of generation of sample data
-To generate new ArclibXml sample data and store them to the appropriate folder (`src/main/resources/sampleData`), perform the following steps (on localhost and production server respectively).
+To generate new ARClibXml sample data (e.g. after a new specification of ARCLibXml) perform the following steps (on localhost and production server respectively).
 
 ON LOCALHOST:
 1. **generate sample ArclibXml** - run ingest on a test package and save the resulting ArclibXml to a desired path
