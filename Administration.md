@@ -73,14 +73,12 @@ ON LOCALHOST:
 	- system rewrites sample data (init.sql) for database
 
 3. **update sample data at archival storage** - call endpoint `/api/administration/update_sample_archival_storage_data`, with the path to `arclib/src/main/resources/sampleData` and absolute path to `archival-storage/data/arclib`:
-        
-- system rewrites the sample data at archival storage (replacing files and folders having the same file names) while keeping other data untouched
-        
- - (Optional, **WARRNING: cleans all data at archival storage**) to perform a full clean up of data at archival storage call the endpoint `/api/administration/clean_up_archival_storage_data` before calling the `/api/administration/update_sample_archival_storage_data` endpoint
+	- system rewrites the sample data at archival storage (replacing files and folders having the same file names) while keeping other data untouched 
+	- (Optional, **WARRNING: cleans all data at archival storage**) to perform a full clean up of data at archival storage call the endpoint `/api/administration/clean_up_archival_storage_data` before calling the `/api/administration/update_sample_archival_storage_data` endpoint
 
 ON REMOTE:
 1. **deploy Arclib**
 2. copy folder `arclib/src/main/resources/sampleData` from localhost to `/tmp` folder on server (accessible to all users)
 3. **update sample data at archival storage** - call endpoint `/api/administration/update_sample_archival_storage_data`, with the path to `sampleData` and path to `archival-storage/data/arclib`
-      - system rewrites the sample data at archival storage (replacing files and folders having the same file names) while keeping other data untouched
-     - (Optional, **WARRNING: cleans all data at archival storage**) to perform a full clean up of data at archival storage call the endpoint `/api/administration/clean_up_archival_storage_data` before calling the `/api/administration/update_sample_archival_storage_data` endpoint
+	- system rewrites the sample data at archival storage (replacing files and folders having the same file names) while keeping other data untouched
+	- (Optional, **WARRNING: cleans all data at archival storage**) to perform a full clean up of data at archival storage call the endpoint `/api/administration/clean_up_archival_storage_data` before calling the `/api/administration/update_sample_archival_storage_data` endpoint
