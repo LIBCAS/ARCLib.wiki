@@ -67,13 +67,18 @@ There are five levels of logs + audit logs:
 To generate new ArclibXml sample data and store them to the appropriate folder (`src/main/resources/sampleData`), perform the following steps (on localhost and production server respectively).
 
 ON LOCALHOST:
-1. **generate sample ArclibXml** - run ingest on a test package and save resulting ArclibXml
-2. **generate all version of ArclibXml** - call endpoint `/api/administration/generateSampleArclibXmls`, with the path to the sample ArclibXml from the step one:
-	- system rewrites test data in folder `sampleData` (ArclibXMLs and their hashes)
-	- system rewrites test data (init.sql) for database
-3. **copy data to archival storage** - call endpoint `/api/administration/copy_to_archival_storage_data`, with the path to `arclib/src/main/resources/sampleData` and absolute path to `archival-storage/data/arclib`
+1. **generate sample ArclibXml** - run ingest on a test package and save the resulting ArclibXml to a desired path
+2. **generate all versions of ArclibXml** - call endpoint `/api/administration/generateSampleArclibXmls`, with the path to the sample ArclibXml from the step one:
+	- system rewrites sample data in folder `sampleData` (ArclibXMLs and their hashes)
+	- system rewrites sample data (init.sql) for database
+
+3. **update sample data at archival storage** - call endpoint `/api/administration/update_sample_archival_storage_data`, with the path to `arclib/src/main/resources/sampleData` and absolute path to `archival-storage/data/arclib`:
+        - system rewrites the sample data at archival storage (replacing files and folders having the same file names) while keeping other data untouched
+         - (Optional, **WARRNING: cleans all data at archival storage**) to perform a full clean up of data at archival storage call the endpoint `/api/administration/clean_up_archival_storage_data` before calling the `/api/administration/update_sample_archival_storage_data` endpoint
 
 ON REMOTE:
 1. **deploy Arclib**
 2. copy folder `arclib/src/main/resources/sampleData` from localhost to `/tmp` folder on server (accessible to all users)
-3. **copy data to archival storage** - call endpoint `/api/administration/copySampleDataToArchivalStorage`, wth the path to `sampleData` a path to `archival-storage/data/arclib`
+3. **update sample data at archival storage** - call endpoint `/api/administration/update_sample_archival_storage_data`, with the path to `sampleData` and path to `archival-storage/data/arclib`
+      - system rewrites the sample data at archival storage (replacing files and folders having the same file names) while keeping other data untouched
+     - (Optional, **WARRNING: cleans all data at archival storage**) to perform a full clean up of data at archival storage call the endpoint `/api/administration/clean_up_archival_storage_data` before calling the `/api/administration/update_sample_archival_storage_data` endpoint
