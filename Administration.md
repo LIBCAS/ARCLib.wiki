@@ -63,7 +63,7 @@ There are five levels of logs + audit logs:
 | **TRACE** | X | - | - | - | - | low level information | 
 | **AUDIT** | X | - | - | - | X | audit information |
 
-# Process of generation of sample data
+# Process of generation of sample data (for developers only)
 To generate new ARClibXml sample data (e.g. after a new specification of ARCLibXml) perform the following steps (on localhost and production server respectively).
 
 ON LOCALHOST:
