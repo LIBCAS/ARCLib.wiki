@@ -14,7 +14,7 @@
 8.  Leave *transfer area path* empty
 9.  Click *Submit* and wait until the SIP package is uploaded (that can take up to several minutes depending on the internet connection), after the successfull upload you will get a message about the success (unsuccess respectively)
 10.  In the GUI open the page *Ingest batches* and navigate to the most recent batch (attribute *Created*), click on the batch
-11.  Wait until the batch changes state from `Processing` to `Processed` (repeatedly refresh the page) or check for any incident that occured during the Ingest process (to see how to solve incidents please refer to the WIKI page *Ingest batches*)
+11.  Wait until the batch changes state from `Processing` to `Processed` or check for any incident that occured during the Ingest process (to see how to solve incidents please refer to the WIKI page *Ingest batches*)
 12.  In the GUI open the page `AIP search`, leave everything blank and click **Send**
 13.  Navigate to the line where the *Authorial ID* equals to `Hlasy ze Siona, 1861-1916` and click the line
 14.  See the Ingest result and click **Download XML** to download the generated ARCLibXML
