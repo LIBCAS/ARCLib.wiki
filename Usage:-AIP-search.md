@@ -14,7 +14,7 @@ The indexed fields are grouped by the sections of ARCLibXml. There are three ind
 
 Every ARCLibXml has saved in index the associated state of AIP package:
 - `null` - AIP is saved only locally in ARClib, but has not yet been persisted in Archival storage
-- `ARCHIVED` - AIP has been successfully persisted in Archival storage
+- `ARCHIVED` - AIP has been successfully persisted at Archival storage
 - `DELETED` - AIP has been physically deleted from the Archival storage
 - `REMOVED` - AIP has been logically removed
 
