@@ -10,13 +10,18 @@ The page allows users:
 The indexed fields are grouped by the sections of ARCLibXml. There are three indexed fields that are not incluced in the ARCLibXml:
 * **Producer ID**: id of the producer that owns the ingested AIP
 * **User ID**: id of the user that ingested the AIP
-* **State**: state of the AIP, one of: `PROCESSED`, `PERSISTED`, `REMOVED`, `DELETED`
+* **AIP state**: state of the AIP at archival storage
 
 Every ARCLibXml has saved in index the associated state of AIP package:
-- `PROCESSED` - AIP is saved only locally in ARClib, but has not yet been persisted in Archival storage
-- `PERSISTED` - AIP is saved both in ARClib and in Archival storage 
-- `REMOVED` - AIP has been removed
-- `DELETED` - AIP has been deleted
+- `null` - AIP is saved only locally in ARClib, but has not yet been persisted in Archival storage
+- `PRE_PROCESSING` - phase before processing, during which, for example, the checksum of the object is verified after the transfer
+-  `PROCESSING` - object is being processed (creating/deleting/rollback), used for both SIP and XML, stored also at storage layer
+- `ARCHIVED` - object creation has finished and now is archived, used for both SIP and XML, stored also at storage layer
+- `ROLLED_BACK` - object processing has failed and so its file content was physically deleted from the storage, used for both SIP and XML, record itself remains in database and also in storage
+- `DELETED` - object has been physically deleted from the storage, used only for SIP (XMLs cant be deleted), stored also at storage layer
+- `REMOVED` - object has been logically removed: it exists in storage but should not be accessible to all users, used only for SIP (XMLs cant be removed), stored also at storage layer
+- `ARCHIVAL_FAILURE` - object archiving has failed and following rollback has also failed
+- `DELETION_FAILURE` - object deletion has failed
 
 The field **document** enables full text searching in ARCLibXml documents.
 
