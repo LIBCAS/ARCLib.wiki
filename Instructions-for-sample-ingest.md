@@ -1,4 +1,4 @@
-1.  Download the test SIP package accessible from https://drive.google.com/drive/folders/1qPFCwxmIELycSbFRdlj4k3HSSY7YmsPh?usp=sharing (alternatively use this version of the same SIP package that has a reduced size after removing the files of image type: https://drive.google.com/drive/folders/1-xAkjv2dIMqyEd6e2wrNCZxZlN8PdtGB?usp=sharing)
+1.  Download the test SIP package accessible from https://drive.google.com/open?id=1XTCEYI6jdoSgA5vPRaTP4_twilSp6jrT (alternatively use this version of the same SIP package that has a reduced size after removing the files of image type: https://drive.google.com/open?id=1_UJ-EaQklhwGnTLvnKSPQF4NJ2zbE_V2)
 2.  In the GUI open the page *Ingest*
 3.  As the *SIP content* upload the downloaded SIP (.zip file)
 4.  As the *hash type* select `MD5`
