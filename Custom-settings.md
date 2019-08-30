@@ -76,7 +76,7 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 - fileStorage: `fileStorage` - this is the transfer area for storing of SIP package before the ingestion<br>
 
 **spring.servlet.multipart**
-- location: `multipart_tmp` - directory used by spring as temporary storage for uploaded files
+- location: `${user.dir}/multipart_tmp` - directory used by spring as temporary storage for uploaded files
 
 ### ARCLibXml validation
 **arclib.arclibXmlValidator**<br>
