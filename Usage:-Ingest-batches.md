@@ -19,7 +19,10 @@ packages belonging the batch are in the state `Processing`
 the batch can be resumed again
 
 - **Processed** – ingest workﬂows of all SIP packages of the batch
-have either successfully or unsuccessfully finished
+have successfully finished
+
+- **Processed with failures** – ingest workﬂows of all SIP packages of the batch
+have finished, some have finished unsuccessfully
 
 - **Canceled** – execution of batch has been canceled on request of
 the user or because of multiple failures of SIP ingest workﬂows, batch is canceled automatically in the moment when more 
