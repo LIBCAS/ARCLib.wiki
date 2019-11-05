@@ -6,15 +6,15 @@ The configuration file located at /src/main/resources/application.yml is packed 
 ### Database
 **spring.datasource**
 
-- url: `jdbc:postgresql://localhost:5432/arclib`<br>
-- username: `arclib`<br>
-- password: `vuji61oilo`<br>
+- url: `DB URL`<br>
+- username: `DB user`<br>
+- password: `DB password`<br>
 
 **liquibase**
 
-- url: `jdbc:postgresql://localhost:5432/arclib`<br>
-- user: `arclib`<br>
-- password: `vuji61oilo`<br>
+- url: `DB URL`<br>
+- user: `DB user`<br>
+- password: `DB password`<br>
 
 ### Solr
 **solr**
@@ -37,13 +37,13 @@ The configuration file located at /src/main/resources/application.yml is packed 
 
 - host: `smtp.gmail.com`<br>
 - port: `465`<br>
-- username: `noreplay@inqool.cz`<br>
-- password: `blah38espro`<br>
+- username: `email`<br>
+- password: `email password`<br>
 - protocol: `smtp`<br>
 
 **mail.sender**
 
-- email: `noreply@arclib.lib.cas.cz`<br>
+- email: `email`<br>
 - name: `Aplikace Arclib`
 
 ### Security
