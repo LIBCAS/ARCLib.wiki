@@ -209,12 +209,12 @@ The ingest workflow process is able to be configured with the provided JSON conf
 
 Sample JSON config (contains all possible configuration parameters):
 ```
-{"fixityCheck": [{ "continueOnMissingFiles": true, "continueOnUnsupportedChecksumType": true, "continueOnInvalidChecksums": true }],"antivirus":[ {"type":"CLAMAV","cmd":["clamscan","-r"],"infectedSipAction":"QUARANTINE"}], "formatIdentification":[{"type":"DROID","parsedColumn": "PUID", "pathsAndFormats":[ {"filePath":"this/is/a/filepath", "format":"fmt/101"}, {"filePath":"this/is/another/filepath", "format":"fmt/993"} ]}]}
+{"fixityCheck": {"0":{ "continueOnMissingFiles": true, "continueOnUnsupportedChecksumType": true, "continueOnInvalidChecksums": true }},"antivirus":{"0":{"type":"CLAMAV","cmd":{"0":"clamscan","1":"-r"},"infectedSipAction":"QUARANTINE"}}, "formatIdentification":{"0":{"type":"DROID","parsedColumn": "PUID", "pathsAndFormats":{"0":{"filePath":"this/is/a/filepath", "format":"fmt/101"},"1":{"filePath":"this/is/another/filepath", "format":"fmt/993"} }}}}
 ```
 
 If there are more instances of the same task in the Workflow definition, e.g. multiple Antivirus instances, it is needed to write separate configuration for every instance. The configuration is mapped to the instances in the order as they are mentioned in JSON. 
 
-E.g ```{"antivirus":[ {"type":"CLAMAV","cmd":["clamscan","-r"],"infectedSipAction":"QUARANTINE"}, {"type":"CLAMAV","cmd":["clamscan","-r"],"infectedSipAction":"IGNORE"}]}``` would mean that the first CLAMAV instance in the Workflow definition is configured to QUARANTINE infected files while the second one to IGNORE them.
+E.g ```{"antivirus":{"0":{"type":"CLAMAV","cmd":{"0":"clamscan","1":"-r"},"infectedSipAction":"QUARANTINE"}, "1":{"type":"CLAMAV","cmd":{"0":"clamscan","1":"-r"},"infectedSipAction":"IGNORE"}}}``` would mean that the first CLAMAV instance in the Workflow definition is configured to QUARANTINE infected files while the second one to IGNORE them.
 
 Currently there are three tasks there are configurable by workflow config: *Format identification tool*, *Fixity checker* and *Antivirus*.
 
