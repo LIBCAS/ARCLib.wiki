@@ -6,7 +6,7 @@
 6.  As a *producer profile* select the profile with the external ID `901`
 7.  Insert the following *workflow configuration*:
 
-    ```json
+```json
 {
   "fixityCheck": {
     "0": {
@@ -33,7 +33,8 @@
     }
   }
 }
-    ```
+```
+
 8.  Leave *transfer area path* empty
 9.  Click *Submit* and wait until the SIP package is uploaded (that can take up to several minutes depending on the internet connection), after the successfull upload you will get a message about the success (unsuccess respectively)
 10.  In the GUI open the page *Ingest batches* and navigate to the most recent batch (attribute *Created*), click on the batch
