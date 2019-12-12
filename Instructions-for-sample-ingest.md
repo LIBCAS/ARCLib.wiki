@@ -6,10 +6,33 @@
 6.  As a *producer profile* select the profile with the external ID `901`
 7.  Insert the following *workflow configuration*:
 
-    ```
-    {"fixityCheck": [{ "continueOnMissingFiles": true, "continueOnUnsupportedChecksumType": true, "continueOnInvalidChecksums": 
-    true }],"antivirus":[{"type":"CLAMAV","cmd":["clamscan","-r"],"infectedSipAction":"QUARANTINE"}], "formatIdentification":    
-    [{"type":"DROID","parsedColumn": "PUID", "pathsAndFormats":[]}]}
+    ```json
+{
+  "fixityCheck": {
+    "0": {
+      "continueOnMissingFiles": true,
+      "continueOnUnsupportedChecksumType": true,
+      "continueOnInvalidChecksums": true
+    }
+  },
+  "antivirus": {
+    "0": {
+      "type": "CLAMAV",
+      "cmd": {
+        "0": "clamscan",
+        "1": "-r"
+      },
+      "infectedSipAction": "QUARANTINE"
+    }
+  },
+  "formatIdentification": {
+    "0": {
+      "type": "DROID",
+      "parsedColumn": "PUID",
+      "pathsAndFormats": {}
+    }
+  }
+}
     ```
 8.  Leave *transfer area path* empty
 9.  Click *Submit* and wait until the SIP package is uploaded (that can take up to several minutes depending on the internet connection), after the successfull upload you will get a message about the success (unsuccess respectively)
