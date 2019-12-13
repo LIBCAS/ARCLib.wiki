@@ -41,7 +41,7 @@ Attribute *external ID* at ingest workflow is assigned internally by system, but
 
 | Action | Description |
 | ------ | ----------- |
-| **Solve incident** | user selects checkboxes for incidents that he wants to resolve with a new workflow configuration, from the drop down list chooses the operation **Solve** and in the text area **Workflow configuration** provides the new configuration |
+| **Solve incident** | user selects checkboxes for incidents that he wants to resolve with a new workflow configuration, from the drop down list chooses the operation **Solve** and in the text area **Workflow configuration** provides the new configuration. The new configuration rewrites the old one **completely** i.e. not only rewrites configuration for the task which invoked the incident but also for all subsequent tasks. Typical replacement scenario is therefore copy the old configuration and just add/rewrite config for the task which invoked the incident.  |
 | **Cancel incident** | user selects checkboxes for incident that he wants to cancel, from the drop down list chooses the operation **Cancel** and in the text area **Reason** provides a reason for the cancelation |
 
 ## Ingest workflow detail
