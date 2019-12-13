@@ -169,8 +169,7 @@ Format identification with **DROID** consists of these stages:
 
 2. **export profile**: DROID is called to export the result of the specified profile to a **CSV file** with one row for each format for each file profiled (if a file has multiple format identifications, then a separate row will be written out for each identification made)
 
-3. **parse CSV**: from the **CSV file** with the exported profile ARCLib parses out the values of the specified column (e.g. **PUID**)
-
+3. **parse CSV**: from the **CSV file** with the exported profile ARCLib parses out the PUID values
 ### Fixity checker
 This task verifies fixity of files specified in SIP META XML (e.g. main METS). There are three types of errors that can occur during the verification:
 
@@ -230,7 +229,6 @@ Sample JSON config (contains all possible configuration parameters):
   "formatIdentification": {
     "0": {
       "type": "DROID",
-      "parsedColumn": "PUID",
       "pathsAndFormats": {
         "0": {
           "filePath": "this/is/a/filepath",
@@ -279,7 +277,6 @@ Currently there are three tasks there are configurable by workflow config: *Form
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|
 | `/formatIdentification/type` | type of format identification tool| currently only one supported type: `DROID` |
-| `/formatIdentification/parsedColumn` | column parsed from the CSV file with results of the identification created by DROID | one of the values specified in `cz.cas.lib.arclib.service.formatIdentification.droid.CsvResultColumn` |
 | `/formatIdentification/pathsAndFormats`| file paths to files and respective predefined formats | - |
 | `/formatIdentification/pathsAndFormats/filePath` | regex specifying file paths to files | e.g. this/is/a/filepath |
 | `/formatIdentification/pathsAndFormats/format`| PUID of the predefined format | e.g. fmt/993 |
