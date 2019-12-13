@@ -28,7 +28,6 @@
   "formatIdentification": {
     "0": {
       "type": "DROID",
-      "parsedColumn": "PUID",
       "pathsAndFormats": {}
     }
   }
