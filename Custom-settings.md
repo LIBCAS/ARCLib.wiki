@@ -120,9 +120,9 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 **arclib**
 - deleteSipFromTransferArea: `true` - if true, the SIP package is deleted from the transfer area after the ingest workflow finished successfully <br>
 - aipStoreRetries: `3` - number of retries to store AIP to archival storage <br>
-- aipStoreTimeout: `PT1M` - timeout to wait between retries to store AIP to archival storage <br>
+- aipStoreTimeout: `PT1M` - timeout to wait between retries to store AIP to archival storage (in PnYnMnDTnHnMnS or PnW format of ISO 8601)<br>
 - aipSavedCheckRetries: `10` - number of retries to check that AIP was stored successfully to archival storage <br>
-- aipSavedCheckTimeout: `PT1M` - timeout to wait between retries to check that AIP was stored sucessfully to archival storage<br>
+- aipSavedCheckTimeout: `PT1M` - timeout to wait between retries to check that AIP was stored sucessfully to archival storage (in PnYnMnDTnHnMnS or PnW format of ISO 8601)<br>
 - keepAliveUpdateTimeout: `10` - minimal interval in which the frontend needs to call keep alive endpoint during the editation of ARCLibXml <br>
 
 # Application.properties
