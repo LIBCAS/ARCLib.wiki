@@ -8,59 +8,24 @@ Please follow this guide to add 3rd party JARs to your maven repositories:<br>
 https://maven.apache.org/guides/mini/guide-3rd-party-jars-local.html
 
 ## SOLR
-### Creation/change of core for entities
-*NOTE: This guide assumes that the SOLR instance is installed at the path `/var/solr` as a system service named `solr` and there is a privileged user account for SOLR with username:password combination equal to `solr:solr`*
-
-Repeat the folowing process for core entities: `batch`, `ingestIssue`, `producerProfile`, `test`, `user`:
-
-If the core entity already exists, first it should be removed in SOLR GUI (*host:***8983/solr/**).
+### Creation of collections
+**NOTE:** This guide assumes that the SOLR instance is installed at the path `/var/solr` as a system service named `solr` and there is a privileged user account for SOLR. Also the configset directory located in solr/server/solr should contain predefined configsets: https://drive.google.com/open?id=1lK573qxM9GL2alARYpml2cOktmtAohyM
 
 ```
 sudo systemctl stop solr
 sudo su solr
 cd /var/solr/data
-rm -rf {name of the entity}
-cp -r example {name of the entity}
-chmod -R 755 {name of the entity}
-exit
+solr delete -c arclibDomainC
+solr delete -c formatC
+solr delete -c formatDefinitionC
+solr delete -c ingestIssueC
+solr delete -c arclibXmlC
+solr create -c arclibDomainC -d arclib-managed
+solr create -c formatC -d arclib-managed
+solr create -c formatDefinitionC -d arclib-managed
+solr create -c ingestIssueC -d arclib-managed
+solr create -c arclibXmlC -d arclib-arclibXmlC-schema
 sudo systemctl start solr
-```
-In SOLR GUI: *core admin* -> *add core*, fill the following
-```
-name: {name of the entity}
-instanceDir: {name of the entity}
-dataDir: data
-config: solrconfig.xml
-schema: managed-schema
-```
-
-### Creation/change of core for ARCLib Xml and ARCLib Xml test
-If the core entities already exist, first they should be removed in SOLR GUI.
-```
-sudo systemctl stop solr
-sudo su solr
-cd /var/solr/data
-rm -rf arclibXml
-rm -rf arclib_xml_test
-cp -r example arclibXml
-cp -r example arclib_xml_test
-rm arclibXml/conf/managed-schema
-rm arclib_xml_test/conf/managed-schema
-exit
-```
-Copy **schema.xml** and **solrconfig.xml** from project sources folder located at `resources/index/config` to `/var/solr/data/arclibXml/conf/` and `/var/solr/data/arclib_xml_test/conf/`.
-```
-chown -R solr:solr /var/solr/data/arclibXml/conf/schema.xml /var/solr/data/arclibXml/conf/solrconfig.xml
-chown -R solr:solr /var/solr/data/arclib_xml_test/conf/schema.xml /var/solr/data/arclib_xml_test/conf/solrconfig.xml
-```
-
-In SOLR GUI: core admin -> add core, fill the following using entity names `arclibXml` and `arclib_xml_test`
-```
-name: {name of entity}
-instanceDir: {name of entity}
-dataDir: data
-config: solrconfig.xml
-schema: schema.xml
 ```
 
 ## Deploying of ARCLib (with DB cleanup)
