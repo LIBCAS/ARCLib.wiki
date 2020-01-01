@@ -28,6 +28,12 @@ solr create -c arclibXmlC -d arclib-arclibXmlC-schema
 sudo systemctl start solr
 ```
 
+### Updating schema.xml
+To update schema.xml of arclibXmlC collection:
+ * update the schema.xml in configsets folder (arclib-arclibXmlC-schema)
+ * `solr/server/scripts/cloud-scripts/zkcli.sh -cmd upconfig -zkhost localhost:9983 -collection arclibXmlC -confname arclib-arclibXmlC-schema -confdir solr/server/solr/configsets/arclib-arclibXmlC-schema/conf`
+ * POST http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC
+
 ## Deploying of ARCLib (with DB cleanup)
 *Replace {name of user} with the name of the user and {name of jar} with the file name of the jar with the compiled sources of ARCLib, e.g. arclib-1.15.64.jar.*
 ```
