@@ -1,15 +1,22 @@
 This page describes the organization of data in ARCLib so that the administrator can explore and debug the data. Moreover, it describes the debugging process of a running instance of ARCLib and logging.
 
 # Organization of data
+
 ## Transfer area
-- transfer area is by default mapped to the `fileStorage` folder located at the root of the project, the folder path is configurable in `application.yml` (it can be mapped to an external storage as `NFS` or `SFTP`)
-- every producer has its own folder in transfer area
-- producer adds SIP packages to be ingested into his folder or to subfolders of this folder
-- SIP packages are stored in the format: **packageName.zip** + **packageName.sums**, the file extensions **.zip** a **.sums** are compulsory
-- encoding of **packageName.sums** is UTF-8
-- file content of **packageName.sums** respects the format:
-    **{FIXITY TYPE}** **{FIXITY VALUE}**, fixity type is one of: `MD5, Crc32, Sha512`, e.g. _MD5 8501E49E4A2A5FA4BD1843E674C1B1D5_
-- if the parameter `deleteSipFromTransferArea` in `application.yml` is set to true, SIP packages are deleted after the successfull finish of ingest workflow process
+
+* Transfer area is mapped to the folder configured in `application.yml`.
+* Every producer has its own folder in transfer area (attribute of the producer entity).
+* Every [ingest routine](Usage:-Ingest-routines) can be mapped to a custom folder nested anywhere inside the folder of the related producer by setting its transfer area attribute. If the attribute is not set, routine is mapped to the root folder of the producer.
+* Producer adds SIP packages to the folder mapped with the routine.
+* When the routine job is triggered by the CRON period, ARCLib worker nodes starts copying SIPs into the ARCLib workspace as part of the ingest workflow. Only SIPs located directly in the mapped folder are processed.
+* If the parameter `deleteSipFromTransferArea` in `application.yml` is set to true, SIP packages are deleted after the successful finish of ingest workflow process.
+
+### Requirements for the SIP packages saved in transfer area
+* SIP packages must respect the format: **packageName.zip** + **packageName.sums**, the file extensions **.zip** a **.sums** are compulsory
+* the name of the root folder contained in the zipped file must have the same name as the zipped file (without the `.zip` file extension)
+* encoding of **packageName.sums** must be in UTF-8
+* file content of **packageName.sums** must respect the format:
+**{FIXITY TYPE}** **{FIXITY VALUE}**, fixity type is one of: `MD5, Crc32, Sha512`, e.g. *MD5 8501E49E4A2A5FA4BD1843E674C1B1D5*
 
 ## Workspace
 
