@@ -1,3 +1,35 @@
+# Table of Content
+
+- [Dependencies](#dependencies)
+  * [Database](#database)
+  * [ClamAV](#clamav)
+  * [DROID](#droid)
+  * [Solr](#solr)
+- [Setup](#setup)
+  * [Building of ARCLib](#building-of-arclib)
+  * [SOLR](#solr)
+    + [Creation of collections](#creation-of-collections)
+    + [Updating schema.xml](#updating-schemaxml)
+  * [Deploying of ARCLib (with DB cleanup)](#deploying-of-arclib--with-db-cleanup-)
+  * [Initializing file format index](#initializing-file-format-index)
+  * [Staging server](#staging-server)
+- [Custom Settings](#custom-settings)
+  * [Application.yml](#applicationyml)
+    + [Database](#database-1)
+    + [Solr](#solr-1)
+    + [Deployment mode](#deployment-mode)
+    + [Archival storage](#archival-storage)
+    + [Mail](#mail)
+    + [Security](#security)
+    + [Paths to folders](#paths-to-folders)
+    + [ARCLibXml validation](#arclibxml-validation)
+    + [Paths to the XML schemas](#paths-to-the-xml-schemas)
+    + [Path to scripts](#path-to-scripts)
+    + [Namespaces](#namespaces)
+    + [Pronom](#pronom)
+    + [Other parameters](#other-parameters)
+  * [Application.properties](#applicationproperties)
+
 # Dependencies
  
 ## Database
