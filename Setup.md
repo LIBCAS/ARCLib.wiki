@@ -31,7 +31,7 @@ sudo systemctl start solr
 ### Updating schema.xml
 To update schema.xml of arclibXmlC collection:
  * update the schema.xml in configsets folder (arclib-arclibXmlC-schema)
- * `solr/server/scripts/cloud-scripts/zkcli.sh -cmd upconfig -zkhost localhost:9983 -collection arclibXmlC -confname arclib-arclibXmlC-schema -confdir solr/server/solr/configsets/arclib-arclibXmlC-schema/conf`
+ * `solr/server/scripts/cloud-scripts/zkcli.sh -cmd upconfig -zkhost localhost:9983 -collection arclibXmlC -confname arclibXmlC -confdir solr/server/solr/configsets/arclib-arclibXmlC-schema/conf`
  * POST http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC
 
 ## Deploying of ARCLib (with DB cleanup)
