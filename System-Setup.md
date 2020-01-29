@@ -1,6 +1,7 @@
 # Table of Content
 
 - [Dependencies](#dependencies)
+  * [Java](#java)
   * [Database](#database)
   * [ClamAV](#clamav)
   * [DROID](#droid)
@@ -31,7 +32,10 @@
   * [Application.properties](#applicationproperties)
 
 # Dependencies
- 
+
+## Java
+* Java 8 OpenJDK
+
 ## Database
 * download and install **PostgreSQL** (latest should be OK, 10.5 is guaranteed)
 * create user with password, (our test instance uses `arclib`:`vuji61oilo`)
