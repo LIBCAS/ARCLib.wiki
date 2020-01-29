@@ -4,7 +4,7 @@ This page describes the organization of data in ARCLib so that the administrator
 
 ## Transfer area
 
-* Transfer area is mapped to the folder configured in `application.yml`.
+* Transfer area is mapped to the folder configured by the `fileStorage` parameter configured in `application.yml`.
 * Every producer has its own folder in transfer area (attribute of the producer entity).
 * Every [ingest routine](https://github.com/LIBCAS/ARCLib/wiki/Usage:-Ingest-routines) can be mapped to a custom folder nested anywhere inside the folder of the related producer by setting its transfer area attribute. If the attribute is not set, routine is mapped to the root folder of the producer.
 * Producer adds SIP packages to the folder mapped with the routine.
