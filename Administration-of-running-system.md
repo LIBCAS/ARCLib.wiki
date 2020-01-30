@@ -6,7 +6,7 @@ This page describes the organization of data in ARCLib so that the administrator
 
 * Transfer area is mapped to the folder configured by the `fileStorage` parameter configured in `application.yml`.
 * Every producer has its own folder in transfer area (attribute of the producer entity).
-* Every [ingest routine](Usage:-Ingest-routines) can be mapped to a custom folder nested anywhere inside the folder of the related producer by setting its transfer area attribute. If the attribute is not set, routine is mapped to the root folder of the producer.
+* Every [ingest routine](usage@ingest-routines) can be mapped to a custom folder nested anywhere inside the folder of the related producer by setting its transfer area attribute. If the attribute is not set, routine is mapped to the root folder of the producer.
 * Producer adds SIP packages to the folder mapped with the routine.
 * When the routine job is triggered by the CRON period, ARCLib worker nodes starts copying SIPs into the ARCLib workspace as part of the ingest workflow. Only SIPs located directly in the mapped folder are processed.
 * If the parameter `deleteSipFromTransferArea` in `application.yml` is set to true, SIP packages are deleted after the successful finish of ingest workflow process.
