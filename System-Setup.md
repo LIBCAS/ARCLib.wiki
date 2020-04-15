@@ -70,7 +70,7 @@
 
 ## SOLR
 ### Creation of collections
-**NOTE:** This guide assumes that the SOLR instance is installed at the path `/var/solr` as a system service named `solr` and there is a privileged user account for SOLR. Also the configset directory located in solr/server/solr should contain [predefined configsets](https://drive.google.com/open?id=1lK573qxM9GL2alARYpml2cOktmtAohyM)
+**NOTE:** This guide assumes that the SOLR instance is installed as a system service named `solr` with work dir at `/var/solr` and there is a privileged user account for SOLR. Also the configset directory located in solr/server/solr should contain [predefined configsets](https://drive.google.com/open?id=1lK573qxM9GL2alARYpml2cOktmtAohyM)
 
 ```
 sudo systemctl stop solr
