@@ -1,3 +1,32 @@
+# Table of Content
+
+- [Introduction](#introduction)
+- [Preprocessing](#preprocessing)
+  * [Versioning](#versioning)
+- [BPM tasks](#bpm-tasks)
+  * [Compulsory tasks](#compulsory-tasks)
+    + [ArclibXML extractor](#arclibxml-extractor)
+    + [ArclibXML generator](#arclibxml-generator)
+    + [Archival storage](#archival-storage)
+    + [Storage success verifier](#storage-success-verifier)
+  * [Non compulsory tasks](#non-compulsory-tasks)
+    + [Fixity generator](#fixity-generator)
+    + [Format identification tool](#format-identification-tool)
+    + [Fixity checker](#fixity-checker)
+    + [Antivirus](#antivirus)
+    + [Validator](#validator)
+  * [Error handling tasks](#error-handling-tasks)
+    + [Bpm error handler](#bpm-error-handler)
+    + [Storage error handler](#storage-error-handler)
+- [Workflow config](#workflow-config)
+  * [Format identification tool](#format-identification-tool-1)
+  * [Fixity checker](#fixity-checker-1)
+  * [Antivirus](#antivirus-1)
+- [Error handling](#error-handling)
+- [Lifecycle of an Ingest process](#lifecycle-of-an-ingest-process)
+
+# Introduction
+
 This page describes the transformation process of SIP package to AIP package using the BPM process called Ingest workflow.
 Ingest workflow consists of mandatory and voluntary BPM tasks that represent the elementary parts of the transformation process. Compulsory tasks are grouped together in the subprocess labeled `finalize ingest`, other tasks (from `format identification tool` to `fixity generator`) are optional. The SIP processsing starts in the `init event` and finishes in the `ingest success event` in case of success or `ingest error event` in case of unsuccess.
 
@@ -5,7 +34,7 @@ Ingest workflow consists of mandatory and voluntary BPM tasks that represent the
 
 The picture shows the BPM process definition of `resources/bpmn/ingestWorkflow.bpmn` opened in Camunda BPMN software.
 
-## Preprocessing
+# Preprocessing
 Just before the execution of the BPM process starts, the SIP package is preprocessed. This includes the following steps:
 * 1. verification of the hash of the incoming SIP package to the hash value supplied in the `*.sums` file
 * 2. copying of SIP package content to workspace
@@ -14,7 +43,7 @@ Just before the execution of the BPM process starts, the SIP package is preproce
 * 5. creation or assignment of existing authorial package and SIP package according to the determined level of versioning
 * 6. initialization of Ingest workflow and the BPM process variables
 
-### Versioning
+## Versioning
 ARClib automatically determines when the SIP or XML versioning needs to be performed. In case the extracted **authorial id** in combination with the **producer profile id** matches an existing authorial package in database, the versioning is triggered, otherwise new authorial package is created and no versioning is performed.
 
 a) The **XML versioning** is performed if: the SIP with the highest version number from the SIPs belonging
