@@ -1,7 +1,7 @@
 * **Accessible to**: ROLE_ARCHIVIST and ROLE_SUPER_ADMIN
 * **Usecase**: direct ingestion of a SIP package 
 
-In ARCLib data can be ingested in two ways. The first one is by using and **ingest routine** that automates the triggering of ingest for a batch of packages in a certain period of time. The second one is a **direct ingestion of one SIP package**, in this way the ingest workflow starts immededitaly.
+In ARCLib data can be ingested in two ways. The first one is by using an [ingest routine](usage@ingest-routines) that automates the triggering of ingest for a batch of packages in a certain period of time. The second one is a **direct ingestion of one SIP package**, in this way the ingest workflow starts immededitaly.
 
 | Attribute | Description|
 | ---------- | -------- |
