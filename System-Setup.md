@@ -74,7 +74,6 @@
 
 ```
 sudo su solr
-cd /var/solr/data
 solr delete -c arclibDomainC
 solr delete -c formatC
 solr delete -c formatDefinitionC
