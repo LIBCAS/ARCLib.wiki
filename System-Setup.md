@@ -73,7 +73,6 @@
 **NOTE:** This guide assumes that the SOLR instance is installed as a system service named `solr` with work dir at `/var/solr` and there is a privileged user account for SOLR. Also the configset directory located in solr/server/solr should contain [predefined configsets](https://drive.google.com/open?id=1lK573qxM9GL2alARYpml2cOktmtAohyM)
 
 ```
-sudo systemctl stop solr
 sudo su solr
 cd /var/solr/data
 solr delete -c arclibDomainC
@@ -86,7 +85,6 @@ solr create -c formatC -d arclib-managed
 solr create -c formatDefinitionC -d arclib-managed
 solr create -c ingestIssueC -d arclib-managed
 solr create -c arclibXmlC -d arclib-arclibXmlC-schema
-sudo systemctl start solr
 ```
 
 ### Updating schema.xml
