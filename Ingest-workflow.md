@@ -30,7 +30,7 @@
 This page describes the transformation process of SIP package to AIP package using the BPM process called Ingest workflow.
 Ingest workflow consists of mandatory and voluntary BPM tasks that represent the elementary parts of the transformation process. Compulsory tasks are grouped together in the subprocess labeled `finalize ingest`, other tasks (from `format identification tool` to `validator`) are optional. The SIP processsing starts in the `init event` and finishes in the `ingest success event` in case of success or `ingest error event` in case of unsuccess.
 
-![](https://github.com/LIBCAS/ARCLib/blob/master/wiki/img/ingestWorkflow.svg)
+![](https://github.com/LIBCAS/ARCLib/wiki/img/ingestWorkflow.svg)
 
 The picture shows the BPM process definition of [ingestWorkflow.bpmn](https://github.com/LIBCAS/ARCLib/blob/master/system/src/test/resources/bpmn/ingestWorkflow.bpmn) opened in Camunda BPMN software.
 
