@@ -28,20 +28,18 @@
 # Introduction
 
 This page describes the transformation process of SIP package to AIP package using the BPM process called Ingest workflow.
-Ingest workflow consists of mandatory and voluntary BPM tasks that represent the elementary parts of the transformation process. Compulsory tasks are grouped together in the subprocess labeled `finalize ingest`, other tasks (from `format identification tool` to `fixity generator`) are optional. The SIP processsing starts in the `init event` and finishes in the `ingest success event` in case of success or `ingest error event` in case of unsuccess.
+Ingest workflow consists of mandatory and voluntary BPM tasks that represent the elementary parts of the transformation process. Compulsory tasks are grouped together in the subprocess labeled `finalize ingest`, other tasks (from `format identification tool` to `validator`) are optional. The SIP processsing starts in the `init event` and finishes in the `ingest success event` in case of success or `ingest error event` in case of unsuccess.
 
 ![](https://github.com/LIBCAS/ARCLib/blob/master/wiki/img/ingestWorkflow.svg)
 
-The picture shows the BPM process definition of `resources/bpmn/ingestWorkflow.bpmn` opened in Camunda BPMN software.
+The picture shows the BPM process definition of [ingestWorkflow.bpmn](https://github.com/LIBCAS/ARCLib/blob/master/system/src/test/resources/bpmn/ingestWorkflow.bpmn) opened in Camunda BPMN software.
 
 # Preprocessing
 Just before the execution of the BPM process starts, the SIP package is preprocessed. This includes the following steps:
 * 1. verification of the hash of the incoming SIP package to the hash value supplied in the `*.sums` file
 * 2. copying of SIP package content to workspace
-* 3. computation of fixity for files in the root folder (the METS file of SIP typically does not store fixities for files as `info.xml, METS.xml, nameOfPackage.md5` located in the root folder so they need to be computed additionally)
-* 4. computation of file size for every file of the SIP
-* 5. creation or assignment of existing authorial package and SIP package according to the determined level of versioning
-* 6. initialization of Ingest workflow and the BPM process variables
+* 3. creation or assignment of existing authorial package and SIP package according to the determined level of versioning
+* 4. initialization of Ingest workflow and the BPM process variables
 
 ## Versioning
 ARClib automatically determines when the SIP or XML versioning needs to be performed. In case the extracted **authorial id** in combination with the **producer profile id** matches an existing authorial package in database, the versioning is triggered, otherwise new authorial package is created and no versioning is performed.
@@ -56,12 +54,17 @@ b) The **SIP versioning** is performed if: the SIP with the highest version numb
 
 ## Compulsory tasks
 
+### Fixity generator
+This task generates three types of fixity for the whole SIP (.zip archive with the SIP content) using algorithms `MD5`, `Sha512` and `Crc32`. The result is written in ARCLibXml to the `premis:objectCharacteristics` element of `premis:object` and the respective event is recorded in the `premis:event` of type `message digest calculation`.
+
+This task also generates `Sha512` of every SIP file and the result is written in ARCLibXml `mets:filesec`.
+
 ### ArclibXML extractor
 This task extracts metadata from original SIP using XSLT specified in a SIP profile.
 
 From the XML files of the SIP package ARCLib extracts the specified metadata and produces the primary version of ARClibXml. The process of the extraction is defined using **XSLT template** that is stored in the **SIP profile** together with the **path to the SIP META XML of the SIP** (e.g. main METS file).
 
-The sample XSLT template located at `resources/sipProfiles/comprehensiveSipProfile.xsl` provides the following mapping (it can be used as the starting point when defining custom templates).
+The sample XSLT template [comprehensiveSipProfile.xsl](https://github.com/LIBCAS/ARCLib/blob/master/system/src/test/resources/sipProfiles/comprehensiveSipProfile.xsl) provides the following mapping (it can be used as the starting point when defining custom templates).
 
 **Identity mapping:**
 
@@ -93,73 +96,13 @@ It consists of the following phases:
 
 The generated ARCLibXML is validated using **ArclibXmlValidator**. Validation process consists of six parts:
 1.  **XML schema validation** - METS, ARCLIB_XSD, PREMIS
-2.  **Checking existence of required nodes** - `src/main/resources/index/arclibXmlDefinition.csv`
+2.  **Checking existence of required nodes** - [arclibXmlDefinition.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/arclibXmlDefinition.csv)
 3.  **Checking content of node with AIP id** - checking the consistence with the value in entity saved in database
 4.  **Checking content of node with authorial id** - checking the consistence with the value in entity saved in database
 5.  **Checking content of node with physicalVersionNumber** - checking the consistence with the value in entity saved in database
 6.  **Checking content of node with physicalVersionOf** - consistence with the value in entity saved in database
 
 In case of success the ARCLib Xml is stored to index using the state **PROCESSED**.
-
-This table describes the detailed mapping of generated values to the elements of ARCLibXml.
-
-| **XPath** | **Value** |
-| --------- |-----------|
-|/METS:mets/@OBJID | id of SIP package - UUID |
-| /METS:mets/METS:metsHdr/@CREATEDATE | date and time of start of ingest workflow process |
-| /METS:mets/METS:metsHdr/@LASTMODDATE | date and time of finish of ingest workflow process |
-| /METS:mets/METS:metsHdr/METS:altRecordID[@TYPE='original SIP identifier'] | authorial id|
-| /METS:mets/METS:metsHdr/@ID | XML ID, e.g. `ARCLIIB_000000004` |
-| /METS:mets/METS:metsHdr/METS:agent/@ROLE | `CREATOR` |
-| /METS:mets/METS:metsHdr/METS:agent/@TYPE | `ORGANIZATION` |
-| /METS:mets/METS:metsHdr/METS:agent/METS:name | name of the producer |
-| /METS:mets/METS:dmdSec/METS:mdWrap[@MDTYPE='DC']<br>/METS:xmlData/dcterms:sipVersionNumber | number of the SIP version |
-| /METS:mets/METS:dmdSec/METS:mdWrap[@MDTYPE='DC']<br/METS:xmlData/dcterms:sipVersionOf | ID of the previous version SIP |
-| /METS:mets/METS:dmdSec/METS:mdWrap[@MDTYPE='DC']<br/METS:xmlData/dcterms:xmlVersionNumber | number of the XML version |
-| /METS:mets/METS:dmdSec/METS:mdWrap[@MDTYPE='DC']<br/METS:xmlData/dcterms:xmlVersionOf | ID of the previous version XML |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:objectIdentifier/premis:objectIdentifierType | `local` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:objectIdentifier/premis:objectIdentifierValue | `obj-package` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:objectCharacteristics/premis:compositionLevel | `0` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:objectCharacteristics/premis:fixity<br>/premis:messageDigestAlgorithm | `MD5` / `CRC32` / `SHA-512` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:objectCharacteristics/premis:fixity<br>/premis:messageDigest | value of the fixity |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:objectCharacteristics/premis:size | size of the SIP in bytes |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:objectCharacteristics/premis:format<br>/premis:formatDesignation/premis:formatName | `application/zip` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:objectCharacteristics/premis:format<br>/premis:formatRegistry/premis:formatRegistryName | `PRONOM` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:objectCharacteristics/premis:format<br>/premis:formatRegistry/premis:formatRegistryKey | `x-fmt/263` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:linkingEventIdentifier/<br>premis:linkingEventIdentifierType | `EventId` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:object/premis:linkingEventIdentifier/<br>premis:linkingEventIdentifierValue | one of: `ingestion_event`, `validation_event`, `quarantine_event`, `message_digest_calculation_event`, `metadata_extraction_event`, `fixity_check_event`, `format_check_event`, `format_identifiation_event`, `virus_check_event`, `metadata_modification_event` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:formatRegistryKey | `x-fmt/263` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:formatRegistryName | `PRONOM` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:creatingApplicationName| `DROID format identification tool` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:creatingApplicationVersion| application version, e.g. `DROID: version: 6.4, Signature files: 1. Type: Container Version: 20171130 File name: container-signature-20171130.xml 2. Type: Binary Version: 93 File name: DROID_SignatureFile_V93.xml` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:dateCreatedByApplication | date of identification, e.g. `2018-07-30` |
-|/METS:mets/METS:amdSec/METS:techMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/ARCLIB:formats/ARCLIB:format/ARCLIB:fileCount| count of files with the format |
-| /METS:mets/METS:amdSec/METS:digiprovMD/@ID | ID of the agent, e.g. `AGENT_003` |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:agent/premis:agentIdentifierType | `AgentID` |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:agent/premis:agentIdentifierValue | unique identifier of the agent, e.g. `agent_DROID` |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:agent/premis:agentName | name of the agent, e.g. `DROID`, `Clam Av` |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:agent/premis:agentType | type of agent, e.g. `software` |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:agent/premis:agentNote| other information about the agent, e.g. the version number |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventIdentifier/premis:eventIdentifierValue | unique identifier of the event, e.g. `EVENT_7` |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventIdentifier/premis:eventIdentifierType | `EventId`|
-| METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:linkingAgentIndentifier/<br>premis:linkingAgentIdentifierType | `AgentId` |
-| METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:linkingAgentIndentifier/<br>premis:linkingAgentIdentifierValue | unique identifier of the agent, e.g. `agent_DROID`, `agent_ClamAv` |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventDetail | non comulsory additional information, e.g. `XML was modified from the reason: XYZ` |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventType | one of: `ingestion`, `validation`, `fixity check`, `format identification`, `metadata extraction`, `quarantine`, `message digest calculation`, `virus check`, `metadata modification` |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventDateTime | e.g. `2018-04-08T10:14:41Z` |
-| /METS:mets/METS:amdSec/METS:digiprovMD/METS:mdWrap[@MDTYPE='PREMIS']<br>/METS:xmlData/premis:event/premis:eventOutcomeInformation/premis:eventOutcome | `successful` or `unsuccessful` |
-| /METS:mets/METS:fileSec/METS:fileGrp/@USE | `file` |
-| /METS:mets/METS:fileSec/METS:fileGrp/METS:file/@ID | object identifier, e.g. `obj-003` |
-| /METS:mets/METS:fileSec/METS:fileGrp/METS:file/METS:FLocat/@LOCTYPE | `OTHER` |
-| /METS:mets/METS:fileSec/METS:fileGrp/METS:file/METS:FLocat/@xlink:href| file path in scope of the SIP |
-| /METS:mets/METS:fileSec/METS:fileGrp/METS:file/@CHECKSUMTYPE| checksum type, e.g. `MD5` |
-| /METS:mets/METS:fileSec/METS:fileGrp/METS:file/@CHECKSUM| checksum value |
-| /METS:mets/METS:fileSec/METS:fileGrp/METS:file/@SIZE| size in bytes |
-| /METS:mets/METS:structMap/@ID | `Physical_Structure` |
-| /METS:mets/METS:structMap/@TYPE | `PHYSICAL` |
-| /METS:mets/METS:structMap/METS:div/@TYPE | `Archival Information Package` |
-| /METS:mets/METS:structMap/*{METS:div}/METS:div/@LABEL | path to the directory |
-| /METS:mets/METS:structMap/*{METS:div}/METS:fptr/@FILEID | id of the object, e.g. `obj-021` |
 
 ### Archival storage
 This task stores AIP to archival storage. The archival storage is accessed using *REST interface* and depending on the level of versioning of SIP it is differentiated between calling the endpoint for *XML update* and the endpoint for *storing of AIP*. In case of the *debugging mode* set to `active`, an internal *debugging version of archival storage* is used instead of the real archival storage. The Workflow definition file specifies a *failed job retry time cycle* on this task to ensure that ARCLib repeatedly tries to store the AIP package to archival storage. This handles the temporary break downs of the connection to Archival storage. The retry time cycle is specified in the format `R5/PT1M` where the part before slash denotes the number of retry times and the parts after slash states the time to wait between the retries.
@@ -181,10 +124,9 @@ c) `ARCHIVAL_FAILURE` or `ROLLED_BACK`:
 this state indicates that AIP has not been successfully transfered to Archival Storage, BPM variable `aipStoreRetries` is decremented and the BPM process execution returns back to the **Archival storage** task to repeat the AIP storage after waiting for the time specified in the variable `aipStoreTimeout`
 
 ## Non compulsory tasks
-Each of these tasks is optional (although it is not ensured that the resulting ARCLibXml will be valid after misssing out some of these tasks) and it is possible to place them at an arbitrary place in within the Ingest workflow pipeline.
+Each of these tasks is optional, however, if some of these tasks is omitted, the result it generates must not be part of the `existence check` done by the AIP XML generator. For example, for now, the output of the [format identifier](#format-identification-tool) is required by the arclibXmlDefinition.csv (see [AIP XML generator](#arclibxml-generator)).
 
-### Fixity generator
-This task generates three types of fixity for the whole SIP (.zip archive with the SIP content) using algorithms `MD5`, `Sha512` and `Crc32`. The result is written in ARCLibXml to the `premis:objectCharacteristics` element of `premis:object` and the respective event is recorded in the `premis:event` of type `message digest calculation`.
+Compulsury task may be placed at an arbitrary place within the Ingest workflow pipeline. Placing [format identifier](#format-identification-tool) at the front is preferred, because if any ingest issue related to particular file occurs in subsequent task, the identified format will be linked with the issue.
 
 ###  Format identification tool
 This task performs the format analysis of files in SIP. For every file of SIP it uniquely determines a single file format.  The result is written in ARClibXml to the element `ARCLIB:formats` as the **aggregated formats** and the tool used in the identification is written as `premis:agent` (*tool name*, *tool version*). The version in case of `DROID` contains also the signature files. Moreover, the associated events are written as `premis:events`. This includes the event of a successful identification and also the events when the identification tool failed to uniquely determine the format.

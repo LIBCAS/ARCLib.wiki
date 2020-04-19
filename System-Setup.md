@@ -119,9 +119,9 @@ If the `env:` *staging* property is set in `application.yml`, the database is re
 
 # Custom Settings
 ## Application.yml
-**Application.yml** located at /src/main/resources is the main configuration file of ARClib. This is the list of the most important configuration parameters together with the preconfigured values.
+**Application.yml** located at `system/src/main/resources` is the main configuration file of ARClib. This is the list of the most important configuration parameters together with the preconfigured values.
 
-The configuration file located at /src/main/resources/application.yml is packed in the .jar file. You can overwrite those value you want by creating another configuration file (application.yml/application.properties) and placing it to the same folder as the .jar file of the application on the server. This is useful e.g. for configuring sensitive information.
+The file is packed in the .jar file. You can overwrite those value you want by creating another configuration file (application.yml/application.properties) and placing it to the same folder as the .jar file of the application on the server. This is useful e.g. for configuring sensitive information.
 
 ### Database
 **spring.datasource**
@@ -201,7 +201,6 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 ### ARCLibXml validation
 **arclib.arclibXmlValidator**<br>
 
-- arclibXmlValidationChecks: `classpath:arclibXmlValidationChecks.txt` - file with the list of XPaths to the compulsory elements of ARCLibXml checked during the validation of ARCLibXml<br>
 - pathToAipId: `/mets/@OBJID`<br>
 - pathToAuthorialId: `/mets/metsHdr/altRecordID[@TYPE='original SIP identifier']`<br>
 - pathToSipVersionNumber: `/mets/dmdSec/mdWrap/xmlData/sipVersionNumber`<br>
@@ -238,6 +237,7 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 
 ### Other parameters
 **arclib**
+- arclibXmlDefinition: `classpath:index/arclibXmlDefinition.csv` - config file used during indexation and also during final AIP XML validation done by the [AIP XML generator](ingest-workflow#arclibxml-generator)<br>
 - deleteSipFromTransferArea: `true` - if true, the SIP package is deleted from the transfer area after the ingest workflow finished successfully <br>
 - aipStoreRetries: `3` - number of retries to store AIP to archival storage <br>
 - aipStoreTimeout: `PT1M` - timeout to wait between retries to store AIP to archival storage (in PnYnMnDTnHnMnS or PnW format of ISO 8601)<br>

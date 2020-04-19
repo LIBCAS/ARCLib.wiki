@@ -28,4 +28,4 @@ If there is no file matching the glob pattern found, specific exception is throw
 3.  **fileExistenceCheck** - check of existence of a file, has only one part:
     *  **filePathGlobPattern** - glob pattern expression describing path to a file in scope of a SIP package
 
-The precise definition of the format can be seen at `src/main/resources/xmlSchemas/validationProfile.xsd` and a sample validation profile at `src/test/resources/validation/validationProfileMixedChecks.xml`.
+The precise definition of the format can be seen at `system/src/main/resources/xmlSchemas/validationProfile.xsd` and a sample validation profile at `system/src/test/resources/validation/validationProfileMixedChecks.xml`.

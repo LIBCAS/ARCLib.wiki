@@ -13,7 +13,7 @@ SIP profile is a structured file that contains rules for mapping of the compulso
 | **Type of SIP package** | One of *METS* or *BAGIT*, determines the fixity verification process during ingest. |
 | **Editable** | `True` if the sip profile is able to be edited, `false` otherwise. Initial value is `true` (set upon creation of a new sip profile), switches to `false` automatically in the moment when the sip profile is used in a producer profile with the attribute **debugging mode** set to `false` (see https://github.com/LIBCAS/ARCLib/wiki/Usage:-Debug-Mode). A sip profile with the editable set to `false` cannot be edited anymore and the attribute editable cannot be switched back to `true`. The reason is that in the production environment the content of SIP profiles should not change, so that it was possible to track the exact configuration which was used for the past ingests using the given SIP profile. |
 
-A template for creation of XSL transformation files for SIP profiles can be found at `src/test/resources/sipProfiles/xslts/templateSipProfile.xsl`. A sample XSL transformation file containing complete mapping of attributes is accessible at `src/test/resources/sipProfiles/xslts/comprehensiveSipProfile.xsl`.
+A template for creation of XSL transformation files for SIP profiles can be found at `system/src/test/resources/sipProfiles/xslts/templateSipProfile.xsl`. A sample XSL transformation file containing complete mapping of attributes is accessible at `system/src/test/resources/sipProfiles/xslts/comprehensiveSipProfile.xsl`.
 
 | Action | Description|
 | -------- | -------- |

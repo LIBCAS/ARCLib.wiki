@@ -34,7 +34,7 @@ This page describes the organization of data in ARCLib so that the administrator
 - represented by a folder named `arcStorageData` located in Workspace
 
 ## Lists of indexed attributes of ARClibXml
-The indexation of ARCLibXml is defined in the file `resources/index/arclibXmlDefinition.csv`
+The indexation of ARCLibXml is defined in the file [arclibXmlDefinition.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/arclibXmlDefinition.csv)
 
 Its content is identical with the document: https://docs.google.com/spreadsheets/d/1OR_NyrTfajZo5emu4PV2c0-pA3D6s2E6lcyx2cJXzLU/edit
 
@@ -79,7 +79,7 @@ ON LOCALHOST:
 	- system rewrites sample data in folder `sampleData` (ArclibXMLs and their hashes)
 	- system rewrites sample data (init.sql) for database
 
-3. **update sample data at archival storage** - call endpoint `/api/administration/update_sample_archival_storage_data`, with the path to `arclib/src/main/resources/sampleData` and absolute path to `archival-storage/data/arclib`:
+3. **update sample data at archival storage** - call endpoint `/api/administration/update_sample_archival_storage_data`, with the path to `system/src/main/resources/sampleData` and absolute path to `archival-storage/data/arclib`:
 	- system rewrites the sample data at archival storage (replacing files and folders having the same file names) while keeping other data untouched 
 	- (Optional, **WARRNING: cleans all data at archival storage**) to perform a full clean up of data at archival storage call the endpoint `/api/administration/clean_up_archival_storage_data` before calling the `/api/administration/update_sample_archival_storage_data` endpoint
 
