@@ -15,3 +15,5 @@
 - **Export whole content of AIP including latest XML version** - SIP content together with the latest version of XML are exported for every AIP
 
 For those search queries, for which an DIP export has been triggered, the table shows the respective values in columns **export location path** and **export time**.
+
+**Note that data of ingests ingested in debug mode are not exported.**
