@@ -29,12 +29,12 @@
     + [Namespaces](#namespaces)
     + [Pronom](#pronom)
     + [Other parameters](#other-parameters)
-  * [Application.properties](#applicationproperties)
+- [Tests](#tests)
 
 # Dependencies
 
 ## Java
-* Java 8 OpenJDK
+* Java 11 OpenJDK
 
 ## Database
 * download and install **PostgreSQL** (latest should be OK, 10.5 is guaranteed)
@@ -245,5 +245,16 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 - aipSavedCheckTimeout: `PT1M` - timeout to wait between retries to check that AIP was stored sucessfully to archival storage (in PnYnMnDTnHnMnS or PnW format of ISO 8601)<br>
 - keepAliveUpdateTimeout: `10` - minimal interval in which the frontend needs to call keep alive endpoint during the editation of ARCLibXml <br>
 
-## Application.properties
-**Application.properties** file located at /src/test/resources is the configuration file for the test environment of Arclib.
+# Tests
+Tests uses **system/src/test/resources/application.properties** file as the configuration file for the test environment. Specified properties overwrites the properties listed in *system/src/main/resources/application.yml*. 
+
+Tests requires Solr instance running in cloud mode with 2 additional collections. Names of the required test collections are specified in application.properties file:
+```
+solr.arclibxml.corename=arclibXmlTestC
+solr.test.corename=testC
+```
+Create these collections analogically to the other collections used by the system:
+```
+solr create -c testC -d arclib-managed
+solr create -c arclibXmlTestC -d arclib-arclibXmlC-schema
+```
