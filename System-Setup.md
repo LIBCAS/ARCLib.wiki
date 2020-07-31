@@ -11,6 +11,7 @@
   * [SOLR](#solr)
     + [Creation of collections](#creation-of-collections)
     + [Updating schema.xml](#updating-schemaxml)
+  * [Run ARCLib service](#run-arclib-service)
   * [Deploying of ARCLib (with DB cleanup)](#deploying-of-arclib--with-db-cleanup-)
   * [Initializing file format index](#initializing-file-format-index)
   * [Staging server](#staging-server)
@@ -93,6 +94,47 @@ To update schema.xml of arclibXmlC collection:
  * update the schema.xml in configsets folder (arclib-arclibXmlC-schema)
  * `/opt/solr/server/scripts/cloud-scripts/zkcli.sh -cmd upconfig -zkhost localhost:9983 -collection arclibXmlC -confname arclibXmlC -confdir /opt/solr/server/solr/configsets/arclib-arclibXmlC-schema/conf`
  * POST http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC
+
+## Run ARCLib service
+
+1) Create ARCLib service (sample systemd config file bellow)
+```
+[Unit]
+Description=Arclib
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/arclib
+
+User=arclib
+Group=arclib
+
+ExecStart=/usr/bin/java -jar -Xms2g -Xmx6512m -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005 /opt/arclib/arclib.jar
+
+StandardOutput=journal
+StandardError=inherit
+
+# Disable timeout logic and wait until process is stopped
+TimeoutStopSec=0
+
+# SIGTERM signal is used to stop the Java process
+KillSignal=SIGTERM
+
+# Send the signal only to the JVM rather than its control group
+KillMode=mixed
+
+# Java process is never killed
+SendSIGKILL=no
+
+# When a JVM receives a SIGTERM signal it exits with code 143
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target
+```
+2) Create required folders:
+  * **logs** folder should be created one level up from the working directory (*/opt/arclib/../logs* with respect to sample systemd file above)
 
 ## Deploying of ARCLib (with DB cleanup)
 *Replace {name of user} with the name of the user
