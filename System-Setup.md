@@ -192,9 +192,9 @@ The file is packed in the .jar file. You can overwrite those value you want by c
 - api: `http://localhost:8081/api`
 
 **archivalStorage.authorization.basic** - fill the right values in the configuration file on the server
-- .read: `base64encode(arclib-read:password)`<br>
-- .readWrite: `base64encode(arclib-read-write:password)`<br>
-- .admin: `base64encode(admin:password)`<br>
+- read: `base64encode(arclib-read:password)`<br>
+- readWrite: `base64encode(arclib-read-write:password)`<br>
+- admin: `base64encode(admin:password)`<br>
 
 ### Mail
 **spring.mail**
