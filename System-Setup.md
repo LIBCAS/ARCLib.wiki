@@ -218,6 +218,7 @@ The file is packed in the .jar file. You can overwrite those value you want by c
 **security.jwt**
 
 - expiration: `900000` - expiration time in secones for the JWT token
+- secret: `somestring` - secret key used in JWT token
 
 **security.ldap**
 
