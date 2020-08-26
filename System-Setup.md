@@ -110,7 +110,7 @@ WorkingDirectory=/opt/arclib
 User=arclib
 Group=arclib
 
-ExecStart=/usr/bin/java -jar -Xms2g -Xmx6512m -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005 /opt/arclib/arclib.jar
+ExecStart=/usr/bin/java -jar -Xms2g -Xmx6512m /opt/arclib/arclib.jar
 
 StandardOutput=journal
 StandardError=inherit
