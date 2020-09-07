@@ -7,6 +7,7 @@
   * [DROID](#droid)
   * [Solr](#solr)
   * [LDAP](#ldap)
+  * [Yarn](#yarn)
   * [Apache](#apache)
 - [Setup](#setup)
   * [Building of ARCLib](#building-of-arclib)
@@ -70,13 +71,15 @@ In order to use all features of the system, the Solr should run in a cloud mode.
 
 ## LDAP
 
+## Yarn
+
+* Yarn is a package manager used for dependency management and build of GUI. Yarn requires Node.js to be installed. Follow the installation guide [here](https://classic.yarnpkg.com/en/docs/install).
+* The GUI repository is located [here](https://github.com/LIBCAS/ARCLib-frontend).
+* In the root of the cloned repository execute `yarn` to download dependencies and then `yarn build-prod` to build the GUI.
+
 ## Apache
 
-Apache httpd (or other http server) where the build of the system GUI is deployed. The GUI repository is located [here](https://github.com/LIBCAS/ARCLib-frontend).
-
-* run `yarn` in the repository root folder to download dependencies
-* run `yarn build-prod` to build the app
-* move the content of `build` folder to the configured path at the server, e.g. `/var/www/html`
+Apache httpd (or other http server) where the build of the system GUI is deployed is required. After the build using yarn move its result - the content of `build` folder - to the configured path at the server, e.g. `/var/www/html`.
 
 # Setup
 
