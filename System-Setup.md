@@ -7,6 +7,7 @@
   * [DROID](#droid)
   * [Solr](#solr)
   * [LDAP](#ldap)
+  * [Apache](#apache)
 - [Setup](#setup)
   * [Building of ARCLib](#building-of-arclib)
   * [SOLR](#solr)
@@ -68,6 +69,14 @@
 In order to use all features of the system, the Solr should run in a cloud mode. Use **-c** switch to start Solr in a cloud mode (*solr start -c*). In cloud mode, the embedded Zookeeper instance is automatically started with Solr, by default listening on port 9983. Cloud mode is currently utilized in Report agenda (reports generated from the Solr datasource uses Solr JDBC interface which is available only in a cloud mode).
 
 ## LDAP
+
+## Apache
+
+Apache httpd (or other http server) where the build of the system GUI is deployed. The GUI repository is located [here](https://github.com/LIBCAS/ARCLib-frontend).
+
+* run `yarn` in the repository root folder to download dependencies
+* run `yarn build-prod` to build the app
+* move the content of `build` folder to the configured path at the server, e.g. `/var/www/html`
 
 # Setup
 
