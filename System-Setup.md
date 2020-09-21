@@ -81,6 +81,20 @@ In order to use all features of the system, the Solr should run in a cloud mode.
 
 Apache httpd (or other http server) where the build of the system GUI is deployed is required. After the build using yarn move its result - the content of `build` folder - to the configured path at the server, e.g. `/var/www/html`.
 
+The GUI build will look for API at address *localhost/api*, if it runs on different port the proxy mapping should be added.
+
+Sample httpd config:
+```
+<VirtualHost *:80>
+        ServerName arclib.cz
+        DocumentRoot /var/www/html
+
+        ProxyPreserveHost On
+        ProxyRequests off
+        ProxyPass "/api" "http://127.0.0.1:8080/api"
+        ProxyPassReverse "/api" "http://127.0.0.1:8080/api"
+</VirtualHost>
+```
 # Setup
 
 ## Building of ARCLib
