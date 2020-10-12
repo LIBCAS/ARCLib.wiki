@@ -22,6 +22,8 @@
   * [Format identification tool](#format-identification-tool-1)
   * [Fixity checker](#fixity-checker-1)
   * [Antivirus](#antivirus-1)
+  * [Validator](#validator-1)
+  * [ArclibXML extractor](#arclibxml-extractor-1)
 - [Error handling](#error-handling)
 - [Lifecycle of an Ingest process](#lifecycle-of-an-ingest-process)
 
@@ -242,7 +244,7 @@ E.g. following would mean that the first CLAMAV instance in the Workflow definit
 }
 ```
 
-Currently there are three tasks there are configurable by workflow config: *Format identification tool*, *Fixity checker* and *Antivirus*.
+Currently there are five tasks there are configurable by workflow config: *Format identification tool*, *Fixity checker*, *Antivirus*, *Validator* and *ArclibXML extractor*.
 
 ## Format identification tool
 | JSON path | Description | Supported values |
@@ -265,6 +267,16 @@ Currently there are three tasks there are configurable by workflow config: *Form
 | `/antivirus/infectedSipAction`| action to perform if an infected file is found | one of `QUARANTINE`, `IGNORE`, `CANCEL` |
 | `/antivirus/type` | type of antivirus tool | currently only single one: `CLAMAV`|
 | `/antivirus/cmd` | antivirus executable, with full path if not in $PATH variable, with switches |
+
+## Validator
+| JSON path | Description | Supported values |
+| --------- |-------------| -----------------|
+| `/validationProfile`| external ID of the validation profile to be used during validation task |
+
+## ArclibXML extractor
+| JSON path | Description | Supported values |
+| --------- |-------------| -----------------|
+| `/sipProfile`| external ID of the SIP profile to be used during ArclibXML extractor task |
 
 # Error handling
 There the following types of exceptions:
