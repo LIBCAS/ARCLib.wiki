@@ -182,6 +182,8 @@ The ingest workflow process is able to be configured with the provided JSON conf
 Sample JSON config (contains all possible configuration parameters):
 ```json
 {
+  "sipProfile": "1",
+  "validationProfile": "1",
   "fixityCheck": {
     "0": {
       "continueOnMissingFiles": true,
@@ -223,6 +225,8 @@ If there are more instances of the same task in the Workflow definition, e.g. mu
 E.g. following would mean that the first CLAMAV instance in the Workflow definition is configured to QUARANTINE infected files while the second one to IGNORE them.
 ```json
 {
+  "sipProfile": "1",
+  "validationProfile": "1",
   "antivirus": {
     "0": {
       "type": "CLAMAV",
@@ -273,10 +277,15 @@ Currently there are five tasks there are configurable by workflow config: *Forma
 | --------- |-------------| -----------------|
 | `/validationProfile`| external ID of the validation profile to be used during validation task |
 
+**Note that** this value is taken into account only in overriding configs (configs of *single ingest / routine / incident solution*). Specification of the value at the Producer Profile level config is not required and is ignored. At the Producer Profile level, system will always use the validation profile linked with the particular Producer Profile.
+
+
 ## ArclibXML extractor
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|
 | `/sipProfile`| external ID of the SIP profile to be used during ArclibXML extractor task |
+
+**Note that** this value is taken into account only in overriding configs (configs of *single ingest / routine / incident solution*). Specification of the value at the Producer Profile level config is not required and is ignored. At the Producer Profile level, system will always use the SIP profile linked with the particular Producer Profile.
 
 # Error handling
 There the following types of exceptions:
