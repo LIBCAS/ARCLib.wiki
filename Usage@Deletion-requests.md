@@ -1,7 +1,6 @@
-* **Accessible to**: ROLE_DELETION_ACKNOWLEDGE, ROLE_SUPER_ADMIN
 * **Usecase**: Management of AIP deletion requests waiting to be resolved
 
-A deletion request is created when a user requests for (physical) deletion of AIP package. Followingly, the request has to be ackonwledged by two separate users with the appropriate role: ROLE_DELETION_ACKNOWLEDGE or ROLE_SUPER_ADMIN.
+A deletion request is created when a user requests for (physical) deletion of AIP package. Followingly, the request has to be ackonwledged by two separate users with the appropriate permission.
 
 If the first user disacknowledges the request, the request is set to disacknowledged immediatly. If the first user acknowledges the request, it needs to be further acknowledged by the second user. If also the second user acknowledges the deletion, the AIP is set to be deleted at archival storage and in case of success, the AIP state in the index changes to DELETED. When the second user disacknowledges deletion, the request is disacknowledged.
 

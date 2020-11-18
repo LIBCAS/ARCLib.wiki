@@ -47,7 +47,7 @@ Debugging the Arclib running as a system service with name `arclib`:
 Accessing the debugging version of Archival storage running at `/arclib/debug`:
 1.  **exportAip**: `/aip/export/{aipId}` - exports AIP
 2.  **exportXml**:`/aip/export/{aipId}/xml` - exports the latest or the specified version of ARCLibXml
-3.  **forget**: `/{batchId}/forget` - deletes batch and all its respective ingest workflows, applicable only for batches processed using a producer profile in the **debugging mode**, accessible for user with `Roles.ADMIN, Roles.SUPER_ADMIN and Roles.ARCHIVIST`
+3.  **forget**: `/{batchId}/forget` - deletes batch and all its respective ingest workflows, applicable only for batches processed using a producer profile in the **debugging mode**
 
 # Logging
 Each day there are four files created containing the specific groups of logs: 

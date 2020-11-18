@@ -32,6 +32,8 @@
     + [Path to scripts](#path-to-scripts)
     + [Namespaces](#namespaces)
     + [Pronom](#pronom)
+    + [Camunda](#camunda)
+    + [Logging](#logging)
     + [Other parameters](#other-parameters)
 - [Tests](#tests)
 
@@ -198,16 +200,12 @@ The file is packed in the .jar file. You can overwrite those value you want by c
 
 ### Database
 **spring.datasource**
-
 - url: `DB URL`<br>
 - username: `DB user`<br>
 - password: `DB password`<br>
 
 **liquibase**
-
 - url: `DB URL`<br>
-- user: `DB user`<br>
-- password: `DB password`<br>
 
 ### Solr
 **solr**
@@ -227,7 +225,6 @@ The file is packed in the .jar file. You can overwrite those value you want by c
 
 ### Mail
 **spring.mail**
-
 - host: `smtp.gmail.com`<br>
 - port: `465`<br>
 - username: `email`<br>
@@ -235,22 +232,18 @@ The file is packed in the .jar file. You can overwrite those value you want by c
 - protocol: `smtp`<br>
 
 **mail.sender**
-
 - email: `email`<br>
 - name: `Aplikace Arclib`
 
 ### Security
 **security.basic**
-
 - authQuery: `/api/user/login` - endpoint for authentization
 
 **security.jwt**
-
 - expiration: `900000` - expiration time in secones for the JWT token
 - secret: `somestring` - secret key used in JWT token
 
 **security.ldap**
-
 - enabled: `true`
 - server: `ldap://x.x.x.x:port`
 - startTls: `true` - whether the starttls encription is used
@@ -264,7 +257,6 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 
 ### Paths to folders
 **arclib.path**
-
 - workspace: `workspace`<br>
 - quarantine: `workspace/quarantine`<br>
 - fileStorage: `fileStorage` - this is the transfer area for storing of SIP package before the ingestion<br>
@@ -274,11 +266,10 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 
 ### ARCLibXml validation
 **arclib.arclibXmlValidator**<br>
-
 - pathToAipId: `/mets/@OBJID`<br>
 - pathToAuthorialId: `/mets/metsHdr/altRecordID[@TYPE='original SIP identifier']`<br>
-- pathToSipVersionNumber: `/mets/dmdSec/mdWrap/xmlData/sipVersionNumber`<br>
-- pathToPhysicalVersionOf: `/mets/dmdSec/mdWrap/xmlData/sipVersionOf`<br>
+- pathToSipVersionNumber: `/mets/amdSec/digiprovMD[@ID='ARCLIB_SIP_INFO']/mdWrap/xmlData/sipInfo/sipVersionNumber`<br>
+- pathToPhysicalVersionOf: `/mets/amdSec/digiprovMD[@ID='ARCLIB_SIP_INFO']/mdWrap/xmlData/sipInfo/sipVersionOf`<br>
 
 ### Paths to the XML schemas
 **arclib**
@@ -289,6 +280,7 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 - validationProfileSchema -`classpath:xmlSchemas/validationProfile.xsd`<br>
 
 ### Path to scripts
+**arclib.script**
 - ingestRoutineBatchStartScript: `classpath:batchStart.groovy` - groovy script for starting of a batch (used in the Ingest routines)<br>
 - keepAliveUpdateScript: `classpath:keepAliveUpdate.groovy` - groovy script for checking of active editation of ARClibXml at fronted and keeping alive the editation lock at authorial package <br>
 - exportRoutineAipExportScript: `classpath:aipExport.groovy` - groovy script for exporting of AIP packages
@@ -297,22 +289,35 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 - formatLibraryUpdateScript: `classspath:formatLibraryUpdate.groovy` - groovy script for updating of format library using PRONOM definitions
 
 ### Namespaces
+**namespaces**
 - mets: `http://www.loc.gov/METS/`<br>
-- arclib: `http://arclib.lib.cas.cz/ARCLIB_XML`<br>
+- arclib: `http://arclib.lib.cas.cz/ARCLIB_XSD`<br>
 - premis: `info:lc/xmlns/premis-v2`<br>
 - oai_dc: `http://www.openarchives.org/OAI/2.0/oai_dc/`<br>
 - dc: `http://purl.org/dc/elements/1.1/`<br>
-- dcterms: `http://purl.org/dc/terms/`<br>
+- xsi: `http://www.w3.org/2001/XMLSchema-instance`<br>
 
 ### Pronom
+**formatLibrary**
 - formatDetailListUrl: `http://www.nationalarchives.gov.uk/PRONOM/Format/proFormatDetailListAction.aspx` - URL to fetch PRONOM format detail
 - formatListUrl: `http://www.nationalarchives.gov.uk/PRONOM/Format/proFormatListAction.aspx` - URL to fetch PRONOM list of formats
 - formatLibraryUpdateCron: `0 0 0 1 * ?` - periodicity of scheduled updates from PRONOM
 
+### Camunda
+**camunda.bpm.job-execution**
+- lockTimeInMillis: `300000` - Timeout of a single BPM task, see application.yml. Because of the slow ClamAV execution on large SIPs we have increased the timeout on tst server to `1800000`. Message indicating the timeouts may look like this: *update or delete on table "act_ge_bytearray" violates foreign key constraint "act_fk_job_exception" on table "act_ru_job"*. Before increasing this timeout, try lower the load of the server (lover JMS pool size or Camunda job-execution pool size). If some workflow contains task which runs for too long even if the server is not heavy-loaded, then consider executing it outside of engine and notifying the engine with message once the task is done.<br>
+- corePoolSize: `3` - core pool size of bpm engine threads. We have reduced this value to `2` on tst server to reduce the possibility of multiple simultanious ClamAV processes fighting for resources.<br>
+- maxPoolSize: `10` - max pool size of bpm engine threads. We have reduced this value to `2`.<br>
+
+### Logging
+**logging**
+- path: `../logs` - path to the folder containing logs
+- level.* - allows specification of logger levels of any class or package, e.g. *logging.level.org.apache.solr: WARN*
 ### Other parameters
 **arclib**
 - arclibXmlDefinition: `classpath:index/arclibXmlDefinition.csv` - config file used during indexation and also during final AIP XML validation done by the [AIP XML generator](ingest-workflow#arclibxml-generator)<br>
 - deleteSipFromTransferArea: `true` - if true, the SIP package is deleted from the transfer area after the ingest workflow finished successfully <br>
+- skipRoutineIfPreviousBatchProcessing: `true` - if true, ingest routine will not fire new batch until the last batch fired by the rutine is not in final state
 - aipStoreRetries: `3` - number of retries to store AIP to archival storage <br>
 - aipStoreTimeout: `PT1M` - timeout to wait between retries to store AIP to archival storage (in PnYnMnDTnHnMnS or PnW format of ISO 8601)<br>
 - aipSavedCheckRetries: `10` - number of retries to check that AIP was stored successfully to archival storage <br>

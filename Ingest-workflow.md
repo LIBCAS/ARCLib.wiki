@@ -5,13 +5,14 @@
   * [Versioning](#versioning)
 - [BPM tasks](#bpm-tasks)
   * [Compulsory tasks](#compulsory-tasks)
+    + [Format identifier](#format-identifier)
+    + [Fixity generator](#fixity-generator)
     + [ArclibXML extractor](#arclibxml-extractor)
     + [ArclibXML generator](#arclibxml-generator)
     + [Archival storage](#archival-storage)
     + [Storage success verifier](#storage-success-verifier)
   * [Non compulsory tasks](#non-compulsory-tasks)
-    + [Fixity generator](#fixity-generator)
-    + [Format identification tool](#format-identification-tool)
+    + [Duplicate SIP check](#duplicate-sip-check)
     + [Fixity checker](#fixity-checker)
     + [Antivirus](#antivirus)
     + [Validator](#validator)
@@ -19,7 +20,8 @@
     + [Bpm error handler](#bpm-error-handler)
     + [Storage error handler](#storage-error-handler)
 - [Workflow config](#workflow-config)
-  * [Format identification tool](#format-identification-tool-1)
+  * [Duplicate SIP check](#duplicate-sip-check-1)
+  * [Format identifier](#format-identifier-1)
   * [Fixity checker](#fixity-checker-1)
   * [Antivirus](#antivirus-1)
   * [Validator](#validator-1)
@@ -30,9 +32,9 @@
 # Introduction
 
 This page describes the transformation process of SIP package to AIP package using the BPM process called Ingest workflow.
-Ingest workflow consists of mandatory and voluntary BPM tasks that represent the elementary parts of the transformation process. Compulsory tasks are grouped together in the subprocess labeled `finalize ingest`, other tasks (from `format identification tool` to `validator`) are optional. The SIP processsing starts in the `init event` and finishes in the `ingest success event` in case of success or `ingest error event` in case of unsuccess.
+Ingest workflow consists of mandatory and voluntary BPM tasks that represent the elementary parts of the transformation process. All tasks grouped together in the subprocess labeled `finalize ingest` and `format identifier` ale mandatory, other tasks (from `duplicate SIP check` to `validator`) are optional. The SIP processsing starts in the `init event` and finishes in the `ingest success event` in case of success or `ingest error event` in case of unsuccess.
 
-![](https://github.com/LIBCAS/ARCLib/wiki/img/ingestWorkflow.svg)
+![](https://github.com/LIBCAS/ARCLib/wiki/img/ingestWorkflow.png)
 
 The picture shows the BPM process definition of [ingestWorkflow.bpmn](https://github.com/LIBCAS/ARCLib/blob/master/system/src/test/resources/bpmn/ingestWorkflow.bpmn) opened in Camunda BPMN software.
 
@@ -56,6 +58,21 @@ b) The **SIP versioning** is performed if: the SIP with the highest version numb
 
 ## Compulsory tasks
 
+###  Format identifier
+This task performs the format analysis of files in SIP. For every file of SIP it uniquely determines a single file format.  The result is written in ARClibXml to the element `ARCLIB:formats` as the **aggregated formats** and the tool used in the identification is written as `premis:agent` (*tool name*, *tool version*). The version in case of `DROID` contains also the signature files. Moreover, the associated events are written as `premis:events`. This includes the event of a successful identification and also the events when the identification tool failed to uniquely determine the format.
+
+In some cases the identification tool identifies a file with multiple formats. It is possible to resolve the format ambiguity with the predefined values specified in *Workflow config*. If the predefined values helped to resolve the ambiguity, the config used is written to respective `premis:event` created specially for the ambiguity problem. If there are any files that are unable to be determied by the config, an new incident is created that contains information about the problematic files. After that Arclib waits for the user to provide a new config that manually resolves the format conflic.
+
+The type of format identification tool is initialized based on the Workflow config. Currently there is only single format identification tool: `DROID`.
+
+Format identification with **DROID** consists of these stages:
+1. **run profile**: DROID is passed with variables to perform recursive search `-R`, to create profile from SIP `-a` and `-p` to save result to the specified file
+
+2. **export profile**: DROID is called to export the result of the specified profile to a **CSV file** with one row for each format for each file profiled (if a file has multiple format identifications, then a separate row will be written out for each identification made)
+
+3. **parse CSV**: from the **CSV file** with the exported profile ARCLib parses out the PUID values
+
+Placing the [format identifier](#format-identificatier) somewhere at the front is preferred, because if any ingest issue related to particular file occurs in subsequent task, the identified format will be linked with the issue.
 ### Fixity generator
 This task generates three types of fixity for the whole SIP (.zip archive with the SIP content) using algorithms `MD5`, `Sha512` and `Crc32`. The result is written in ARCLibXml to the `premis:objectCharacteristics` element of `premis:object` and the respective event is recorded in the `premis:event` of type `message digest calculation`.
 
@@ -81,6 +98,7 @@ The sample XSLT template [comprehensiveSipProfile.xsl](https://github.com/LIBCAS
 
 Elements `ARCLIB:formats`, `ARCLIB:devices`, `ARCLIB:eventAgents`, `ARCLIB:ImageCaptureMetadata` and `ARCLIB:creatingApplications` are computed using aggregation. The source values are extracted from files located in folder `amdSec` with filenames matching regex `amd*.xml`. For the details see the template.
 
+System validates the result of the extraction against XSDs (METS, PREMIS, ARCLIB and other XSDs referenced from the resulting XML), and also checks existence of required nodes documented in [arclibXmlDefinition.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/arclibXmlDefinition.csv) (those where *Check existence* = TRUE and *Data source* starts with *SIP profile XSLT*).
 ### ArclibXML generator
 This task generates additional parts of ARCLibXML using the extracted metadata and the values computed during the ingest workflow process. It appends these parts to the extracted metadata from the task **ARCLibXML extractor**. 
 
@@ -98,7 +116,7 @@ It consists of the following phases:
 
 The generated ARCLibXML is validated using **ArclibXmlValidator**. Validation process consists of six parts:
 1.  **XML schema validation** - METS, ARCLIB_XSD, PREMIS
-2.  **Checking existence of required nodes** - see [this link](https://docs.google.com/spreadsheets/d/1OR_NyrTfajZo5emu4PV2c0-pA3D6s2E6lcyx2cJXzLU/edit?usp=sharing) for the most recent config (config is also part of source code: [arclibXmlDefinition.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/arclibXmlDefinition.csv) but may not be the most recent) 
+2.  **Checking existence of required nodes** - Checks existence of required nodes documented in [arclibXmlDefinition.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/arclibXmlDefinition.csv) (those where *Check existence* = TRUE).
 3.  **Checking content of node with AIP id** - checking the consistence with the value in entity saved in database
 4.  **Checking content of node with authorial id** - checking the consistence with the value in entity saved in database
 5.  **Checking content of node with physicalVersionNumber** - checking the consistence with the value in entity saved in database
@@ -126,31 +144,27 @@ c) `ARCHIVAL_FAILURE` or `ROLLED_BACK`:
 this state indicates that AIP has not been successfully transfered to Archival Storage, BPM variable `aipStoreRetries` is decremented and the BPM process execution returns back to the **Archival storage** task to repeat the AIP storage after waiting for the time specified in the variable `aipStoreTimeout`
 
 ## Non compulsory tasks
-Each of these tasks is optional, however, if some of these tasks is omitted, the result it generates must not be part of the `existence check` done by the AIP XML generator. For example, for now, the output of the [format identifier](#format-identification-tool) is required by the arclibXmlDefinition.csv (see [AIP XML generator](#arclibxml-generator)).
 
-Compulsury task may be placed at an arbitrary place within the Ingest workflow pipeline. Placing [format identifier](#format-identification-tool) at the front is preferred, because if any ingest issue related to particular file occurs in subsequent task, the identified format will be linked with the issue.
+Non compulsory task may be placed at an arbitrary place within the Ingest workflow pipeline before the `finalize ingest` group.
 
-###  Format identification tool
-This task performs the format analysis of files in SIP. For every file of SIP it uniquely determines a single file format.  The result is written in ARClibXml to the element `ARCLIB:formats` as the **aggregated formats** and the tool used in the identification is written as `premis:agent` (*tool name*, *tool version*). The version in case of `DROID` contains also the signature files. Moreover, the associated events are written as `premis:events`. This includes the event of a successful identification and also the events when the identification tool failed to uniquely determine the format.
+### Duplicate SIP check
 
-In some cases the identification tool identifies a file with multiple formats. It is possible to resolve the format ambiguity with the predefined values specified in *Workflow config*. If the predefined values helped to resolve the ambiguity, the config used is written to respective `premis:event` created specially for the ambiguity problem. If there are any files that are unable to be determied by the config, an new incident is created that contains information about the problematic files. After that Arclib waits for the user to provide a new config that manually resolves the format conflic.
+If automatic [XML versioning](#versioning) is not suitable, this task may block ingest workflow (let it fail) instead of creating new XML version of the package. 
 
-The type of format identification tool is initialized based on the Workflow config. Currently there is only single format identification tool: `DROID`.
-
-Format identification with **DROID** consists of these stages:
-1. **run profile**: DROID is passed with variables to perform recursive search `-R`, to create profile from SIP `-a` and `-p` to save result to the specified file
-
-2. **export profile**: DROID is called to export the result of the specified profile to a **CSV file** with one row for each format for each file profiled (if a file has multiple format identifications, then a separate row will be written out for each identification made)
-
-3. **parse CSV**: from the **CSV file** with the exported profile ARCLib parses out the PUID values
 ### Fixity checker
-This task verifies fixity of files specified in SIP META XML (e.g. main METS). There are three types of errors that can occur during the verification:
+This task verifies fixity of files specified in:
+* SIP META XML (e.g. main METS) if the SIP profile is of METS type 
+* BAGIT manifest files it the SIP profile is of BAGIT type
+
+Additionally the task scans whole SIP for all files with .md5/.sha1/.sha256/.sha512 extensions and verifies fixities of all files specified in those checksum files.
+
+There are three types of errors that can occur during the verification:
 
 1. some file has invalid checksum
 3. some file is missing
 2. there is an unsupported checksum type specified in the SIP META XML
 
-It is possible to set any of these three types of errors to be ignored using the Workflow config. The error and its subsequent solution is later written to the ARCLibXml as a respective `premis:event`. The fixity checker supports two types of SIP package types: `METS`, `BAGIT`.
+It is possible to set any of these three types of errors to be ignored using the Workflow config. The error and its subsequent solution is later written to the ARCLibXml as a respective `premis:event`.
 
 ### Antivirus
 Scans SIP package for viruses. Type of antivirus software is initialized in the Workflow config. Currently the only supported tool is `ClamAV`. In case of a virus found, it is performed one of the actions depending on the configuration in Workflow config:
@@ -184,6 +198,7 @@ Sample JSON config (contains all possible configuration parameters):
 {
   "sipProfile": "1",
   "validationProfile": "1",
+  "continueOnDuplicateSip":false,
   "fixityCheck": {
     "0": {
       "continueOnMissingFiles": true,
@@ -225,8 +240,6 @@ If there are more instances of the same task in the Workflow definition, e.g. mu
 E.g. following would mean that the first CLAMAV instance in the Workflow definition is configured to QUARANTINE infected files while the second one to IGNORE them.
 ```json
 {
-  "sipProfile": "1",
-  "validationProfile": "1",
   "antivirus": {
     "0": {
       "type": "CLAMAV",
@@ -248,9 +261,14 @@ E.g. following would mean that the first CLAMAV instance in the Workflow definit
 }
 ```
 
-Currently there are five tasks there are configurable by workflow config: *Format identification tool*, *Fixity checker*, *Antivirus*, *Validator* and *ArclibXML extractor*.
+Documentation of all config options follows:
 
-## Format identification tool
+## Duplicate SIP check
+
+| JSON path | Description | Supported values |
+| --------- |-------------| -----------------|
+| `/continueOnDuplicateSip` | whether the Ingest workflow process should continue if the [XML versioning](#versioning) is detected | `true` / `false` |
+## Format identifier
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|
 | `/formatIdentification/type` | type of format identification tool| currently only one supported type: `DROID` |
@@ -289,26 +307,21 @@ Currently there are five tasks there are configurable by workflow config: *Forma
 
 # Error handling
 There the following types of exceptions:
-1.  `IncidentException`: exception able to be solved by a change of Workflow config, if thrown, caught by `CustomIncidentHandler` that creates a new `Incident` associated to the Ingest workflow that waits to be resolved by a change of the Workflow config
 
-2.  `ConfigParserException`: special type of `IncidentException` that indicates that the Workflow config has a corrupted format and is unable to be parsed properly
-
-3.  `RuntimeException`: exceptions unable to be solved by a change of Workflow config, mostly unexpected errors (breakdown of DB, filesystem etc.) soluble by an interaction of administrator
-
-4.  `BpmError`: special type of `RuntimeException`: business errors, that cause a cancellation of the ingest workflow process, they are thrown from the source code, e.g. if we want to finish Ingest workflow process if a virus is found
+1. `IncidentException`: exception that could be solved by a change of Workflow config (or admin side-effect action and use of the same config). If thrown, caught by `CustomIncidentHandler` that creates a new `Incident` associated to the Ingest workflow that waits to be resolved from GUI.
+    1. `ConfigParserException`: special type of `IncidentException` that indicates that the Workflow config has a corrupted format and is unable to be parsed properly.
+    2. `CommandLineProcessException`: special type of `IncidentException` that indicates that external process started from Java ProcessBuilder (e.g. clamav or droid binary) has failed.
+2. `RuntimeException`: exceptions unable to be solved by a change of Workflow config or admin side action, mostly unexpected errors (breakdown of DB, filesystem etc.). In newer version of ARCLib, possibility of such error is reduced, in many cases *IncidentException* is thrown instead even if the reason is not known by system and it is unsure whether admin can solve the incident (see catch block of ArclibDelegate#execute method).
+3. `BpmError`: special type of `RuntimeException`: business errors, that cause a cancellation of the ingest workflow process. They are thrown from the source code, e.g. if we want to finish Ingest workflow process if a virus is found or in case of duplicate SIP.
 
 These exceptions are handled unequally:
 1.  `BpmErrorHandlerDelegate`: handles **BpmErrors**, triggers `IngestErrorHandler`
-
-2.  `CustomIncidentHandler`: handler for exceptions not caught by `BpmErrorHandlerDelegate`. It differentiaties between the **reconfigurable errors** (that are soluble by the Workflow config (`IncidentException` and its subclasses) and **non-reconfigurable errors**. **Reconfigurable errors** cause creation of an `Incident` and **non-reconfigurable errors** trigger execution of `IngestErrorHandler`.
-
+2.  `CustomIncidentHandler`: handler for exceptions not caught by `BpmErrorHandlerDelegate`. It differentiaties between the **reconfigurable errors** (that are soluble by the Workflow config or admin side action (`IncidentException` and its subclasses) and **non-reconfigurable errors**. **Reconfigurable errors** cause creation of an `Incident` and **non-reconfigurable errors** trigger execution of `IngestErrorHandler`.
 3. `IngestErrorHandler`: not triggered by any exception, but by the programmer from the code, does the following:
-
     1.  assigns failure info to Ingest workflow (that can be later retrieved) and sets Ingest workflow processing state to 
     `FAILED`
     2.  kills Ingest workflow process
     3.  deactivates **AIP update lock**
-
 ![](https://github.com/LIBCAS/ARCLib/blob/master/wiki/img/Error_handling_in_Arclib__1_.svg)
 
 # Lifecycle of an Ingest process

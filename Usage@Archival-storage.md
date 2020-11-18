@@ -11,6 +11,8 @@
 This page allows administration of logical storages.
 
 ## List of storages
+
+Table description:
 | Attribute | Description|
 | -------- | -------- |
 | **Name** | Name of the storage used in the list of storages. |
@@ -22,11 +24,12 @@ This page allows administration of logical storages.
 | **Mode** | Default is R/W. Storage is set to Write only mode during its initial synchronization, It may also be set to Write only mode manually by admin. |
 | **Reachable** | Boolean attribute, tested and updated by the system periodically and also during every write operation. |
 
+Actions description:
 | Action | Description|
 | -------- | -------- |
-| **Attach new storage** | User clicks *Attach new storage*, fills the form and clicks *Submit*. After the attachment, the storage is being synchronized. The synchronization ends when the storage contains all objects stored on other storages. |
+| **Attach new storage** | User clicks *Attach new storage*, fills the form and clicks *Submit*. After the attachment, the storage is being synchronized. The synchronization ends when the storage contains all objects stored on other storages. See wiki of the Archival Storage for example storage configurations. |
 | **Edit storage** | User clicks on one the storages in the list, edits the desired attributes and clicks *Save and close*. |
-| **Continue with sync** | User clicks on one the storages in the list. Then, if the red dot and text states that the synchronization has failed user navigates to the Synchronization information section and clicks *Continue with sync* button. The system tries to continue with the synchronization from the timestamp of the last sync failure. |
+| **Continue with sync** | If the storage sync fails admin is expected to investigate the reason and, probably, manually solve it. Then the *Continue with sync* button should be used: User clicks on one the storages in the list. Then, if the red dot and text states that the synchronization has failed, user navigates to the Synchronization information section and clicks *Continue with sync* button. The system tries to continue with the synchronization from the timestamp of the last sync failure. |
 | **Delete storage** | User clicks on one the storages in the list and clicks *Delete*. |
 | **Check now** | Checks the reachability of all attached storages. |
 
@@ -41,7 +44,7 @@ Contains information about the storage synchronization. The synchronization is a
 | -------- | -------- |
 | **Synchronization started** | Timestamp of the synchronization start. |
 | **Information updated** | Timestamp of the last modification of the synchronization information. The information is updated after every copied object, during synchronization error etc.  |
-| **Phase** | INIT: System waits for the 'quiet' time (without new writes) and prepares new storage (creates ARCLib dataspace etc.). COPYING_ARCHIVED_OBJECTS: Copying those objects which were already archived on other storages when the synchronization started. PROPAGATING_OPERATIONS: Propagating new remove/renew/delete operations which has occurred during the synchronization. FINISHING: System waits for the 'quiet' time (without new writes), finishes the synchronization., DONE: Synchronization is completed.
+| **Phase** | INIT: System waits for the 'quiet' time (without new writes) and prepares new storage (creates ARCLib dataspace etc.). COPYING_ARCHIVED_OBJECTS: Copying those objects which were already archived on other storages when the synchronization started. PROPAGATING_OPERATIONS: Propagating new remove/renew/delete operations which has occurred during the synchronization. POST_SYNC_CHECK: System waits for the 'quiet' time (without new writes), finishes the synchronization and checks state of all objects synced to the storage. DONE: Synchronization is completed.
 | **Remains** | How many objects/operations remains in the current sync phase. |
 | **Done** | How many objects were copied / operations were propagated in the current sync phase. If the sync failed at some point of time and then it was continued by admin, this number does not include objects/operations processed before the sync failure.|
 | **Exception class** | The name of the exception class because of which the synchronization has failed. Shown only if the synchronization has failed.|

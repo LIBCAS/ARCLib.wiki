@@ -1,4 +1,3 @@
-* **Accessible to:** all users
 * **Usecase:** administration of SIP profiles
 
 SIP profile is a structured file that contains rules for mapping of the compulsory and non-compulsory metadata contained in the original SIP to the ARCLibXml.
@@ -17,6 +16,6 @@ A template for creation of XSL transformation files for SIP profiles can be foun
 
 | Action | Description|
 | -------- | -------- |
-| **Create** | From the dashboard, user creates a new SIP profile. Accessible for ROLE.ADMIN and ROLE.SUPER_ADMIN. |
-| **Edit** | From the dashboard, user clicks on one SIP profile from list. On the SIP profile detail page the SIP profile can be edited. User clicks on the *Save and close* button to save the changes. Accessible for ROLE.ADMIN and ROLE.SUPER_ADMIN. |
-| **Delete** | From the dashboard, user clicks on the bin button next to a SIP profile. Accessible for ROLE.SUPER_ADMIN. |
+| **Create** | From the dashboard, user creates a new SIP profile. |
+| **Edit** | From the dashboard, user clicks on one SIP profile from list. On the SIP profile detail page the SIP profile can be edited. User clicks on the *Save and close* button to save the changes. |
+| **Delete** | From the dashboard, user clicks on the *Delete* button next to a list item. |

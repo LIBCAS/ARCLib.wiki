@@ -1,4 +1,3 @@
-- **Accessible to**: all users
 - **Usage**: administration of preservation planning entities
 
 ## Issue dictionary
@@ -12,7 +11,7 @@ Issue dictionary is a dictionary of issues that can occur during ingest workflow
 | **Number** | unique number denominator of the issue |
 | **Reconfigurable** | boolean value, if true, the issue can be potentionally resolved by a reconfiguration of the respective Ingest workflow config, false otherwise |
 
-New issue types can be created only by a direct addition to the database. The current list is exhausting and new issues are up to be created only after a change of programming code, e.g. adding a new type of task in the Workflow definition.
+New issue types can be created only by a direct addition to the database. The current list is exhausting and new issues are up to be created only after a change of source code, e.g. adding a new type of task in the Workflow definition.
 
 For the detail of issue user clicks one of the lines in table with the list of issues. This pages shows the additional attributes:
 
@@ -21,7 +20,7 @@ For the detail of issue user clicks one of the lines in table with the list of i
 | **Description** | description of the issue, what has happend and why it has occured |
 | **Solution** | description of the solution, how the issue should be resolved |
 
-Users with ROLE_SUPER_ADMIN are able to edit all the attributes, except the attributes *Code* and *Reconfigurable* that are fixed, and save the updated issue type by clicking on *Save and close*. 
+Users with appropriate permission are able to edit all the attributes, except the attributes *Code* and *Reconfigurable* that are fixed, and save the updated issue type by clicking on *Save and close*. 
 
 ## Formats
 ### Formats list
@@ -36,9 +35,9 @@ This page lists all available file formats managed in ARCLib. The table allows s
 | Action | Description|
 | -------- | -------- |
 | **Update formats using PRONOM** | To trigger the update process of formats with the current PRONOM definitions user clicks button *Update formats using PRONOM now*. This feature is available for the situations when the user does not want to wait until the scheduled format update is performed automatically.|
-| **Import format definitions** | To import format definitions (from other instance of ARCLib) stored in a file user clicks button *Import format definitions*. User can select from two file types, *json* and *bytearray*. This features is accessible to users with ROLE_SUPER_ADMIN. |
-| **Import format definition** | To import a single format definition (from other instance of ARCLib) stored in a file user clicks button *Import format definitions*. User can select from two file types, *json* and *bytearray*. This features is accessible to users with ROLE_SUPER_ADMIN. |
-| **Export format definitions** | To export format definitions to a file user clicks button *Export format definitions*. User can select from two file types, *json* and *bytearray*. This features is accessible for all users. |
+| **Import format definitions** | To import format definitions (from other instance of ARCLib) stored in a file user clicks button *Import format definitions*. User can select from two file types, *json* and *bytearray*. |
+| **Import format definition** | To import a single format definition (from other instance of ARCLib) stored in a file user clicks button *Import format definitions*. User can select from two file types, *json* and *bytearray*. |
+| **Export format definitions** | To export format definitions to a file user clicks button *Export format definitions*. User can select from two file types, *json* and *bytearray*. |
 
 During the import of a local format definition, system performs these additional steps:
 1. sets attribute **local definition** to `true`
@@ -92,12 +91,12 @@ This page allows management of Risks related to formats.
 
 | Action | Description|
 | -------- | -------- |
-| **Create** | To create new risk user clicks on *New*, fillws the *name* and *description* attributes and saves the new instance by clicking on *Submit*. Available only for user with ROLE_SUPERADMIN. |
-| **Delete** | To delete existing risk user clicks on the *Delete* button next to the risk instance. Available only for user with ROLE_SUPERADMIN. |
+| **Create** | To create new risk user clicks on *New*, fillws the *name* and *description* attributes and saves the new instance by clicking on *Submit*. |
+| **Delete** | To delete existing risk user clicks on the *Delete* button next to a list item. |
 | **Edit** | To edit the attributes *name* and *description* user clicks on of the risks and after filling / editing the attributes user clicks *Save and close*. |
 
 ## Tools
-A tool in Arclib is an entity associated with a particular action performed during the ingest workflow process. The naming of tools is referred to the respective premis events. New tool entites can be created only by a direct addition to database. The current list of tools is exhausting and new tools are up to be created only after a change of programming code, e.g. adding a new type of task in the Workflow definition.
+A tool in Arclib is an entity associated with a particular action performed during the ingest workflow process. The naming of tools is referred to the respective premis events. New tool entites can be created only by a direct addition to database. The current list of tools is exhausting and new tools are up to be created only after a change of source code, e.g. adding a new type of task in the Workflow definition.
 
 | Attribute | Description |
 | -------- | -------- |
@@ -112,7 +111,7 @@ A tool in Arclib is an entity associated with a particular action performed duri
 
 | Action | Description|
 | -------- | -------- |
-| **Edit** | To fill information about a particular tool user clicks on one of the tools and in the tool detail fills the missing attributes, edits the existing attributes respectively. To save the form user clicks *Save and close*. Only the users with ROLE_SUPER_ADMIN are able to perform this action. |
+| **Edit** | To fill information about a particular tool user clicks on one of the tools and in the tool detail fills the missing attributes, edits the existing attributes respectively. To save the form user clicks *Save and close*. |
 
 ## Notifications
 Planned notifications to administrators about format politics revisions.
@@ -120,5 +119,5 @@ Planned notifications to administrators about format politics revisions.
 | Action | Description|
 | -------- | -------- |
 | **Create** | To create a new notification user clicks *New* and fills the *CRON expression* that describes the notification scheduling and *message* with the text body of the notification message. The expression must follow the format described at http://www.quartz-scheduler.org/documentation/quartz-2.x/tutorials/crontrigger.html |
-| **Delete** | To delete a notification user clicks *Delete* button next to the notification. The scheduling of the notification is deactivated. |
+| **Delete** | To delete a notification user clicks *Delete* button next to a list item. |
 | **Edit** | To edit the notification user clicks on of the notifications and after editing the attributes clicks *Save and close*. |

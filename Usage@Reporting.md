@@ -1,4 +1,4 @@
-ARClib allows generation of custom database statistics by querying any data stored in the PostgreSQL and SOLR database. 
+ARClib allows generation of custom database statistics by querying any data stored in DB and SOLR. 
 
 ## Actions
 | Action | Description|

@@ -1,4 +1,3 @@
-- **Accessible to**: ROLES.EDITOR, ROLES.SUPER_ADMIN
 - **Usecase**: Editation of existing ARCLib XML
 
 The page for editation of ARCLibXML is accessible from the *AIP detail* page that is accessible from the *Aip search* menu. Only the last version ARCLibXML of the respective AIP is editable, e.g. if there are version 1.1, 1.2, 1.3, 2.1, 2.2, it is available only for the version 2.2.

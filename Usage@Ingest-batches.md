@@ -1,4 +1,3 @@
-- **Acessible to**: all users
 - **Usecase**: management of batches and solving of incidents that occured during the ingest process
 
 The dashboard shows a list of baches and allows sorting using the attributes `Producer`, `Created`, `Updated`, `State`.

@@ -1,4 +1,3 @@
-* **Accessible to**: all user roles
 * **Usecase**: searching in indexed fields of AIP packages
 
 ## Search formular
@@ -32,9 +31,9 @@ After hitting the *Send* button a list of AIPs found is shown at the botton of t
 * **Authorial ID** - authorial id of the authorial package
 * **AIP ID** - id of the AIP package (same as SIP id)
 * **Xml version** - consists of two parts, before the dot - `number of SIP version`, after the dot - `number of XML version`
-* **State** - state of the AIP package, one of: `PROCESSED`, `PERSISTED`, `REMOVED`, DELETED`
+* **State** - state of the AIP package, one of: `PROCESSED`, `PERSISTED`, `REMOVED`, `DELETED`
 
-Only the users with ROLE_ADMIN and ROLE_SUPER_ADMIN can see packages with states `REMOVED` and `DELETED`.
+Records of some state may be hidden to users withou appropriate permissions, see [Authorization sheet](https://docs.google.com/spreadsheets/d/16FW0v0bFdKAKw-tj6iYrAA56Zer325RHrecuvh1lnWI/edit?usp=sharing) for more info.
 
 Each line represents a single ARCLib Xml. After clicking on one of the search results, user is shown with an AIP detail. This page lists all the identifiers related to the given ARCLib Xml and a file structure of the AIP package.
 
@@ -42,8 +41,8 @@ Each line represents a single ARCLib Xml. After clicking on one of the search re
 | -------- | -------- |
 | **Download AIP** | Users clicks on the *Download aip* button in the list of AIP packages or at the *Download aip* button in the AIP detail. Available only for packages with state PERSISTED. |
 | **Download XML** | Users clicks on the *Download xml* button in the list of AIP packages or at the *Download xml* button in the AIP detail. Available only for packages with state PERSISTED. |
-| **Edit** |  User clicks on the *Edit* button in the AIP detail to start editation of XML. The action is available only for that ARCLib Xml of AIP that has the latest xml version and latest physical verison. Accessible only for users with ROLE_EDITOR and ROLE_SUPER_ADMIN. See page *Editation of arclib xml* for further information. |
-| **Remove AIP** | User clicks on the *Remove* aip button in the AIP detail. Removing performs a logical deletion of a package. A logicaly deleted package can be renewed again. Available only for packages with state PERSITED. Accessible for users with ROLE_ARCHIVIST, ROLE_ADMIN and ROLE_SUPER_ADMIN. |
-| **Renew AIP** |  User clisks on the *Renew aip* button in the AIP detail. Available only for package with state REMOVED. Accessible for users with ROLE_ARCHIVIST, ROLE_ADMIN and ROLE_SUPER_ADMIN. |
-| **Delete AIP** | User clicks on the *Delete aip* button in the AIP detail. Deletion creates a deletion request that has to be confirmed by two other users. Available only for packages with state PERSITED or REMOVED. Accessible for users with ROLE_ARCHIVIST, ROLE_ADMIN and ROLE_SUPER_ADMIN. |
+| **Edit** |  User clicks on the *Edit* button in the AIP detail to start editation of XML. The action is available only for that ARCLib Xml of AIP that has the latest xml version and latest physical verison. See  [Editation of ARCLib XML](usage@editation-of-arclib-xml) for further information. |
+| **Remove AIP** | User clicks on the *Remove* aip button in the AIP detail. Removing performs a logical deletion of a package. A logicaly deleted package can be renewed again. Available only for packages with state PERSITED. |
+| **Renew AIP** |  User clisks on the *Renew aip* button in the AIP detail. Available only for package with state REMOVED. |
+| **Delete AIP** | User clicks on the *Delete aip* button in the AIP detail. Deletion creates a deletion request that has to be confirmed by two other users. Available only for packages with state PERSITED or REMOVED. |
 | **Test on Storage** | User clicks on the *Test on storage* select box in the AIP detail and chose the logical storage. The object is looked up at the selected storage and its checksum is verified. Result of the verification is displayed to the user in a popup window. |

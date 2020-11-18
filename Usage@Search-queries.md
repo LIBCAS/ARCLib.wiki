@@ -1,4 +1,3 @@
-* **Accessible to:** all users
 * **Usage:** list saved AIP queries of the logged on user
 
 | Action | Description|
