@@ -2,7 +2,7 @@ This tutorial shows how to set up Arclib to be able to ingest a new custom type 
 
 ## General info on Arclib ingest 
 
-Arclib can ingest any kind of package (so any kind of data). However, the structure of the input package (SIP) has an impact on Arclib functionality (for example whether Arclib is able to do fixity checks). The more an input package follows the recommended format (see [SIP](sip-format) ), the more Arclib can do.
+Arclib can ingest any kind of package (so any kind of data). However, the structure of the input package (SIP) has an impact on Arclib functionality (for example whether Arclib is able to do fixity checks). The more an input package follows the recommended format (see [SIP](sip-format)), the more Arclib can do.
 
 The process of adopting a new custom package type consists of several steps:
 
