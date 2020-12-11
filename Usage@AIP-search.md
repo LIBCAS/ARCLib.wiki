@@ -59,16 +59,16 @@ All filters filled in the search form are joined with logical conjunction (AND).
 
 1) To search by particular *Scanner model serail number* only in document *ARCLIB_004*, you have to fill the *Scanner model serial no* (*Provenance extracted from SIP* section) and also fill the *XML ID* (*Header* section). Result will be either empty, or filled with one record: *ARCLIB_004* if it contained the element with the particular *Scanner model serail number*.
 
-2) Basic search
-2.1) If you leave the form empty, all documents are searched (ARCLIB_001, ARCLIB_002, ARCLIB_xxx). Result will be list of all documents that you are authenticated to see.
-2.2) Fill *XML version number >= 2*. Result contains only those documents which were created during update of the first XML version.
-2.3) Now add filter *AIP ID = 4b66655a-819a-474f-8203-6c432815df1f*, the result is all XML versions of the particular AIP, except the first one.
-2.4) Remove *XML version number* filter and the result are all versions of the particular AIP.
+2) Basic search  
+2.1) If you leave the form empty, all documents are searched (ARCLIB_001, ARCLIB_002, ARCLIB_xxx). Result will be list of all documents that you are authenticated to see.  
+2.2) Fill *XML version number >= 2*. Result contains only those documents which were created during update of the first XML version.  
+2.3) Now add filter *AIP ID = 4b66655a-819a-474f-8203-6c432815df1f*, the result is all XML versions of the particular AIP, except the first one.  
+2.4) Remove *XML version number* filter and the result are all versions of the particular AIP.  
 
-3) Descriptive metadata
-3.1) Leave the *Specifier* empty and fill the *Dublin Core* with *periodicalitem*. Result contains all documents containing the *periodicalitem* string in any DC element.
-3.2) Fill *DCMD_ISSUE_0001* (example value from attribute dmdsec@id attribute from METS) into *Specifier* field. Result contains all documents containing the *periodicalitem* string in any DC element nested within *dmdsec* with the *DCMD_ISSUE_0001* id.
+3) Descriptive metadata  
+3.1) Leave the *Specifier* empty and fill the *Dublin Core* with *periodicalitem*. Result contains all documents containing the *periodicalitem* string in any DC element.  
+3.2) Fill *DCMD_ISSUE_0001* (example value from attribute dmdsec@id attribute from METS) into *Specifier* field. Result contains all documents containing the *periodicalitem* string in any DC element nested within *dmdsec* with the *DCMD_ISSUE_0001* id.  
 3.3) After changing the *specifier* to *DCMD_VOLUME_0001* the result will be most likely empty as the dmdsec with such id will more likely contain string *periodicalvolume* rather then *periodicalitem*.
 
-4) Other filters of nested indicies
+4) Other filters of nested indicies  
 4.1) In the section *Aggregated extracted technical metadata* fill the *File format = image/jp2* and *File count >= 10*. The result contains all documents which SIP package contained more than 9 files of the *jp2* format.
