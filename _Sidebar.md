@@ -1,9 +1,12 @@
-# <span color="red">General</span>
+# General
 [Home](home)  
 [The Ingest - Archival Process](ingest-workflow)  
 [Instructions for Sample Ingest](instructions-for-sample-ingest)
 
+---
+
 # Admin Documentation
+
 ## Running the ARCLib system
 * [System Setup](system-setup)
 * [Api and Authorization](api-and-authorization)
@@ -23,6 +26,8 @@
 * [Usage@Debug Mode](Usage@debug-mode)
 ## Managing the Archival Storage
 * [Usage@Archival storage](usage@archival-storage)
+
+---
 
 # User Documentation
 ## User Account
