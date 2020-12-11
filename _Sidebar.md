@@ -24,6 +24,7 @@
 * [Usage@Workflow Definitions](usage@workflow-definitions)
 * [Usage@Producer Profiles](usage@workflow-definitions)
 * [Usage@Debug Mode](Usage@debug-mode)
+* [Tutorial@Custom Ingest](tutorial@custom-ingest)
 ## Managing the Archival Storage
 * [Usage@Archival storage](usage@archival-storage)
 
