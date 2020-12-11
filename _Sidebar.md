@@ -1,4 +1,4 @@
-# General
+# <span color="red">General</span>
 [Home](home)  
 [The Ingest - Archival Process](ingest-workflow)  
 [Instructions for Sample Ingest](instructions-for-sample-ingest)
