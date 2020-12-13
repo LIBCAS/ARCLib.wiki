@@ -17,7 +17,7 @@ Every ARCLibXml has saved in index the associated state of AIP package:
 - `DELETED` - AIP has been physically deleted from the Archival storage
 - `REMOVED` - AIP has been logically removed
 
-The field **document** enables full text searching in ARCLibXml documents.
+Full text search is done through field **Text content of the element** in the **General search in whole XML** section. You can restrict the full text search to certain element name or to only those elements which contain certain attribute. You can also restrict the search with any other field out of this section as all filters are joined with AND operator.
 
 For reseting the formular and the list of results click the button **Reset** at the bottom of the page.
 
