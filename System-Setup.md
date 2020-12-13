@@ -202,6 +202,8 @@ During startup the system performs the following actions:
   * arclib_tool
   * arclib_tool_ingest_issue_definition
 
+If you want to run the sample ingest described in [Instructions for sample ingest](#instructions-for-sample-ingest), you should also insert the test profiles and initialize the format library. You can use the format library init script also in production just to set system faster - otherwise you will have to download the whole library (Preservation Planning GUI) - if you use the init script, then you only need to download the latest updates.
+
 ### Creating root superadmin user
 
 1) Create the account in LDAP.
