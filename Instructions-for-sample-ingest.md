@@ -5,7 +5,7 @@ This process requires DB to be filled with sample data, see [this](system-setup#
 3.  As the *SIP content* upload the downloaded SIP (.zip file)
 4.  As the *hash type* select `MD5`
 5.  Fill the *hash value* with: `8501E49E4A2A5FA4BD1843E674C1B1D5` (`36672C6A4D5E5AEC788D9DB462DD23C6` for the reduced size SIP)
-6.  As a *producer profile* select the profile with the external ID `901` (this sample profile must be created first, see [sample profile](https://github.com/LIBCAS/ARCLib/tree/master/system/src/test/resources/sql/sampleProfiles.sql))
+6.  As a *producer profile* select the profile with the external ID `901` (if there is no one then it must be created first, see [sample profile](https://github.com/LIBCAS/ARCLib/tree/master/system/src/test/resources/sql/sampleProfiles.sql))
 7.  Insert the following *workflow configuration*:
 
 ```json
