@@ -14,10 +14,11 @@
   * [SOLR](#solr)
     + [Creation of collections](#creation-of-collections)
     + [Updating schema.xml](#updating-schemaxml)
-  * [Run ARCLib service](#run-arclib-service)
-  * [Deploying of ARCLib (with DB cleanup)](#deploying-of-arclib--with-db-cleanup-)
-  * [Initializing file format index](#initializing-file-format-index)
-  * [Staging server](#staging-server)
+  * [Prepare ARCLib service](#prepare-arclib-service)
+  * [First ARCLib run](#first-arclib-run)
+    + [Generating DB](#generating-DB)
+    + [Creating root superadmin user](#creating-root-superadmin-user)
+  * [Initializing file format index](#Initializing-file-format-index)
 - [Custom Settings](#custom-settings)
   * [Application.yml](#applicationyml)
     + [Database](#database-1)
@@ -126,7 +127,7 @@ To update schema.xml of arclibXmlC collection:
  * `/opt/solr/server/scripts/cloud-scripts/zkcli.sh -cmd upconfig -zkhost localhost:9983 -collection arclibXmlC -confname arclibXmlC -confdir /opt/solr/server/solr/configsets/arclib-arclibXmlC-schema/conf`
  * POST http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC
 
-## Run ARCLib service
+## Prepare ARCLib service
 
 1) Create ARCLib service (sample systemd config file bellow)
 ```
@@ -167,30 +168,55 @@ WantedBy=multi-user.target
 2) Create required folders:
   * **logs** folder should be created one level up from the working directory (*/opt/arclib/../logs* with respect to sample systemd file above)
 
-## Deploying of ARCLib (with DB cleanup)
-*Replace {name of user} with the name of the user
+## First ARCLib run
+
+### Generating DB
+1) On ARCLib server execute folowing (replace {name of user} with the name of the user):
+
 ```
-sudo systemctl stop arclib
 sudo -u postgres psql postgres
 drop database arclib;
 create database arclib owner arclib;
 \q
 sudo cp /home/{name of user}/arclib.jar /opt/arclib/arclib.jar
-sudo systemctl start arclib
 ```
-During startup the system performs the following actions:
-- control whether the transfer areas for all producers are available
-- scheduling of the automatic updates of format library using PRONOM sever
-- clean up of the workspace (only in the staging mode)
-- clean up of the database and index and initialization with test data (only in the staging mode)
 
-System has started up properly if the console states `Started Initializer in XYZ seconds`.
+2) Put these two lines into your application.yml file (the one containing DB user credentials etc). If you use appplication.properties, then use **=** instead of **:** to assign a variable.
+
+```
+spring.jpa.hibernate.ddl-auto: none
+spring.liquibase.enabled: false
+```
+
+3) Run the application (`sudo systemctl start arclib`) - application should create Camunda BPM tables and then fail, printing: _"relation "uas_config_file" does not exist"_ to log.
+
+4) Remove the two lines added in step 2 and run the application again - application should not fail this time, it should create ARCLib tables and print: _"Arclib instance started successfull"_ to log.
+
+During startup the system performs the following actions:
+- control whether the transfer areas for all producers are available (system checks this on every startup)
+- scheduling of the automatic updates of format library using PRONOM sever (system checks this on every startup)
+- fill following _arclib__ tables with default system records:
+  * arclib_user_role
+  * arclib_role_permission
+  * arclib_ingest_issue_definition
+  * arclib_tool
+  * arclib_tool_ingest_issue_definition
+
+### Creating root superadmin user
+
+1) Create the account in LDAP.
+
+2) Log in with your credentials in ARCLib GUI (there is no need to register, ARCLib user is created automatically).
+
+3) Assign yourself a superadmin role in DB calling this insert script (replace _user_id_ with ID of the user you find in the _arclib_user_ table, the ID can be also found in the system log):
+
+```
+INSERT INTO public.arclib_assigned_user_role (arclib_user_id, arclib_role_id) VALUES('user_id', 'b7a43ad5-883f-4741-948b-08678fa38604');
+```
+4) Log out and log in the ARCLib GUI again.
 
 ## Initializing file format index
 When deploying the application for the first time, the file format database should be updated. Admin can do that in Formats section of the GUI.
-
-## Staging server
-If the `env:` *staging* property is set in `application.yml`, the database is recreated with test data with every service restart. Together with database most of the indexes are recreated, only format indexes are not recreated because of their size. To create/recreate the index to match the database call POST /api/administration/refresh/format and POST /api/administration/refresh/format_definition with Authorization: Bearer *token* header, providing the admin token.
 
 # Custom Settings
 ## Application.yml
@@ -209,11 +235,7 @@ The file is packed in the .jar file. You can overwrite those value you want by c
 
 ### Solr
 **solr**
-- endpoint: `http://localhost:8983/solr`<br>
-
-### Deployment mode
-- **env**: `staging` - if set to **staging**, the database, index and workspace is refreshed everytime the Arclib system starts, if set to other value, no clean up is performed
-
+- endpoint: `http://localhost:8983/solr`<br>sta
 ### Archival storage
  **archivalStorage**
 - api: `http://localhost:8081/api`
