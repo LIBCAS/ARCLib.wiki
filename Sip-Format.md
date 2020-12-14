@@ -5,7 +5,7 @@ Every SIP to be consumed by ARCLib must respect following general rules:
 * SIP is a .zip file which contains exactly one root folder and no files
 * the root folder must have the same name as the .zip file (without .zip extension)
 * SIP must contain one metadata file (XML) from which the metadata are extracted into AIP XML
-* SIP must contain a metadata file with Authorial ID of the SIP, path to the ID must be expressible using XPath
+* SIP must contain a metadata file with Authorial ID of the SIP, path to the ID must be expressible using XPath 3.1
 
 The ability to support various SIP formats is based mainly on the ARCLib [sip profiles](usage@sip-profiles).
 

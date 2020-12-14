@@ -19,7 +19,7 @@ If there is no file matching the glob pattern found, specific exception is throw
 2.  **nodeCheck** - check of value of an element/attribute, consists
 of three parts:
     *  **filePathGlobPattern** - pattern expression describing path to a file in scope of a SIP package
-    *  **xPath** - XPath to a node in within the file
+    *  **xPath** - XPath 3.1 (without namespace prefixes) to a node in within the file
     *  **value / regex** - value or regex expression against which the node value is compared
 
 If there is no file matching the glob pattern found, specific exception is thrown.

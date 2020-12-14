@@ -179,7 +179,7 @@ Validates SIP using the given validation profile. If the validation has failed, 
 
 1. *check for existence of specified files*
 2. *validation against XSD schema of specified XML files*
-3. *checks of values of some nodes specified by XPath in the XML files on a specified file path*
+3. *checks of values of particular nodes specified by XPath 3.1 (without namespace prefixes) in the XML files on a specified file path*
 
 In case of a validation error the ingest workflow is canceled. It is needed to change the validation profile or to ingest an altered sip package.
 
