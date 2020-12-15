@@ -152,11 +152,13 @@ Non compulsory task may be placed at an arbitrary place within the Ingest workfl
 If automatic [XML versioning](#versioning) is not suitable, this task may block ingest workflow (let it fail) instead of creating new XML version of the package. 
 
 ### Fixity checker
-This task verifies fixity of files specified in:
-* SIP META XML (e.g. main METS) if the SIP profile is of METS type 
-* BAGIT manifest files it the SIP profile is of BAGIT type
 
-Additionally the task scans whole SIP for all files with .md5/.sha1/.sha256/.sha512 extensions and verifies fixities of all files specified in those checksum files.
+This task scans whole SIP for all files with .md5/.sha1/.sha256/.sha512 extensions and verifies fixities of all files specified in those checksum files.
+
+Aditionally, the task may be also configured with _packageType_ (METS/BAGIT).
+* if the package is of BAGIT format, system looks for BAGIT manifest files (at the root of the package as per BAGIT specification) and verifies provided fixities
+* if the package is of METS format, i.e. it contains one main METS file with metadata (the one configured with SipProfile), then system verifies the fixities provided in that METS files
+* if the package is of neither types, this configuration entry must be omitted
 
 There are three types of errors that can occur during the verification:
 
@@ -261,7 +263,8 @@ E.g. following would mean that the first CLAMAV instance in the Workflow definit
 }
 ```
 
-Documentation of all config options follows:
+Documentation of all config options follows:  
+**$n** should be replaced with ordinal number of the configured task (for example, if there are 2 antivirus tasks in the BPM workflow definition, 1 is ordinal number of the first one, 2 of the second one)
 
 ## Duplicate SIP check
 
@@ -271,24 +274,26 @@ Documentation of all config options follows:
 ## Format identifier
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|
-| `/formatIdentification/type` | type of format identification tool| currently only one supported type: `DROID` |
-| `/formatIdentification/pathsAndFormats`| file paths to files and respective predefined formats | - |
-| `/formatIdentification/pathsAndFormats/filePath` | regex specifying file paths to files | e.g. this/is/a/filepath |
-| `/formatIdentification/pathsAndFormats/format`| PUID of the predefined format | e.g. fmt/993 |
+| `/formatIdentification/$n/type` | type of format identification tool| currently only one supported type: `DROID` |
+| `/formatIdentification/$n/pathsAndFormats`| file paths to files and respective predefined formats | - |
+| `/formatIdentification/$n/pathsAndFormats/filePath` | regex specifying file paths to files | e.g. this/is/a/filepath |
+| `/formatIdentification/$n/pathsAndFormats/format`| PUID of the predefined format | e.g. fmt/993 |
 
 ## Fixity checker
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|
-|`/fixityCheck/continueOnInvalidChecksums`| whether the Ingest workflow process should continue if a file with invalid checksum is found | `true` / `false` |
-|`/fixityCheck/continueOnUnsupportedChecksumType`| whether the Ingest workflow process should continue if an unsupported checksum type is found in the SIP METADATA file | `true` / `false` |
-|`/fixityCheck/continueOnMissingFiles`| whether the Ingest workflow process should continue if some file specified in SIP META XML is missing | `true` / `false` |
+|`/fixityCheck/$n/continueOnInvalidChecksums`| whether the Ingest workflow process should continue if a file with invalid checksum is found | `true` / `false` |
+|`/fixityCheck/$n/continueOnUnsupportedChecksumType`| whether the Ingest workflow process should continue if an unsupported checksum type is found in the SIP METADATA file | `true` / `false` |
+|`/fixityCheck/$n/continueOnMissingFiles`| whether the Ingest workflow process should continue if some file specified in SIP META XML is missing | `true` / `false` |
+|`/fixityCheck/$n/continueOnMissingFiles`| whether the Ingest workflow process should continue if some file specified in SIP META XML is missing | `true` / `false` |
+|`/fixityCheck/$n/packageType`| configuration of additional fixity check dependent on the package type | one of `METS`, `BAGIT` |
 
 ## Antivirus
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|
-| `/antivirus/infectedSipAction`| action to perform if an infected file is found | one of `QUARANTINE`, `IGNORE`, `CANCEL` |
-| `/antivirus/type` | type of antivirus tool | currently only single one: `CLAMAV`|
-| `/antivirus/cmd` | antivirus executable, with full path if not in $PATH variable, with switches |
+| `/antivirus/$n/infectedSipAction`| action to perform if an infected file is found | one of `QUARANTINE`, `IGNORE`, `CANCEL` |
+| `/antivirus/$n/type` | type of antivirus tool | currently only single one: `CLAMAV`|
+| `/antivirus/$n/cmd` | antivirus executable, with full path if not in $PATH variable, with switches |
 
 ## Validator
 | JSON path | Description | Supported values |
