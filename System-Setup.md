@@ -12,8 +12,9 @@
 - [Setup](#setup)
   * [Building of ARCLib](#building-of-arclib)
   * [SOLR](#solr-1)
-    + [Creation of collections](#creation-of-collections)
-    + [Updating schema.xml](#updating-schemaxml)
+    + [Configsets and collections](#configsets-and-collections)
+    + [Creating the collections](#creating-the-collections)
+    + [arclibXmlC schema update process](#arclibxmlc-schema-update-process)
   * [Prepare ARCLib service](#prepare-arclib-service)
   * [First ARCLib run](#first-arclib-run)
     + [Generating DB](#generating-DB)
@@ -104,8 +105,15 @@ Sample httpd config:
 ## Building of ARCLib
 `mvn clean package -DskipTests`
 
-## SOLR
-### Creation of collections
+## Solr
+### Configsets and collections
+ARCLib uses several self-managed collections to index DB records and one schema.xml managed collection used for ARCLib XML index.  
+
+Source code contains [schema.xml](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/config/schema.xml) and [solrconfig.xml](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/config/solrconfig.xml) files which are part of the configuration for the _arclibXmlC_ collection (not for the other collections). It is not guaranteed that the _arclib-arclibXmlC-schema_ directory from the [predefined configsets](https://drive.google.com/file/d/1lK573qxM9GL2alARYpml2cOktmtAohyM/view?usp=sharing) will contain these two files in their latest revision. Always run the run the [arclibXmlC schema update process](#arclibxmlc-schema-update-process) right after the initial [collections creation](#creating-the-collections).  
+
+The _arclib-managed_ configset folder is considered to be up to date, as it is close to the default config and all collections initialized from this configset run in _managed_ mode, which means their schema is updated automatically when Solr consumes document with new attributes.
+
+### Creating the collections
 **NOTE:** This guide assumes that the SOLR instance is installed as a system service named `solr` with work dir at `/var/solr` and there is a privileged user account for SOLR. Also the configset directory located in solr/server/solr should contain [predefined configsets](https://drive.google.com/file/d/1lK573qxM9GL2alARYpml2cOktmtAohyM/view?usp=sharing)
 
 ```
@@ -122,9 +130,11 @@ solr create -c ingestIssueC -d arclib-managed
 solr create -c arclibXmlC -d arclib-arclibXmlC-schema
 ```
 
-### Updating schema.xml
-To update schema.xml of arclibXmlC collection:
- * update the schema.xml in configsets folder (arclib-arclibXmlC-schema)
+### arclibXmlC schema update process
+
+Once the index [schema](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/config/schema.xml) or [config](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/config/solrconfig.xml) of ARCLib XML changes, the changes must be uploaded to Solr, for example using the process bellow.
+
+ * update the schema.xml and sorconfig.xml in the configset folder (arclib-arclibXmlC-schema)
  * `/opt/solr/server/scripts/cloud-scripts/zkcli.sh -cmd upconfig -zkhost localhost:9983 -collection arclibXmlC -confname arclibXmlC -confdir /opt/solr/server/solr/configsets/arclib-arclibXmlC-schema/conf`
  * POST http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC
 
