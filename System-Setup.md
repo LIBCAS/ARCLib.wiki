@@ -113,6 +113,8 @@ Source code contains [schema.xml](https://github.com/LIBCAS/ARCLib/blob/master/s
 
 The _arclib-managed_ configset folder is considered to be up to date, as it is close to the default config and all collections initialized from this configset run in _managed_ mode, which means their schema is updated automatically when Solr consumes document with new attributes.
 
+If any of the collection break, in the end you can always start from scratch and then reindex the data from their primary datasource using the [Index section](usage@index) in ARCLib GUI.
+
 ### Creating the collections
 **NOTE:** This guide assumes that the SOLR instance is installed as a system service named `solr` with work dir at `/var/solr` and there is a privileged user account for SOLR. Also the configset directory located in solr/server/solr should contain [predefined configsets](https://drive.google.com/file/d/1lK573qxM9GL2alARYpml2cOktmtAohyM/view?usp=sharing)
 
