@@ -11,7 +11,7 @@
   * [Apache](#apache)
 - [Setup](#setup)
   * [Building of ARCLib](#building-of-arclib)
-  * [SOLR](#solr)
+  * [SOLR](#solr-1)
     + [Creation of collections](#creation-of-collections)
     + [Updating schema.xml](#updating-schemaxml)
   * [Prepare ARCLib service](#prepare-arclib-service)
