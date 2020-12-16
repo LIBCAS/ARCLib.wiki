@@ -12,6 +12,7 @@
 * [Api and Authorization](api-and-authorization)
 * [Administration of running system](administration-of-running-system)
 * [ARCLib XML Index Config](https://docs.google.com/spreadsheets/d/1OR_NyrTfajZo5emu4PV2c0-pA3D6s2E6lcyx2cJXzLU/edit?usp=sharing)
+* [Usage@Index](usage@index)
 ## Managing Producers, Users and Roles
 * [Usage@Producers](usage@producers)
 * [Usage@Users](usage@users)
