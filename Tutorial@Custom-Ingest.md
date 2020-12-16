@@ -9,7 +9,8 @@ The process of adopting a new custom package type consists of several steps:
 1. Creating and seeting up SIP profile, especially SIP XSL to populate or create input METS metadata and set up paths to a unique SIP ID
 2. Preparing validation profile to provides necessary checks of an input package (e.g. if there are metadata missing, files missing etc.)
 3. Creating/selecting workflow profile (defining what steps should be done with the input package)
-4. (Administrative task: set up producer and tight it with the profiles and workflows above) 
+4. (Fill in workflow configuration)  
+5. (Administrative task: set up producer and tight it with the profiles and workflows above) 
 
 ### Creating SIP profile (XSL template)
 
