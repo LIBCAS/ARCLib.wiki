@@ -12,7 +12,7 @@ This process requires DB to be filled with sample data, see [this](system-setup#
 {
   "fixityCheck": {
     "0": {
-      "packageType": "METS",
+      "methods": "METS, COMMON",
       "continueOnMissingFiles": true,
       "continueOnUnsupportedChecksumType": true,
       "continueOnInvalidChecksums": true

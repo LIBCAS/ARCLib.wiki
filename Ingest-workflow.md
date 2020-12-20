@@ -153,12 +153,14 @@ If automatic [XML versioning](#versioning) is not suitable, this task may block 
 
 ### Fixity checker
 
-This task scans whole SIP for all files with .md5/.sha1/.sha256/.sha512 extensions and verifies fixities of all files specified in those checksum files.
+Fixity checker task verifies chekcsums of SIP files. Fixity checker supports various methods of verification depending on the format of the SIP. At least one of the methods described bellow must be set in JSON config.
 
 Aditionally, the task may be also configured with _packageType_ (METS/BAGIT).
-* if the package is of BAGIT format, system looks for BAGIT manifest files (at the root of the package as per BAGIT specification) and verifies provided fixities
-* if the package is of METS format, i.e. it contains one main METS file with metadata (the one configured with SipProfile), then system verifies the fixities provided in that METS files
-* if the package is of neither types, this configuration entry must be omitted
+* COMMON - fixity checker scans whole SIP for all files with .md5/.sha1/.sha256/.sha512 extensions and verifies fixities of all files specified in those checksum files
+  * checker uses following regex: `(\w+)[*\s]+(\S+)` to parse the checksum (group 1) and path to the file (2)
+  * If the path starts with slash (forward or backward), system resolves the path with the SIP root folder and checks for file existence. If no file exists on that path, system falls back to the relative path resolution. Relative path resolution is done against the parent of the checksum file. 
+* BAGIT - system looks for BAGIT manifest files (at the root of the package as per BAGIT specification) and verifies provided fixities
+* METS - system expects the main metadata file configured in Sip Profile to be a file containing METS metadata and verifies the fixities provided in that METS file
 
 There are three types of errors that can occur during the verification:
 
@@ -203,6 +205,7 @@ Sample JSON config (contains all possible configuration parameters):
   "continueOnDuplicateSip":false,
   "fixityCheck": {
     "0": {
+      "methods": "COMMON, METS",
       "continueOnMissingFiles": true,
       "continueOnUnsupportedChecksumType": true,
       "continueOnInvalidChecksums": true
@@ -286,7 +289,7 @@ Documentation of all config options follows:
 |`/fixityCheck/$n/continueOnUnsupportedChecksumType`| whether the Ingest workflow process should continue if an unsupported checksum type is found in the SIP METADATA file | `true` / `false` |
 |`/fixityCheck/$n/continueOnMissingFiles`| whether the Ingest workflow process should continue if some file specified in SIP META XML is missing | `true` / `false` |
 |`/fixityCheck/$n/continueOnMissingFiles`| whether the Ingest workflow process should continue if some file specified in SIP META XML is missing | `true` / `false` |
-|`/fixityCheck/$n/packageType`| configuration of additional fixity check dependent on the package type | one of `METS`, `BAGIT` |
+|`/fixityCheck/$n/methods`| configuration of fixity check methods | string containing comma separated list of enum values, at least 1 is required: `METS`, `BAGIT`, `COMMON` |
 
 ## Antivirus
 | JSON path | Description | Supported values |
