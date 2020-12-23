@@ -14,7 +14,8 @@ Validation profile consist of a list of validation rules. Validation rule is an 
     *  **filePathGlobPattern** - pattern expression describing path to a file in scope of a SIP package
     *  **schema** - XML schema used for the validation encoded in the Base64 format
 
-If there is no file matching the glob pattern found, specific exception is thrown.
+If there is no file matching the glob pattern found, specific exception is thrown.  
+The mapped file is checked against the provided schema as a whole. For example, if the mapped file is a METS XML and one wants to validate some _mods_ or _dublin_core_ subsections nested in _METS:xmlData_, then the provided schema should be a METS schema with _xsd:import_ of mods/dublin_core schemas (it is not possible to paste only the DC schema, since the dublin_core part is only a fragment of the whole XML).
 
 2.  **nodeCheck** - check of value of an element/attribute, consists
 of three parts:
