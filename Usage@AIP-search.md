@@ -12,7 +12,6 @@ The indexed fields are grouped by the sections of ARCLibXml. There are three ind
 * **AIP state**: state of the AIP at archival storage
 
 Every ARCLibXml has saved in index the associated state of AIP package:
-- `null` - AIP is saved only locally in ARClib, but has not yet been persisted in Archival storage
 - `ARCHIVED` - AIP has been successfully persisted at Archival storage
 - `DELETED` - AIP has been physically deleted from the Archival storage
 - `REMOVED` - AIP has been logically removed
@@ -33,7 +32,7 @@ After hitting the *Send* button a list of AIPs found is shown at the botton of t
 * **Authorial ID** - authorial id of the authorial package
 * **AIP ID** - id of the AIP package (same as SIP id)
 * **Xml version** - consists of two parts, before the dot - `number of SIP version`, after the dot - `number of XML version`
-* **State** - state of the AIP package, one of: `PROCESSED`, `PERSISTED`, `REMOVED`, `DELETED`
+* **State** - state of the AIP package, one of: `ARCHIVED`, `REMOVED`, `DELETED`
 
 Records of some state may be hidden to users withou appropriate permissions, see [Authorization sheet](https://docs.google.com/spreadsheets/d/16FW0v0bFdKAKw-tj6iYrAA56Zer325RHrecuvh1lnWI/edit?usp=sharing) for more info.
 

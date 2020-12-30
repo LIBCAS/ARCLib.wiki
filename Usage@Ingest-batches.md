@@ -27,7 +27,7 @@ have finished, some have finished unsuccessfully
 the user or because of multiple failures of SIP ingest workﬂows, batch is canceled automatically in the moment when more 
 than half of SIPs belonging the batch have finished with failure and there is a SIP package to be processed, the batch cannot be resumed again
 
-![](https://github.com/LIBCAS/ARCLib/blob/master/wiki/img/Batch_state_diagram.svg)
+![](https://github.com/LIBCAS/ARCLib/wiki/img/Batch_state_diagram.svg)
 
 ## Batch detail
 For the detail of a specific batch click the batch in the dashboard. This page contains additional information about the batch:

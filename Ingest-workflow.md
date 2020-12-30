@@ -121,9 +121,6 @@ The generated ARCLibXML is validated using **ArclibXmlValidator**. Validation pr
 4.  **Checking content of node with authorial id** - checking the consistence with the value in entity saved in database
 5.  **Checking content of node with physicalVersionNumber** - checking the consistence with the value in entity saved in database
 6.  **Checking content of node with physicalVersionOf** - consistence with the value in entity saved in database
-
-In case of success the ARCLib Xml is stored to index using the state **PROCESSED**.
-
 ### Archival storage
 This task stores AIP to archival storage. The archival storage is accessed using *REST interface* and depending on the level of versioning of SIP it is differentiated between calling the endpoint for *XML update* and the endpoint for *storing of AIP*. In case of the *debugging mode* set to `active`, an internal *debugging version of archival storage* is used instead of the real archival storage. The Workflow definition file specifies a *failed job retry time cycle* on this task to ensure that ARCLib repeatedly tries to store the AIP package to archival storage. This handles the temporary break downs of the connection to Archival storage. The retry time cycle is specified in the format `R5/PT1M` where the part before slash denotes the number of retry times and the parts after slash states the time to wait between the retries.
 
@@ -132,7 +129,7 @@ This task verifies that archival storage has succeeded to persist the SIP (or to
 Archival storage is asked for the state of the AIP. In case the state is:
 
 a) `ARCHIVED`:
-1. ingest workflow state and indexed ARCLibXml document state are set to `PERSISTED` (ingest workflow states states are further described at the end of this page, ARCLibXml document states are described in WIKI page *Usage/Aip search*)
+1. ingest workflow state is set to PERSISTED and ARCLib XML document is indexed with ARCHIVED state (ingest workflow states states are further described at the end of this page, ARCLibXml document states are described in WIKI page *Usage/Aip search*)
 2. JMS message is sent to Coordinator to inform the batch that the ingest workflow process has finished
 3. SIP content is deleted from **workspace**
 4. SIP content is deleted from **transfer area**
@@ -330,17 +327,17 @@ These exceptions are handled unequally:
     `FAILED`
     2.  kills Ingest workflow process
     3.  deactivates **AIP update lock**
-![](https://github.com/LIBCAS/ARCLib/blob/master/wiki/img/Error_handling_in_Arclib__1_.svg)
+![](https://github.com/LIBCAS/ARCLib/wiki/img/Error_handling_in_Arclib__1_.svg)
 
 # Lifecycle of an Ingest process
 Ingest workflow throughout the processing of SIP transitions between the following states: `New`, `Processing`, `Processed` / `Failed`, `Persisted`.
 
-![](https://github.com/LIBCAS/ARCLib/blob/master/wiki/img/Copy_of_SIP_state_diagram.svg)
+![](https://github.com/LIBCAS/ARCLib/wiki/img/Copy_of_SIP_state_diagram.svg)
 
 | Ingest workflow state | Moment when IW comes to the state |
 | --------------------- |-------------|
 | **NEW** | when processing of SIP located at **transfer area** is initiated |
 | **PROCESSING** | when a free instance of `Worker` is assigned to process the SIP |
 | **FAILED** | when an unrecoverable error occurs (set in `IngestErrorHandler`) |
-| **PROCESSED** | at the end of execution of `ARCLibXml generator` task, when the ARCLibXml has been stored to index |
+| **PROCESSED** | at the end of execution of `ARCLibXml generator` task, when the ARCLibXml has been stored to workspace |
 | **PERSISTED** | when the AIP has been persisted to Archival storage |
