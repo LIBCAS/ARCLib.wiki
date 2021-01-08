@@ -16,3 +16,7 @@ The process of adopting a new custom package type consists of several steps:
 
 Arclib ingest process works with the METS format which must be prepared via XSL template. If the SIP itself contains any METS metadata file then the process of creating new ingest type is easier and more straight forward, because most of the input METS can be just copied. If not, the METS must be created transforming input XML (metadata) file. 
 
+The sample XSL templates are provided.
+
+Only very few METS elements and attributes are mandatory, but some of the optional ones are strongly recommended.
+
