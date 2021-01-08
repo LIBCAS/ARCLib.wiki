@@ -6,13 +6,13 @@ Arclib can ingest any kind of package (so any kind of data). However, the struct
 
 The process of adopting a new custom package type consists of several steps:
 
-1. Creating and seeting up SIP profile, especially SIP XSL to populate or create input METS metadata and set up paths to a unique SIP ID
-2. Preparing validation profile to provides necessary checks of an input package (e.g. if there are metadata missing, files missing etc.)
-3. Creating/selecting workflow profile (defining what steps should be done with the input package)
-4. (Fill in workflow configuration)  
-5. (Administrative task: set up producer and tight it with the profiles and workflows above) 
+1. Creating and setting up SIP profile, especially SIP XSL to populate or create input METS metadata and set up paths to a unique SIP ID: [Usage@Sip Profiles](usage@sip-profiles)
+2. Preparing validation profile to provides necessary checks of an input package (e.g. if there are metadata missing, files missing etc.): [Usage@Validation Profiles](usage@validation-profiles)
+3. Creating/selecting workflow profile (defining what steps should be done with the input package): [Usage@Workflow Definitions](usage@workflow-definitions)
+4. (Fill in workflow configuration): [Usage@Workflow Definitions](usage@workflow-definitions)
+5. (Administrative task: set up producer and tight it with the profiles and workflows above): [Usage@Producer Profiles](usage@producer-profiles)
 
 ### Creating SIP profile (XSL template)
 
-Arclib ingest process works with the METS format. If the SIP contains any METS metadata file then the process of creating new ingest type is easier and more straight forward. 
+Arclib ingest process works with the METS format which must be prepared via XSL template. If the SIP itself contains any METS metadata file then the process of creating new ingest type is easier and more straight forward, because most of the input METS can be just copied. If not, the METS must be created transforming input XML (metadata) file. 
 
