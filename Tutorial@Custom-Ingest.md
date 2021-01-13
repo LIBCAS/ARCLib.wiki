@@ -30,7 +30,7 @@ For full list of mandatory and optional METS elements see [Google Docs](https://
 
 The other sections of METS document (e.g. `METS:structMap`) can be provided/copied, except the `METS:fileSec` which _must not_ be provided by the SIP XSL template. 
 
-It is recommended to provide the digital object description metadata in `/METS:mets/METS:dmdSec` because this is not created by Arclib. The rest of metadata (e.g. `/METS:mets/METS:amdSec/`) section are added by Arclib, but there can be added few sections related to the ARClib namespace (see [the ARClib XML schema](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/xmlSchemas/arclibXml.xsd)).
+It is recommended to provide the digital object description metadata in `/METS:mets/METS:dmdSec` because this is not created by Arclib. The rest of metadata (e.g. `/METS:mets/METS:amdSec/`) section are added by Arclib, but there can be added few sections related to the ARClib namespace (see the [ARClib XML schema](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/xmlSchemas/arclibXml.xsd)).
 
 ### Preparing validation profile
 
@@ -38,7 +38,7 @@ A validation profile defines rules for a SIP package. The rules can check the pr
 
 ### Creating/selecting workflow profile
 
-A workflow profiles defines steps which Arclib will do with the package (check the [BPM tasks](ingest-workflow#bpm-tasks)). For most types of packages the default provided profile does not need to be changed, so can be used as it is. If the SIP package does not provide METS metadata, the workflow profile with switched off fixity check must be used. See the [DSpace SAF profile](predefined-profiles#simple-archive-format) and the [workflowDefinitionWithouFixityChecker.sql](https://github.com/LIBCAS/ARCLib/wiki/sql/workflowDefinitionWithouFixityChecker.sql).
+A workflow profiles defines steps which Arclib will do with the package (check the [BPM tasks](ingest-workflow#bpm-tasks)). For most types of packages the default provided profile does not need to be changed, so can be used as it is. If the SIP package does not provide METS metadata, the workflow profile with switched off fixity check must be used. See the [DSpace SAF profile](predefined-profiles#simple-archive-format) where the workflow profile without fixity check is used.
 
 ### Finalizing custom profile
 
