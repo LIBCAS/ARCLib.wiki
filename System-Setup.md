@@ -9,6 +9,7 @@
   * [LDAP](#ldap)
   * [Yarn](#yarn)
   * [Apache](#apache)
+  * [Archival Storage System](#archival-storage-system)
 - [Setup](#setup)
   * [Building of ARCLib](#building-of-arclib)
   * [SOLR](#solr-1)
@@ -100,6 +101,9 @@ Sample httpd config:
         ProxyPassReverse "/api" "http://127.0.0.1:8080/api"
 </VirtualHost>
 ```
+
+## Archival Storage System
+
 # Setup
 
 ## Building of ARCLib
