@@ -2,7 +2,7 @@ This tutorial shows how to set up Arclib to be able to ingest a new custom type 
 
 ## General info on Arclib ingest 
 
-Arclib can ingest any kind of package (so any kind of data). However, the structure of the input package (SIP) has an impact on Arclib functionality (for example whether Arclib is able to do fixity checks). The more an input package follows the recommended format (see [SIP](sip-format)), the more Arclib can do.
+Arclib can ingest any kind of package (so any kind of data) with at least one XML file which contains an identifier of the SIP package. However, the structure of the input package (SIP) has an impact on Arclib functionality (for example whether Arclib is able to do fixity checks). The more an input package follows the recommended format (see [SIP](sip-format)), the more Arclib can do.
 
 The process of adopting a new custom package type consists of several steps:
 
@@ -14,9 +14,18 @@ The process of adopting a new custom package type consists of several steps:
 
 ### Creating SIP profile (XSL template)
 
-Arclib ingest process works with the METS format which must be prepared via XSL template. If the SIP itself contains any METS metadata file then the process of creating new ingest type is easier and more straight forward, because most of the input METS can be just copied. If not, the METS must be created transforming input XML (metadata) file. 
+Arclib ingest process works with the METS format which must be prepared via XSL template. If the SIP itself contains any METS metadata file then the process of creating new ingest type is easier and more straight forward, because most of the input METS can be just copied. If not, the METS must be created by transforming input XML (metadata) file. 
 
 The sample XSL templates are provided.
 
-Only very few METS elements and attributes are mandatory, but some of the optional ones are strongly recommended.
+Only very few METS elements and attributes are mandatory.
+
+#### Mandatory fields (XPath)
+* `/METS:mets/METS:metsHdr/METS:agent`
+* `/METS:mets/METS:metsHdr/METS:agent/@ROLE`
+* `/METS:mets/METS:metsHdr/METS:agent/@TYPE`
+* `/METS:mets/METS:metsHdr/METS:agent/METS:name`
+
+It is recommended to provide the digital object description metadata in `/METS:mets/METS:dmdSec` because this is not created by Arrclib. The rest of metadata (e.g. `/METS:mets/METS:amdSec/`) section are added by Arclib, but there can be few sections related to ARClib namespace added.
+
 
