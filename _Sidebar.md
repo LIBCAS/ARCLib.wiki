@@ -24,7 +24,7 @@
 * [Usage@Sip Profiles](usage@sip-profiles)
 * [Usage@Validation Profiles](usage@validation-profiles)
 * [Usage@Workflow Definitions](usage@workflow-definitions)
-* [Usage@Producer Profiles](usage@workflow-definitions)
+* [Usage@Producer Profiles](usage@producer-profiles)
 * [Usage@Debug Mode](Usage@debug-mode)
 * [Tutorial@Custom Ingest](tutorial@custom-ingest)
 ## Managing the Archival Storage
