@@ -11,7 +11,7 @@ Ingest routines are the second way to ingest SIPs next to the direct ingestion o
 | **Workflow configuration** | JSON configuration of the ingest workflow |
 | **Tranfsfer area path** | file path to a folder which the ingest routine will be scanning for an occurrence of new data to be ingested, this path is relative to the path of the [transfer area](administration-of-running-system) of the producer |
 
-*NOTE: Arclib computes the resulting ingest workflow config by merging the producer ingest workflow config and the config provided with the ingest routine.*
+*NOTE: ARCLib computes the resulting ingest workflow config by merging the producer ingest workflow config and the config provided with the ingest routine.*
 
 | Action | Description|
 | -------- | -------- |

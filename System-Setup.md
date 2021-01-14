@@ -149,7 +149,7 @@ Once the index [schema](https://github.com/LIBCAS/ARCLib/blob/master/system/src/
 1) Create ARCLib service (sample systemd config file bellow)
 ```
 [Unit]
-Description=Arclib
+Description=ARCLib
 Wants=network-online.target
 After=network-online.target
 
@@ -207,7 +207,7 @@ spring.liquibase.enabled: false
 
 3) Run the application (`sudo systemctl start arclib`) - application should create Camunda BPM tables and then fail, printing: _"relation "uas_config_file" does not exist"_ to log.
 
-4) Remove the two lines added in step 2 and run the application again - application should not fail this time, it should create ARCLib tables and print: _"Arclib instance started successfull"_ to log.
+4) Remove the two lines added in step 2 and run the application again - application should not fail this time, it should create ARCLib tables and print: _"ARCLib instance started successfull"_ to log.
 
 During startup the system performs the following actions:
 - control whether the transfer areas for all producers are available (system checks this on every startup)
@@ -276,7 +276,7 @@ The file is packed in the .jar file. You can overwrite those value you want by c
 
 **mail.sender**
 - email: `email`<br>
-- name: `Aplikace Arclib`
+- name: `Aplikace ARCLib`
 
 ### Security
 **security.basic**

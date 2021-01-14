@@ -39,7 +39,7 @@ The indexation of ARCLibXml is defined in the file [arclibXmlDefinition.csv](htt
 Its content is identical with the document: https://docs.google.com/spreadsheets/d/1OR_NyrTfajZo5emu4PV2c0-pA3D6s2E6lcyx2cJXzLU/edit?usp=sharing
 
 # Debugging
-Debugging the Arclib running as a system service with name `arclib`:
+Debugging the ARCLib running as a system service with name `arclib`:
 1.  `sudo systemctl status arclib`
 
 2.  `journalctl -u arclib --since "2018-01-24 23:25:50" --no-pager`, replace 2018-01-24 23:25:50 with a date in the format `YYYY-MM-DD HH:MM:SS`

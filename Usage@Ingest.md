@@ -11,7 +11,7 @@ In ARCLib data can be ingested in two ways. The first one is by using an [ingest
 | **Workflow configuration** | JSON configuration of the ingest workflow |
 | **Transfer area path** | file path to a folder where the SIP should be saved before starting the ingest process, this path is relative to the path of the transfera area of the producer. If empty, the SIP is stored to the root folder of the transfer area of the producer. |
 
-*Note: Arclib computes the resulting ingest workflow config by merging producer and batch ingest configs.
+*Note: ARCLib computes the resulting ingest workflow config by merging producer and batch ingest configs.
 If there are two equally named attributes the batch config has the priority over the producer config.*
 
 To start the ingest, user clicks the *Submit* button and waits until the SIP package is uploaded (that can take up to several minutes depending on the internet connection). After the successfull upload user gets a message about the success (unsuccess respectively).

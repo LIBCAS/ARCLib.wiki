@@ -7,8 +7,8 @@
   * [Compulsory tasks](#compulsory-tasks)
     + [Format identifier](#format-identifier)
     + [Fixity generator](#fixity-generator)
-    + [ArclibXML extractor](#arclibxml-extractor)
-    + [ArclibXML generator](#arclibxml-generator)
+    + [ARCLibXML extractor](#arclibxml-extractor)
+    + [ARCLibXML generator](#arclibxml-generator)
     + [Archival storage](#archival-storage)
     + [Storage success verifier](#storage-success-verifier)
   * [Non compulsory tasks](#non-compulsory-tasks)
@@ -25,7 +25,7 @@
   * [Fixity checker](#fixity-checker-1)
   * [Antivirus](#antivirus-1)
   * [Validator](#validator-1)
-  * [ArclibXML extractor](#arclibxml-extractor-1)
+  * [ARCLibXML extractor](#arclibxml-extractor-1)
 - [Error handling](#error-handling)
 - [Lifecycle of an Ingest process](#lifecycle-of-an-ingest-process)
 
@@ -61,7 +61,7 @@ b) The **SIP versioning** is performed if: the SIP with the highest version numb
 ###  Format identifier
 This task performs the format analysis of files in SIP. For every file of SIP it uniquely determines a single file format.  The result is written in ARClibXml to the element `ARCLIB:formats` as the **aggregated formats** and the tool used in the identification is written as `premis:agent` (*tool name*, *tool version*). The version in case of `DROID` contains also the signature files. Moreover, the associated events are written as `premis:events`. This includes the event of a successful identification and also the events when the identification tool failed to uniquely determine the format.
 
-In some cases the identification tool identifies a file with multiple formats. It is possible to resolve the format ambiguity with the predefined values specified in *Workflow config*. If the predefined values helped to resolve the ambiguity, the config used is written to respective `premis:event` created specially for the ambiguity problem. If there are any files that are unable to be determied by the config, an new incident is created that contains information about the problematic files. After that Arclib waits for the user to provide a new config that manually resolves the format conflic.
+In some cases the identification tool identifies a file with multiple formats. It is possible to resolve the format ambiguity with the predefined values specified in *Workflow config*. If the predefined values helped to resolve the ambiguity, the config used is written to respective `premis:event` created specially for the ambiguity problem. If there are any files that are unable to be determied by the config, an new incident is created that contains information about the problematic files. After that ARCLib waits for the user to provide a new config that manually resolves the format conflic.
 
 The type of format identification tool is initialized based on the Workflow config. Currently there is only single format identification tool: `DROID`.
 
@@ -78,7 +78,7 @@ This task generates three types of fixity for the whole SIP (.zip archive with t
 
 This task also generates `Sha512` of every SIP file and the result is written in ARCLibXml `mets:filesec`.
 
-### ArclibXML extractor
+### ARCLibXML extractor
 This task extracts metadata from original SIP using XSLT specified in a SIP profile.
 
 From the XML files of the SIP package ARCLib extracts the specified metadata and produces the primary version of ARClibXml. The process of the extraction is defined using **XSLT template** that is stored in the **SIP profile** together with the **path to the SIP META XML of the SIP** (e.g. main METS file).
@@ -99,10 +99,10 @@ The sample XSLT template [comprehensiveSipProfile.xsl](https://github.com/LIBCAS
 Elements `ARCLIB:formats`, `ARCLIB:devices`, `ARCLIB:eventAgents`, `ARCLIB:ImageCaptureMetadata` and `ARCLIB:creatingApplications` are computed using aggregation. The source values are extracted from files located in folder `amdSec` with filenames matching regex `amd*.xml`. For the details see the template.
 
 System validates the result of the extraction against XSDs (METS, PREMIS, ARCLIB and other XSDs referenced from the resulting XML), and also checks existence of required nodes documented in [arclibXmlDefinition.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/arclibXmlDefinition.csv) (those where *Check existence* = TRUE and *Data source* starts with *SIP profile XSLT*).
-### ArclibXML generator
+### ARCLibXML generator
 This task generates additional parts of ARCLibXML using the extracted metadata and the values computed during the ingest workflow process. It appends these parts to the extracted metadata from the task **ARCLibXML extractor**. 
 
-The ArclibXML generation consists of the following phases:
+The ARCLibXML generation consists of the following phases:
 
 It consists of the following phases:
 1.  if necessary, changing of the `mets` namespace prefix to upper case `METS`
@@ -114,7 +114,7 @@ It consists of the following phases:
 7.  adding `METS:fileSec`
 8.  adding `METS:structMap`
 
-The generated ARCLibXML is validated using **ArclibXmlValidator**. Validation process consists of six parts:
+The generated ARCLibXML is validated using **ARCLibXmlValidator**. Validation process consists of six parts:
 1.  **XML schema validation** - METS, ARCLIB_XSD, PREMIS
 2.  **Checking existence of required nodes** - Checks existence of required nodes documented in [arclibXmlDefinition.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/arclibXmlDefinition.csv) (those where *Check existence* = TRUE).
 3.  **Checking content of node with AIP id** - checking the consistence with the value in entity saved in database
@@ -303,10 +303,10 @@ Documentation of all config options follows:
 **Note that** this value is taken into account only in overriding configs (configs of *single ingest / routine / incident solution*). Specification of the value at the Producer Profile level config is not required and is ignored. At the Producer Profile level, system will always use the validation profile linked with the particular Producer Profile.
 
 
-## ArclibXML extractor
+## ARCLibXML extractor
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|
-| `/sipProfile`| external ID of the SIP profile to be used during ArclibXML extractor task |
+| `/sipProfile`| external ID of the SIP profile to be used during ARCLibXML extractor task |
 
 **Note that** this value is taken into account only in overriding configs (configs of *single ingest / routine / incident solution*). Specification of the value at the Producer Profile level config is not required and is ignored. At the Producer Profile level, system will always use the SIP profile linked with the particular Producer Profile.
 
@@ -316,7 +316,7 @@ There the following types of exceptions:
 1. `IncidentException`: exception that could be solved by a change of Workflow config (or admin side-effect action and use of the same config). If thrown, caught by `CustomIncidentHandler` that creates a new `Incident` associated to the Ingest workflow that waits to be resolved from GUI.
     1. `ConfigParserException`: special type of `IncidentException` that indicates that the Workflow config has a corrupted format and is unable to be parsed properly.
     2. `CommandLineProcessException`: special type of `IncidentException` that indicates that external process started from Java ProcessBuilder (e.g. clamav or droid binary) has failed.
-2. `RuntimeException`: exceptions unable to be solved by a change of Workflow config or admin side action, mostly unexpected errors (breakdown of DB, filesystem etc.). In newer version of ARCLib, possibility of such error is reduced, in many cases *IncidentException* is thrown instead even if the reason is not known by system and it is unsure whether admin can solve the incident (see catch block of ArclibDelegate#execute method).
+2. `RuntimeException`: exceptions unable to be solved by a change of Workflow config or admin side action, mostly unexpected errors (breakdown of DB, filesystem etc.). In newer version of ARCLib, possibility of such error is reduced, in many cases *IncidentException* is thrown instead even if the reason is not known by system and it is unsure whether admin can solve the incident (see catch block of ARCLibDelegate#execute method).
 3. `BpmError`: special type of `RuntimeException`: business errors, that cause a cancellation of the ingest workflow process. They are thrown from the source code, e.g. if we want to finish Ingest workflow process if a virus is found or in case of duplicate SIP.
 
 These exceptions are handled unequally:
@@ -327,7 +327,7 @@ These exceptions are handled unequally:
     `FAILED`
     2.  kills Ingest workflow process
     3.  deactivates **AIP update lock**
-![](https://github.com/LIBCAS/ARCLib/wiki/img/Error_handling_in_Arclib__1_.svg)
+![](https://github.com/LIBCAS/ARCLib/wiki/img/Error_handling_in_ARCLib__1_.svg)
 
 # Lifecycle of an Ingest process
 Ingest workflow throughout the processing of SIP transitions between the following states: `New`, `Processing`, `Processed` / `Failed`, `Persisted`.

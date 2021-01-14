@@ -96,7 +96,7 @@ This page allows management of Risks related to formats.
 | **Edit** | To edit the attributes *name* and *description* user clicks on of the risks and after filling / editing the attributes user clicks *Save and close*. |
 
 ## Tools
-A tool in Arclib is an entity associated with a particular action performed during the ingest workflow process. The naming of tools is referred to the respective premis events. New tool entites can be created only by a direct addition to database. The current list of tools is exhausting and new tools are up to be created only after a change of source code, e.g. adding a new type of task in the Workflow definition.
+A tool in ARCLib is an entity associated with a particular action performed during the ingest workflow process. The naming of tools is referred to the respective premis events. New tool entites can be created only by a direct addition to database. The current list of tools is exhausting and new tools are up to be created only after a change of source code, e.g. adding a new type of task in the Workflow definition.
 
 | Attribute | Description |
 | -------- | -------- |

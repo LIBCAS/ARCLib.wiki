@@ -1,8 +1,8 @@
-This tutorial shows how to set up Arclib to be able to ingest a new custom type of packages. 
+This tutorial shows how to set up ARCLib to be able to ingest a new custom type of packages. 
 
-## General info on Arclib ingest 
+## General info on ARCLib ingest 
 
-Arclib can ingest any kind of package (so any kind of data) with at least one XML file which contains an identifier of the SIP package. However, the structure of the input package (SIP) has an impact on Arclib functionality (for example whether Arclib is able to do fixity checks). The more an input package follows the recommended format (see [SIP](sip-format)), the more Arclib can do.
+ARCLib can ingest any kind of package (so any kind of data) with at least one XML file which contains an identifier of the SIP package. However, the structure of the input package (SIP) has an impact on ARCLib functionality (for example whether ARCLib is able to do fixity checks). The more an input package follows the recommended format (see [SIP](sip-format)), the more ARCLib can do.
 
 The process of adopting a new custom package type consists of several steps:
 
@@ -14,7 +14,7 @@ The process of adopting a new custom package type consists of several steps:
 
 ### Creating SIP profile (XSL template)
 
-Arclib ingest process works with the METS format which must be prepared via XSL template. If the SIP itself contains any METS metadata file then the process of creating new ingest type is easier and more straight forward, because most of the input METS can be just copied. If not, the METS must be created by transforming input XML (metadata) file. 
+ARCLib ingest process works with the METS format which must be prepared via XSL template. If the SIP itself contains any METS metadata file then the process of creating new ingest type is easier and more straight forward, because most of the input METS can be just copied. If not, the METS must be created by transforming input XML (metadata) file. 
 
 The sample XSL templates are provided.
 
@@ -30,7 +30,7 @@ For full list of mandatory and optional METS elements see [Google Docs](https://
 
 The other sections of METS document (e.g. `METS:structMap`) can be provided/copied, except the `METS:fileSec` which _must not_ be provided by the SIP XSL template. 
 
-It is recommended to provide the digital object description metadata in `/METS:mets/METS:dmdSec` because this is not created by Arclib. The rest of metadata (e.g. `/METS:mets/METS:amdSec/`) section are added by Arclib, but there can be added few sections related to the ARClib namespace (see the [ARClib XML schema](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/xmlSchemas/arclibXml.xsd)).
+It is recommended to provide the digital object description metadata in `/METS:mets/METS:dmdSec` because this is not created by ARCLib. The rest of metadata (e.g. `/METS:mets/METS:amdSec/`) section are added by ARCLib, but there can be added few sections related to the ARClib namespace (see the [ARClib XML schema](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/xmlSchemas/arclibXml.xsd)).
 
 ### Preparing validation profile
 
@@ -38,7 +38,7 @@ A validation profile defines rules for a SIP package. The rules can check the pr
 
 ### Creating/selecting workflow profile
 
-A workflow profiles defines steps which Arclib will do with the package (check the [BPM tasks](ingest-workflow#bpm-tasks)). For most types of packages the default provided profile does not need to be changed, so can be used as it is. If the SIP package does not provide METS metadata, the workflow profile with switched off fixity check must be used. See the [DSpace SAF profile](predefined-profiles#simple-archive-format) where the workflow profile without fixity check is used.
+A workflow profiles defines steps which ARCLib will do with the package (check the [BPM tasks](ingest-workflow#bpm-tasks)). For most types of packages the default provided profile does not need to be changed, so can be used as it is. If the SIP package does not provide METS metadata, the workflow profile with switched off fixity check must be used. See the [DSpace SAF profile](predefined-profiles#simple-archive-format) where the workflow profile without fixity check is used.
 
 ### Finalizing custom profile
 
