@@ -365,7 +365,8 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 - aipStoreTimeout: `PT1M` - timeout to wait between retries to store AIP to archival storage (in PnYnMnDTnHnMnS or PnW format of ISO 8601)<br>
 - aipSavedCheckRetries: `10` - number of retries to check that AIP was stored successfully to archival storage <br>
 - aipSavedCheckTimeout: `PT1M` - timeout to wait between retries to check that AIP was stored sucessfully to archival storage (in PnYnMnDTnHnMnS or PnW format of ISO 8601)<br>
-- keepAliveUpdateTimeout: `10` - minimal interval in which the frontend needs to call keep alive endpoint during the editation of ARCLibXml <br>
+- keepAliveUpdateTimeout: `10` - minimal interval (in seconds) in which the frontend needs to call keep alive endpoint during the [editation of ARCLibXml](usage@editation-of-arclib-xml) <br>
+- keepAliveNetworkDelay: `2` - estimated network delay (in seconds) used during validation of edit lock during the [editation of ARCLibXml](usage@editation-of-arclib-xml). If the real delay is much higher, user may see an error message during ARCLib XML editation. The error message explictily mentions that increasing this property may be a solution if the problem persists.<br>
 
 # Tests
 Tests uses **system/src/test/resources/application.properties** file as the configuration file for the test environment. Specified properties overwrites the properties listed in *system/src/main/resources/application.yml*. 
