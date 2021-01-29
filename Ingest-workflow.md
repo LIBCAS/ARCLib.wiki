@@ -122,7 +122,9 @@ The generated ARCLibXML is validated using **ARCLibXmlValidator**. Validation pr
 5.  **Checking content of node with physicalVersionNumber** - checking the consistence with the value in entity saved in database
 6.  **Checking content of node with physicalVersionOf** - consistence with the value in entity saved in database
 ### Archival storage
-This task stores AIP to archival storage. The archival storage is accessed using *REST interface* and depending on the level of versioning of SIP it is differentiated between calling the endpoint for *XML update* and the endpoint for *storing of AIP*. When [debug mode](usage@debug-mode) is active, an internal *debugging version of archival storage* is used instead of the real archival storage. The Workflow definition file specifies a *failed job retry time cycle* on this task to ensure that ARCLib repeatedly tries to store the AIP package to archival storage. This handles the temporary break downs of the connection to Archival storage. The retry time cycle is specified in the format `R5/PT1M` where the part before slash denotes the number of retry times and the parts after slash states the time to wait between the retries.
+
+This task stores AIP to archival storage. The archival storage is accessed using *REST interface* and depending on the level of versioning of SIP it is differentiated between calling the endpoint for *XML update* and the endpoint for *storing of AIP*. When [debug mode](usage@debug-mode) is active, an internal *debugging version of archival storage* is used instead of the real archival storage. 
+If the Archival Storage is unreachable or returns non-standard result then ARCLib tries to repeat the task. The count of attempts and interval between atempts is [configurable](system-setup#other-parameters.
 
 ### Storage success verifier
 This task verifies that archival storage has succeeded to persist the SIP (or to update the XML respectively).
@@ -135,10 +137,10 @@ a) `ARCHIVED`:
 4. SIP content is deleted from **transfer area**
 
 b) `PROCESSING` or `PRE_PROCESSING`:
-this state indicates that AIP has been successfully transfered to Archival Storage, but Archival storage has not yet saved AIP to all the storage services (ZFS, CEPH etc.), BPM variable `aipSavedCheckRetries` is decremented and the **Storage success verifier** task is repeated again after waiting for the time specified in the variable `aipSavedCheckTimeout`
+These states indicates that AIP has been successfully transfered to Archival Storage, but Archival storage has not yet saved AIP to all the storage services (ZFS, CEPH etc.), BPM variable `aipSavedCheckAttempts` is decremented and the **Storage success verifier** task is repeated again after waiting for the time specified in the variable `aipSavedCheckAttemptsInterval`.
 
-c) `ARCHIVAL_FAILURE` or `ROLLED_BACK`:
-this state indicates that AIP has not been successfully transfered to Archival Storage, BPM variable `aipStoreRetries` is decremented and the BPM process execution returns back to the **Archival storage** task to repeat the AIP storage after waiting for the time specified in the variable `aipStoreTimeout`
+c) `ARCHIVAL_FAILURE`, `ROLLED_BACK` or `ROLLBACK_FAILURE`:
+These states indicates that AIP has not been successfully transfered to Archival Storage, however failed afterwards (e.g. one of the logical storages has failed). BPM variable `aipStoreAttempts` is decremented and the BPM process execution returns back to the **Archival storage** task to repeat the AIP storage after waiting for the time specified in the variable `aipStoreAttemptsInterval`
 
 ## Non compulsory tasks
 

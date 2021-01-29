@@ -361,10 +361,10 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 - arclibXmlDefinition: `classpath:index/arclibXmlDefinition.csv` - config file used during indexation and also during final AIP XML validation done by the [AIP XML generator](ingest-workflow#arclibxml-generator)<br>
 - deleteSipFromTransferArea: `true` - if true, the SIP package is deleted from the transfer area after the ingest workflow finished successfully <br>
 - skipRoutineIfPreviousBatchProcessing: `true` - if true, ingest routine will not fire new batch until the last batch fired by the rutine is not in final state
-- aipStoreRetries: `3` - number of retries to store AIP to archival storage <br>
-- aipStoreTimeout: `PT1M` - timeout to wait between retries to store AIP to archival storage (in PnYnMnDTnHnMnS or PnW format of ISO 8601)<br>
-- aipSavedCheckRetries: `10` - number of retries to check that AIP was stored successfully to archival storage <br>
-- aipSavedCheckTimeout: `PT1M` - timeout to wait between retries to check that AIP was stored sucessfully to archival storage (in PnYnMnDTnHnMnS or PnW format of ISO 8601)<br>
+- aipStoreAttempts: `3` - number of attempts to store AIP to archival storage <br>
+- aipStoreAttemptsInterval: `PT5M` - interval to wait between attempts to store AIP to archival storage (in PnYnMnDTnHnMnS or PnW format of ISO 8601)<br>
+- aipSavedCheckAttempts: `10` - number of attempts to check that AIP was stored successfully to archival storage <br>
+- aipSavedCheckAttemptsInterval: `PT1M` - interval to wait between attempts to check that AIP was stored sucessfully to archival storage (in PnYnMnDTnHnMnS or PnW format of ISO 8601)<br>
 - keepAliveUpdateTimeout: `10` - minimal interval (in seconds) in which the frontend needs to call keep alive endpoint during the [editation of ARCLibXml](usage@editation-of-arclib-xml) <br>
 - keepAliveNetworkDelay: `2` - estimated network delay (in seconds) used during validation of edit lock during the [editation of ARCLibXml](usage@editation-of-arclib-xml). If the real delay is much higher, user may see an error message during ARCLib XML editation. The error message explictily mentions that increasing this property may be a solution if the problem persists.<br>
 
