@@ -68,7 +68,7 @@
 
 ## Solr
 
-* [download](https://archive.apache.org/dist/lucene/solr/7.6.0/) and install **Solr 7.6.0**
+* [download](https://archive.apache.org/dist/lucene/solr/7.7.3/) and install **Solr 7.7.3**
 * add **solr** command to the PATH variables
 * port **8983** should be available for Solr
 * see the GUI of the running instance of Solr: *host:***8983/**
