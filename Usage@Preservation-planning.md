@@ -118,6 +118,6 @@ Planned notifications to administrators about format politics revisions.
 
 | Action | Description|
 | -------- | -------- |
-| **Create** | To create a new notification user clicks *New* and fills the *CRON expression* that describes the notification scheduling and *message* with the text body of the notification message. The expression must follow the format described at http://www.quartz-scheduler.org/documentation/quartz-2.x/tutorials/crontrigger.html |
+| **Create** | To create a new notification user clicks *New* and fills the *CRON expression* that describes the notification scheduling and *message* with the text body of the notification message. The expression must follow the format described at https://riptutorial.com/spring/example/21209/cron-expression |
 | **Delete** | To delete a notification user clicks *Delete* button next to a list item. |
 | **Edit** | To edit the notification user clicks on of the notifications and after editing the attributes clicks *Save and close*. |
