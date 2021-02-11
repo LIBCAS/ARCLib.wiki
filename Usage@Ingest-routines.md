@@ -10,7 +10,7 @@ Ingest routines are the second way to ingest SIPs next to the direct ingestion o
 | **CRON expression** | CRON expression specifying when the batch ingestion should be triggered, expression must consist of six fields: https://riptutorial.com/spring/example/21209/cron-expression |
 | **Workflow configuration** | JSON configuration of the ingest workflow |
 | **Active** | boolean value, if it is set to true, the ingest routine is activated, otherwise deactivated |
-| **Auto** | flag indicating whether the ingests are driven only by CRON (blocking) or by CRON and prefixes (non-blocking), more information bellow |
+| **Auto** | Flag indicating whether the ingests are driven only by CRON (blocking) or by CRON and prefixes (non-blocking). Flag is editable only during routine creation. See more information bellow. |
 
 *NOTE: ARCLib computes the resulting ingest workflow config by merging the producer ingest workflow config and the config provided with the ingest routine.*
 
