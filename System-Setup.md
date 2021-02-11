@@ -360,7 +360,6 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 **arclib**
 - arclibXmlDefinition: `classpath:index/arclibXmlDefinition.csv` - config file used during indexation and also during final AIP XML validation done by the [AIP XML generator](ingest-workflow#arclibxml-generator)<br>
 - deleteSipFromTransferArea: `true` - if true, the SIP package is deleted from the transfer area after the ingest workflow finished successfully <br>
-- skipRoutineIfPreviousBatchProcessing: `true` - if true, ingest routine will not fire new batch until the last batch fired by the rutine is not in final state
 - aipStoreAttempts: `3` - number of attempts to store AIP to archival storage <br>
 - aipStoreAttemptsInterval: `PT5M` - interval to wait between attempts to store AIP to archival storage (in PnYnMnDTnHnMnS or PnW format of ISO 8601)<br>
 - aipSavedCheckAttempts: `10` - number of attempts to check that AIP was stored successfully to archival storage <br>
