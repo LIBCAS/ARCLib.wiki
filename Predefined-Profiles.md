@@ -8,6 +8,13 @@ INSERT INTO public.arclib_producer(id, created, updated, name, transfer_area_pat
 If you want to edit the predefined profiles, read [tutorial for custom ingest](tutorial@custom-ingest) for more information on the rules the output of SIP profile XSLT must follow to create valid ARCLib XML.
 
 # NDK
+NDK SIP profile is prepared for ingestion of packages that were created based on specifications from National library. These specifications are published on website: https://old.ndk.cz/standardy-digitalizace/metadata. To this date (February 2021), NDK predefined profile allows ingestion of packages created according to Definition of metadata formats for periodicals, version 1.7.1 (https://old.ndk.cz/standardy-digitalizace/dmf_periodika_1-7-1_opravena_verze_rijen2018) and Definition of metadata formats for monoghraphs, version 1.3.2 (https://old.ndk.cz/standardy-digitalizace/dmf_monografie_1-3-2). Also some packages created based on older versions of these specifications were succesfully ingested during test period. (asi ještě upřesnit). 
+
+NDK SIP profile in Arclib extracts these metadata from the incoming SIP package:
+1. descriptive metadata in Dublin Core and MODS schemas for the level of Title, Volume, Issue and Articles in package with periodicals and level of Title, Volume and Chapters in package with monographs. These metadata are extracted from the main mets document in packages. 
+2. administrative metadata in PREMIS and MIX metadata schemas are extracted from the secondary mets documents. The aim is to record the format of the files and the tools (HW, SW) that were used during the creation of the package. 
+3. copyright metadata in copyrightMD schema are might be also extracted, but they are optional in the source package.
+
 * [defaultCompleteWorkflowDefinition.sql](https://github.com/LIBCAS/ARCLib/wiki/sql/defaultCompleteWorkflowDefinition.sql)
 * [ndkProfiles.sql](https://github.com/LIBCAS/ARCLib/wiki/sql/ndkProfiles.sql)
 # ProArc
