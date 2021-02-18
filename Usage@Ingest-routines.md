@@ -26,8 +26,8 @@ If flag is set to true:
 * Before transferring to transfer area, Producer has to prefix every SIP ZIP (only the .zip part, not the .sums part) with prefix *TRANSFERRING_*.
 * After the transfer is finished, Producer must rename remove the *TRANSFERRING_* prefix.
 * ARCLib periodically (according to specified CRON) scans transfer area for SIPs without any prefix, set prefix of those to *PROCESSING_* and starts new ingest batch.
-* In case of failure, the prefix in transfer area is set to *FAILED_*.
-* In case of success the prefix in transfer area is set to *ARCHIVED_* or the SIP is deleted from transfer area if *arclib.deleteSipFromTransferArea = true*.
+* In case of failure, if the SIP is still present at the transfer area, the prefix in transfer area is set to *FAILED_*.
+* In case of success, if the SIP is still present at the transfer area, the prefix in transfer area is set to *ARCHIVED_* or the SIP is deleted from transfer area if *arclib.deleteSipFromTransferArea = true*.
 * Auto routines are non-blocking i.e. ingest batches created by the same routine can run in parallel.
 
 If flag is set to false:
