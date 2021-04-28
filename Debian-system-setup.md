@@ -43,7 +43,7 @@ root@arclib:~# aptitude install clamav
 
 ## DROID
 
-DROID is not a part of official Debina repo, will be installed manually:
+DROID is not a part of official Debian repo, will be installed manually:
 
 ```console
 root@arclib:~# mkdir /opt/droid-6.5 && cd /opt/droid-6.5
@@ -209,6 +209,17 @@ root@arclib:~# mkdir /opt/storage && chown -R arclib:arclib /opt/storage
 
 # ARCLib (install and set up)
 
+This part of installation is described in [the official guide](system-setup), the list of commands will be provided only.
+
+## Database preparation
+
+```console
+su - postgres
+createuser arclib -d -P
+createdb arclib -O arclib -E 'utf-8'
+exit
+```
+
 ## Solr set up
 
 Download [conffig sets](https://drive.google.com/file/d/1lK573qxM9GL2alARYpml2cOktmtAohyM/view?usp=sharing), copy the zip file to _/opt_ and unpack it and create them in Solr:
@@ -223,9 +234,7 @@ root@arclib:~# $SOLR_BIN create -c arclibDomainC -d arclib-managed && $SOLR_BIN 
 root@arclib:~# /opt/solr/server/scripts/cloud-scripts/zkcli.sh -cmd upconfig -zkhost localhost:9983 -collection arclibXmlC -confname root@arclib:~# arclibXmlC -confdir /opt/solr/server/solr/configsets/arclib-arclibXmlC-schema/conf
 curl 'http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC'
 ```
-
-
-This part of installation is described in [the official guide](system-setup), the list of commands will be provided here:
+## Arclib build and install
 
 ```console
 root@arclib:~# mkdir /opt/arclib
@@ -242,6 +251,99 @@ su - postgres
 createuser arclib -d -P
 createdb arclib -O arclib -E 'utf-8'
 exit
+```
 
+Now edit the /opt/arclib/application.yml and set up necessary fields. Important parts are:
 
+```yaml
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/arclib
+    driver-class-name: org.postgresql.Driver
+    name: mainPool
+    username: arclib
+    password: <thepasswordusedforthearclibuser> 
+```
 
+```yaml
+liquibase:
+    changeLog: classpath:/dbchangelog.arclib.xml
+    url: jdbc:postgresql://localhost:5432/arclib
+    user: arclib
+    password: <thepasswordusedforthearclibuser>
+```
+
+```yaml
+arclib:
+  version: 1.0
+  path:
+    workspace: /opt/arclib/workspace
+    quarantine: /opt/arclib/workspace/quarantine
+    fileStorage: /opt/arclib/fileStorage
+```
+
+```yaml
+ldap:
+    enabled: true
+    server: ldap://localhost:389
+    startTls: false
+    bind.dn: cn=admin,...    
+    bind.pwd: ldappassword
+```
+
+Connection to Archival storage - generate strings for basic auth:
+
+```console
+echo -n "arclib-read:arcstorageuserpassword" | base64
+echo -n "arclib-read-write:arcstorageuserpassword" | base64
+echo -n "admin:arcstorageuserpassword" | base64
+```
+and copy them to
+
+```yaml
+archivalStorage:
+  api: http://localhost:8081/api      
+  debugLocation: arcStorageData
+  authorization.basic:
+    read: YXJjbGliLXJlYWQ6YXJjc3RvcmFnZXVzZXJwYXNzd29yZA==
+    readWrite: YXJjbGliLXJlYWQtd3JpdGU6YXJjc3RvcmFnZXVzZXJwYXNzd29yZA==
+    admin: YWRtaW46YXJjc3RvcmFnZXVzZXJwYXNzd29yZA==
+```
+
+Set up Systemd unit
+
+```systemd
+[Unit]
+Description=ARCLib
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/arclib
+
+User=arclib
+Group=arclib
+
+ExecStart=/usr/bin/java -jar -Xms2g -Xmx6512m /opt/arclib/arclib.jar
+
+StandardOutput=journal
+StandardError=inherit
+
+# Disable timeout logic and wait until process is stopped
+TimeoutStopSec=0
+
+# SIGTERM signal is used to stop the Java process
+KillSignal=SIGTERM
+
+# Send the signal only to the JVM rather than its control group
+KillMode=mixed
+
+# Java process is never killed
+SendSIGKILL=no
+
+# When a JVM receives a SIGTERM signal it exits with code 143
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target
+```
