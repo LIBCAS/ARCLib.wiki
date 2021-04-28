@@ -6,7 +6,7 @@ Tested on: Debian 10
 
 
 
-# Dependencies
+# Basic dependencies
 
 ## Git
 
@@ -105,6 +105,106 @@ Apache HTTP server (or any kind of HTTP server) is needed by GUI.
 
 ```console
 root@arclib:~# aptitude install apache2
+```
+## Archival Storage
+
+See next chapter.
+
+
+# Archival Storage
+
+Archival storage is a required "module" for the ARCLib and serves as a kind of clever database backend for storing ingested packages. 
+The system user _arclib_ will be created firstly, later it will be used for ARCLib too. When creating, set defaults (e.g. /home/arclib).
+See [the official documentation.](https://github.com/LIBCAS/ARCLib-Archival-Storage/wiki).
+
+```console
+root@arclib:~# adduser arclib
+root@arclib:~# mkdir -p /opt/ais/archival-storage
+root@arclib:~# mkdir -p /opt/ais/logs
+root@arclib:~# mkdir -p /opt/ais/archival-storage/tmp
+root@arclib:~# chown -R arclib:arclib /opt/ais
+root@arclib:~# su - postgres
+postgres@arclib:~$ psql postgres -c "CREATE USER arcstorage; ALTER USER arcstorage WITH PASSWORD 'arcstoragepassword'"
+postgres@arclib:~$ createdb arcstorage -O arcstorage -E 'utf-8'
+postgres@arclib:~$ exit
+root@arclib:~# su - arclib
+arclib@arclib:~$ git clone https://github.com/LIBCAS/ARCLib-Archival-Storage.git
+arclib@arclib:~$ cd ARCLib-Archival-Storage
+arclib@arclib:~$ mvn clean package -DskipTests
+arclib@arclib:~$ cp target/archival-storage.jar /opt/ais/archival-storage
+arclib@arclib:~$ cp src/main/resources/application.yml /opt/ais/archival-storage/
+```
+
+The `/opt/ais/archival-storage/application.yml` should be edited to set up basic properties.
+Check for the set of connections to PostgreSQL (_spring.datasource_ and _liquibase_).
+
+The systemd unit for Archival storage:
+
+```systemd
+[Unit]
+Description=Archival Storage
+After=syslog.target
+
+[Service]
+Type=simple
+User=ais
+Group=ais
+WorkingDirectory=/opt/ais/archival-storage
+ExecStart=/opt/ais/archival-storage/archival-storage.jar
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Copy this to _/etc/systemd/system/archival-storage.service_, then 
+
+```console
+root@arclib:~# systemctl daemon-reload
+root@arclib:~# systemctl enable archival-storage.service
+root@arclib:~# systemctl start archival-storage.service
+```
+
+The users for communication with ARCLib must be created. [BCrypt generator](https://bcrypt-generator.com/) can be used to encode chosen password, lets set it to 'arcstorageuserpassword' (will be written to ARCLib config file later in this guide), the result is then _y2$jdmwlyh2RjtpBXQQErgkae7KEyw21H6x8aThdB2fj7yl6PAP5osoG_. 
+
+```console
+root@arclib:~# su - postgres
+postgres@arclib:~$ psql arcstorage
+```
+```sql
+INSERT INTO arcstorage_user VALUES ('1', NOW(), NOW(), NULL, 'arclib-read', 'y2$jdmwlyh2RjtpBXQQErgkae7KEyw21H6x8aThdB2fj7yl6PAP5osoG', 'dataspace', 'ROLE_READ', 'root@localhost');
+INSERT INTO arcstorage_user VALUES ('2', NOW(), NOW(), NULL, 'arclib-read-write', 'y2$jdmwlyh2RjtpBXQQErgkae7KEyw21H6x8aThdB2fj7yl6PAP5osoG', 'dataspace', 'ROLE_READ_WRITE', 'root@localhost');
+INSERT INTO arcstorage_user VALUES ('0', NOW(), NOW(), NULL, 'admin', 'y2$jdmwlyh2RjtpBXQQErgkae7KEyw21H6x8aThdB2fj7yl6PAP5osoG', 'dataspace', 'ROLE_ADMIN', 'root@localhost');
+```
+
+Last step is to create at least one datastore, for testing purposes the local file system. Copy the JSON bellow to file _data_space.json_:
+
+```json
+{
+	"id": "4fddaf00-43a9-485f-b81a-d3a4bcd6dd83",
+	"name": "dataspace",
+	"host": "localhost",
+	"port": 0,
+	"priority": 10,
+	"storageType": "FS",
+	"note": null,
+	"config": "{\"rootDirPath\":\"/opt/storage/\"}",
+	"reachable": true
+}
+```
+
+then call (at the arclib server):
+
+```console
+arclib@arclib:~$ curl -H "Content-Type: application/json" -H "Authorization: Basic YWRtaW46YXJjc3RvcmFnZXVzZXJwYXNzd29yZA==" -d @data_space.json http://localhost:8081/api/administration/storage
+```
+
+The _YWRtaW46YXJjc3RvcmFnZXVzZXJwYXNzd29yZA==_ is Base64 encoded string 'admin:arcstorageuserpassword'.
+
+Finally create the storage dir with correct permissions:
+
+```console
+root@arclib:~# mkdir /opt/storage && chown -R arclib:arclib /opt/storage
 ```
 
 
