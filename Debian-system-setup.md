@@ -207,5 +207,41 @@ Finally create the storage dir with correct permissions:
 root@arclib:~# mkdir /opt/storage && chown -R arclib:arclib /opt/storage
 ```
 
+# ARCLib (install and set up)
+
+## Solr set up
+
+Download [conffig sets](https://drive.google.com/file/d/1lK573qxM9GL2alARYpml2cOktmtAohyM/view?usp=sharing), copy the zip file to _/opt_ and unpack it and create them in Solr:
+
+```console
+root@arclib:~# cd /opt
+root@arclib:~# unzip configsets.zip
+root@arclib:~# cp -va arclib-arclibXmlC-schema/ arclib-managed/ /opt/solr/server/solr/configsets/
+root@arclib:~# export SOLR_BIN=/opt/solr/bin/solr
+root@arclib:~# $SOLR_BIN delete -c arclibDomainC && $SOLR_BIN delete -c formatC && $SOLR_BIN delete -c formatDefinitionC && $SOLR_BIN delete -c ingestIssueC && $SOLR_BIN delete -c arclibXmlC
+root@arclib:~# $SOLR_BIN create -c arclibDomainC -d arclib-managed && $SOLR_BIN create -c formatC -d arclib-managed && $SOLR_BIN create -c formatDefinitionC -d arclib-managed && $SOLR_BIN create -c ingestIssueC -d arclib-managed && $SOLR_BIN create -c arclibXmlC -d arclib-arclibXmlC-schema
+root@arclib:~# /opt/solr/server/scripts/cloud-scripts/zkcli.sh -cmd upconfig -zkhost localhost:9983 -collection arclibXmlC -confname root@arclib:~# arclibXmlC -confdir /opt/solr/server/solr/configsets/arclib-arclibXmlC-schema/conf
+curl 'http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC'
+```
+
+
+This part of installation is described in [the official guide](system-setup), the list of commands will be provided here:
+
+```console
+root@arclib:~# mkdir /opt/arclib
+root@arclib:~# mkdir /opt/logs
+root@arclib:~# chown arclib:arclib /opt/arclib /opt/logs
+root@arclib:~# su - arclib
+arclib@arclib:~$ echo "export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64" >> .bashrc
+arclib@arclib:~$ source .bashrc
+arclib@arclib:~$ git clone https://github.com/LIBCAS/ARCLib.git
+mvn clean package -DskipTests
+cp ARCLib/system/target/arclib.jar /opt/arclib
+cp ARCLib/system/src/main/resources/application.yml /opt/arclib/
+su - postgres
+createuser arclib -d -P
+createdb arclib -O arclib -E 'utf-8'
+exit
+
 
 
