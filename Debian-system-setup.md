@@ -6,7 +6,7 @@ Tested on: **Debian 10.7**
 
 ## Git
 
-Git will be used in the instructions bellow.
+Git will be used to get necessary packages.
 
 ```console
 root@arclib:~# aptitude install git`
@@ -62,7 +62,7 @@ root@arclib:~# ln -s solr-7.7.3 solr
 root@arclib:~# usermod -d /opt/solr/server/solr solr
 ```
 
-Initial setup of Solr is needed, Solr have to run in cloud mode, this can be done this way (when prompt, defaults can be chosen):
+Initial setup of Solr is needed, **Solr have to be run in a cloud mode**, this can be done this way (when prompt, leave defaults):
 
 ```console
 root@arclib:~# su - solr
@@ -70,7 +70,7 @@ solr@arclib:~$ cd /opt/solr
 solr@arclib:~$ ./bin/solr -e cloud
 ```
 
-The Solr server is then started in cloud mode.
+The Solr server is then started in a cloud mode.
 
 
 ## LDAP
@@ -86,7 +86,7 @@ Creating users etc. are beyond the scope of this guide.
  
 ## Yarn, NodeJS
 
-Yarn is not in standard repos, also need NodeJS. Both needed for ARCLib GUI.
+_Yarn_ is not in standard repos, either _NodeJS_ . Both needed for **ARCLib GUI**.
 
 ```console
 root@arclib:~# curl -sL https://deb.nodesource.com/setup_14.x | bash -
@@ -98,20 +98,20 @@ root@arclib:~# aptitude install yarn
 ```
 ## Apache HTTP server
 
-Apache HTTP server (or any kind of HTTP server) is needed by GUI. 
+Apache HTTP server (or just HTTP server) is needed to run **Arclib GUI**. 
 
 ```console
 root@arclib:~# aptitude install apache2
 ```
 ## Archival Storage
 
-See next chapter.
+_Follow the instructions in next chapter._
 
 
 # Archival Storage
 
-Archival storage is a required "module" for the ARCLib and serves as a kind of clever database backend for storing ingested packages. 
-The system user _arclib_ will be created firstly, later it will be used for ARCLib too. When creating, set defaults (e.g. /home/arclib).
+Archival storage is a required "module" for ARCLib and serves as a kind of clever database backend for storing ingested packages. 
+The OS system user _arclib_ will be created firstly, later it will be used for ARCLib too. When creating, set defaults (e.g. /home/arclib).
 See [the official documentation.](https://github.com/LIBCAS/ARCLib-Archival-Storage/wiki).
 
 ```console
@@ -133,9 +133,9 @@ arclib@arclib:~$ cp src/main/resources/application.yml /opt/ais/archival-storage
 ```
 
 The `/opt/ais/archival-storage/application.yml` should be edited to set up basic properties.
-Check for the set of connections to PostgreSQL (_spring.datasource_ and _liquibase_).
+Check especially for the PostgreSQL settings (_spring.datasource_ and _liquibase_).
 
-The systemd unit for Archival storage:
+The _systemd unit_ for Archival Storage service:
 
 ```systemd
 [Unit]
@@ -174,7 +174,7 @@ INSERT INTO arcstorage_user VALUES ('2', NOW(), NOW(), NULL, 'arclib-read-write'
 INSERT INTO arcstorage_user VALUES ('0', NOW(), NOW(), NULL, 'admin', 'y2$jdmwlyh2RjtpBXQQErgkae7KEyw21H6x8aThdB2fj7yl6PAP5osoG', 'dataspace', 'ROLE_ADMIN', 'root@localhost');
 ```
 
-Last step is to create at least one datastore, for testing purposes the local file system. Copy the JSON bellow to file _data_space.json_:
+Last step is to create at least one datastore, for testing purposes the local file system. Copy the JSON bellow to the file _data_space.json_:
 
 ```json
 {
@@ -190,13 +190,13 @@ Last step is to create at least one datastore, for testing purposes the local fi
 }
 ```
 
-then call (at the arclib server):
+then call:
 
 ```console
 arclib@arclib:~$ curl -H "Content-Type: application/json" -H "Authorization: Basic YWRtaW46YXJjc3RvcmFnZXVzZXJwYXNzd29yZA==" -d @data_space.json http://localhost:8081/api/administration/storage
 ```
 
-The _YWRtaW46YXJjc3RvcmFnZXVzZXJwYXNzd29yZA==_ is Base64 encoded string 'admin:arcstorageuserpassword'.
+The _YWRtaW46YXJjc3RvcmFnZXVzZXJwYXNzd29yZA==_ is _Base64_ encoded string 'admin:arcstorageuserpassword'.
 
 Finally create the storage dir with correct permissions:
 
@@ -206,7 +206,7 @@ root@arclib:~# mkdir /opt/storage && chown -R arclib:arclib /opt/storage
 
 # ARCLib (install and set up)
 
-This part of installation is described in [the official guide](system-setup), the list of commands will be provided only.
+This part of installation is described in [the official guide](system-setup), the instructions bellow might not be correct for actual version of ARCLib.
 
 ## Database preparation
 
@@ -219,7 +219,7 @@ exit
 
 ## Solr set up
 
-Download [conffig sets](https://drive.google.com/file/d/1lK573qxM9GL2alARYpml2cOktmtAohyM/view?usp=sharing), copy the zip file to _/opt_ and unpack it and create them in Solr:
+Download [conffig sets](https://drive.google.com/file/d/1lK573qxM9GL2alARYpml2cOktmtAohyM/view?usp=sharing), copy the zip file to _/opt_ and unpack it and create sets in Solr:
 
 ```console
 root@arclib:~# cd /opt
@@ -229,7 +229,7 @@ root@arclib:~# export SOLR_BIN=/opt/solr/bin/solr
 root@arclib:~# $SOLR_BIN delete -c arclibDomainC && $SOLR_BIN delete -c formatC && $SOLR_BIN delete -c formatDefinitionC && $SOLR_BIN delete -c ingestIssueC && $SOLR_BIN delete -c arclibXmlC
 root@arclib:~# $SOLR_BIN create -c arclibDomainC -d arclib-managed && $SOLR_BIN create -c formatC -d arclib-managed && $SOLR_BIN create -c formatDefinitionC -d arclib-managed && $SOLR_BIN create -c ingestIssueC -d arclib-managed && $SOLR_BIN create -c arclibXmlC -d arclib-arclibXmlC-schema
 root@arclib:~# /opt/solr/server/scripts/cloud-scripts/zkcli.sh -cmd upconfig -zkhost localhost:9983 -collection arclibXmlC -confname root@arclib:~# arclibXmlC -confdir /opt/solr/server/solr/configsets/arclib-arclibXmlC-schema/conf
-curl 'http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC'
+root@arclib:~# curl 'http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC'
 ```
 ## Arclib build and install
 
@@ -247,13 +247,9 @@ arclib@arclib:~$ mvn clean package -DskipTests
 arclib@arclib:~$ cp ARCLib/system/target/arclib.jar /opt/arclib
 arclib@arclib:~$ cp ARCLib/system/src/main/resources/application.yml /opt/arclib/
 arclib@arclib:~$ exit
-root@arclib:~# su - postgres
-postgres@arclib:~$ createuser arclib -d -P
-postgres@arclib:~$ createdb arclib -O arclib -E 'utf-8'
-postgres@arclib:~$ exit
 ```
 
-Now edit the /opt/arclib/application.yml and set up necessary fields. Important parts are:
+Now edit the /opt/arclib/application.yml and set up necessary properties. Most important are:
 
 ```yaml
 spring:
@@ -310,7 +306,7 @@ archivalStorage:
     admin: YWRtaW46YXJjc3RvcmFnZXVzZXJwYXNzd29yZA==
 ```
 
-Set up Systemd unit, copy the unit bellow to _/etc/systemd/system/arclib.service_.
+Set up _systemd_ unit, copy the unit bellow to _/etc/systemd/system/arclib.service_.
 
 ```systemd
 [Unit]
@@ -365,7 +361,7 @@ root@arclib:~# sed -i 's/spring.liquibase.enabled: false//' /opt/arclib/applicat
 root@arclib:~# systemctl start arclib
 ```
 
-## ARClib gui
+## ARClib GUI
 
 Build and install the frontend (to _/opt/www_)
 
