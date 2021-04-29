@@ -1,10 +1,6 @@
-This page provides instructions to install and set up ARCLib on Debian-like systems (including Ubuntu). This is not officially supported guide and should be considered as an complementary to the [official System Setup](system-setup). The information bellow can be outdated and is provided without warranty. However, it could be helpful for Debian-like system administrators. 
+This page provides instructions to **install and set up ARCLib on Debian-like systems** (including Ubuntu). This is not officially supported guide and should be considered as an complementary to the [official System Setup](system-setup). The information bellow can be outdated and is provided **without warranty**. However, it could be helpful for Debian-like system administrators. 
 
-These instructions are summarized "one command per line" at the end of this document.
-
-Tested on: Debian 10
-
-
+Tested on: **Debian 10**
 
 # Basic dependencies
 
@@ -65,6 +61,7 @@ root@arclib:~# chown -R solr:solr solr-7.7.3
 root@arclib:~# ln -s solr-7.7.3 solr
 root@arclib:~# usermod -d /opt/solr/server/solr solr
 ```
+
 Initial setup of Solr is needed, Solr have to run in cloud mode, this can be done this way (when prompt, defaults can be chosen):
 
 ```console
