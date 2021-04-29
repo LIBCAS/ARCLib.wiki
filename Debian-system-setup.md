@@ -1,4 +1,4 @@
-This page provides instructions to **install and set up ARCLib on Debian-like systems** (including Ubuntu). This is not officially supported guide and should be considered as an complementary to the [official System Setup](system-setup). The information bellow can be outdated and is provided **without warranty**. However, it could be helpful for Debian-like system administrators. 
+This page provides instructions to **install and set up ARCLib on Debian-like systems** (including Ubuntu). This is not officially supported guide and should be considered as an complementary to the [official System Setup](system-setup). The instruictions in this guide can be outdated and is provided **without warranty**. However, it could be helpful for Debian-like system administrators. 
 
 Tested on: **Debian 10**
 
