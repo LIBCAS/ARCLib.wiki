@@ -240,17 +240,20 @@ curl 'http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC
 root@arclib:~# mkdir /opt/arclib
 root@arclib:~# mkdir /opt/logs
 root@arclib:~# chown arclib:arclib /opt/arclib /opt/logs
+root@arclib:~# mkdir -p /opt/arclib/multipart_tmp && chown www-data:arclib /opt/arclib/multipart_tmp/ && chmod g+w /opt/arclib/multipart_tmp/
+root@arclib:~# mkdir -p /opt/arclib/fileStorage/prod1 && chown -R www-data:arclib /opt/arclib/fileStorage && chmod -R g+w /opt/arclib/fileStorage
 root@arclib:~# su - arclib
 arclib@arclib:~$ echo "export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64" >> .bashrc
 arclib@arclib:~$ source .bashrc
 arclib@arclib:~$ git clone https://github.com/LIBCAS/ARCLib.git
-mvn clean package -DskipTests
-cp ARCLib/system/target/arclib.jar /opt/arclib
-cp ARCLib/system/src/main/resources/application.yml /opt/arclib/
-su - postgres
-createuser arclib -d -P
-createdb arclib -O arclib -E 'utf-8'
-exit
+arclib@arclib:~$ mvn clean package -DskipTests
+arclib@arclib:~$ cp ARCLib/system/target/arclib.jar /opt/arclib
+arclib@arclib:~$ cp ARCLib/system/src/main/resources/application.yml /opt/arclib/
+arclib@arclib:~$ exit
+root@arclib:~# su - postgres
+postgres@arclib:~$ createuser arclib -d -P
+postgres@arclib:~$ createdb arclib -O arclib -E 'utf-8'
+postgres@arclib:~$ exit
 ```
 
 Now edit the /opt/arclib/application.yml and set up necessary fields. Important parts are:
@@ -310,7 +313,7 @@ archivalStorage:
     admin: YWRtaW46YXJjc3RvcmFnZXVzZXJwYXNzd29yZA==
 ```
 
-Set up Systemd unit
+Set up Systemd unit, copy the unit bellow to _/etc/systemd/system/arclib.service_.
 
 ```systemd
 [Unit]
@@ -347,3 +350,89 @@ SuccessExitStatus=143
 [Install]
 WantedBy=multi-user.target
 ```
+
+Enable the ARCLib service:
+
+```console
+root@arclib:~# systemctl daemon-reload
+root@arclib:~# systemctl enable arclib.service
+```
+
+Now it is ready for a **first run**:
+
+```console
+root@arclib:~# echo -e "\nspring.jpa.hibernate.ddl-auto: none\nspring.liquibase.enabled: false" >> /opt/arclib/application.yml
+root@arclib:~# systemctl start arclib
+root@arclib:~# sed -i 's/spring.jpa.hibernate.ddl-auto: none//' /opt/arclib/application.yml 
+root@arclib:~# sed -i 's/spring.liquibase.enabled: false//' /opt/arclib/application.yml
+root@arclib:~# systemctl start arclib
+```
+
+## ARClib gui
+
+Build and install the frontend (to _/opt/www_)
+
+```console
+root@arclib:~# aptitude install gnupg
+root@arclib:~# curl -sL https://deb.nodesource.com/setup_14.x | bash -
+root@arclib:~# aptitude install -y nodejs
+root@arclib:~# curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -
+root@arclib:~# echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list
+root@arclib:~# aptitude update && aptitude install yarn
+root@arclib:~# mkdir /opt/www && chown -R arclib /opt/www
+root@arclib:~# su - arclib
+arclib@arclib:~$ git clone https://github.com/LIBCAS/ARCLib-frontend.git
+arclib@arclib:~$ yarn
+arclib@arclib:~$ yarn build-prod
+arclib@arclib:~$ cp -va ARCLib-frontend/build/* /opt/www
+```
+
+Set up Apache server to serve the _/opt/www_ location:
+
+```console
+root@arclib:~# a2enmod proxy_http
+```
+
+Copy the configuration bellow to _/etc/apache2/sites-available/000-default.conf_:
+
+```apache
+<VirtualHost *:80>
+	ServerName yourservername
+
+	ServerAdmin youremail
+	DocumentRoot /opt/www/
+
+	ProxyPreserveHost On
+        ProxyRequests off
+        ProxyPass "/api" "http://127.0.0.1:8080/api"
+        ProxyPassReverse "/api" "http://127.0.0.1:8080/api"
+
+	<Directory /opt/www/>
+  		Require all granted
+	</Directory>
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+</VirtualHost>
+
+# vim: syntax=apache ts=4 sw=4 sts=4 sr noet
+```
+
+**Do not forget** to replace _yourservername_ and _youremail_ with appropriate values.
+
+Restart the Apache server and try to log in with the credentials from LDAP (under any user you want, for testing purposes you can use _admin_ user with _ldappassword_ you set during LDAP installation). For the first time, the initial user is created.
+
+Alternatively, you can log in (or just test it) via cmd:
+
+```console
+arclib@arclib:~$ curl -X POST --header 'Content-Type: application/json' --header 'Accept: */*' --header 'Authorization: Basic YWRtaW46bGRhcHBhc3N3b3Jk' 'http://localhost:8080/api/user/login'
+```
+You must assign admin role to the created user:
+
+```console
+postgres@arclib:~$ ARCLIBADMIN=$(psql -A -t arclib -c 'select id from arclib_user');
+postgres@arclib:~$ psql arclib -c "INSERT INTO public.arclib_assigned_user_role (arclib_user_id, arclib_role_id) VALUES('$ARCLIBADMIN', 'b7a43ad5-883f-4741-948b-08678fa38604');"
+```
+
+The installation process is **finished**. You can start tu use ARCLib. See the [sample ingest](instructions-for-sample-ingest) or learn about the [ingest workflow](ingest-workflow).
