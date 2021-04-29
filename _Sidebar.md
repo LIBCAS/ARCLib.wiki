@@ -10,7 +10,7 @@
 
 ## Running the ARCLib system
 * [System Setup](system-setup)
-* [System Setup on Debian-like systems (unofficial)](Debian-system-setup)
+* [System Setup on Debian (unofficial)](system-setup-on-debian)
 * [Api and Authorization](api-and-authorization)
 * [Administration of running system](administration-of-running-system)
 * [ARCLib XML Index Config](https://docs.google.com/spreadsheets/d/1OR_NyrTfajZo5emu4PV2c0-pA3D6s2E6lcyx2cJXzLU/edit?usp=sharing)
