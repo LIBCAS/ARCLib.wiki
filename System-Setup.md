@@ -68,12 +68,12 @@
 
 ## Solr
 
-* [download](https://archive.apache.org/dist/lucene/solr/7.7.3/) and install **Solr 7.7.3**
+* [download](https://archive.apache.org/dist/lucene/solr/8.7.0/) and install **Solr 8.7.0**
 * add **solr** command to the PATH variables
 * port **8983** should be available for Solr
 * see the GUI of the running instance of Solr: *host:***8983/**
 
-In order to use all features of the system, the Solr should run in a cloud mode. Use **-c** switch to start Solr in a cloud mode (*solr start -c*). In cloud mode, the embedded Zookeeper instance is automatically started with Solr, by default listening on port 9983. Cloud mode is currently utilized in Report agenda (reports generated from the Solr datasource uses Solr JDBC interface which is available only in a cloud mode). For more details about running SOLR in cloud mode see [SolrCloud](https://lucene.apache.org/solr/guide/7_6/solrcloud.html#solrcloud) and [Getting Started with SolrCloud](https://lucene.apache.org/solr/guide/7_6/getting-started-with-solrcloud.html#getting-started-with-solrcloud).
+In order to use all features of the system, the Solr should run in a cloud mode. Use **-c** switch to start Solr in a cloud mode (*solr start -c*). In cloud mode, the embedded Zookeeper instance is automatically started with Solr, by default listening on port 9983. Cloud mode is currently utilized in Report agenda (reports generated from the Solr datasource uses Solr JDBC interface which is available only in a cloud mode). For more details about running SOLR in cloud mode see [SolrCloud](https://lucene.apache.org/solr/guide/8_7/solrcloud.html#solrcloud) and [Getting Started with SolrCloud](https://lucene.apache.org/solr/guide/8_7/getting-started-with-solrcloud.html#getting-started-with-solrcloud).
 
 ## LDAP
 
