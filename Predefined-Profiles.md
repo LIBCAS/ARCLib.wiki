@@ -13,7 +13,7 @@ NDK SIP profile is prepared for ingestion of packages that were created based on
 NDK SIP profile in Arclib extracts these metadata from the incoming SIP package:
 1. descriptive metadata in Dublin Core and MODS schemas for the level of Title, Volume, Issue and Articles in package with periodicals and level of Title, Volume and Chapters in package with monographs. These metadata are extracted from the main mets document in packages. 
 2. administrative metadata in PREMIS and MIX metadata schemas are extracted from the secondary mets documents. The aim is to record the format of the files and the tools (HW, SW) that were used during the creation of the package. 
-3. copyright metadata in copyrightMD schema might be also extracted, but they are optional in the source package.
+3. copyright metadata in copyrightMD schema might be also extracted, but they are optional in the source package (see https://github.com/LIBCAS/ARCLib/issues/112). Command for extraction of these metadata from NDK SIP package is <xsl:copy-of select="METS:amdSec"/>.
 
 * [defaultCompleteWorkflowDefinition.sql](https://github.com/LIBCAS/ARCLib/wiki/sql/defaultCompleteWorkflowDefinition.sql)
 * [ndkProfiles.sql](https://github.com/LIBCAS/ARCLib/wiki/sql/ndkProfiles.sql)
