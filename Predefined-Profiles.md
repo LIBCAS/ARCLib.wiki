@@ -18,9 +18,50 @@ NDK SIP profile in Arclib extracts these metadata from the incoming SIP package:
 * [defaultCompleteWorkflowDefinition.sql](https://github.com/LIBCAS/ARCLib/wiki/sql/defaultCompleteWorkflowDefinition.sql)
 * [ndkProfiles.sql](https://github.com/LIBCAS/ARCLib/wiki/sql/ndkProfiles.sql)
 # ProArc
+This profile is ment for ingesting data created in [ProArc](https://github.com/proarc/proarc) (version 3.6 or newer)
+
+### Preparation of data for ingestion
+Data created in ProArc must be exported using the `Archivace` type of export.  
+For the profile to work properly, the resulting package must then be packed according to the [BagIt specification](https://tools.ietf.org/html/rfc8493). This allows ARCLib to effectively check the fixity of the SIP and all files it consists of.
+
+The structure of `SIP.zip` must therefore correspond to:
+```
+SIP.zip/
+|-- SIP
+|   \-- data
+|       \-- AUDIT
+|       \-- DESCRIPTION
+|       \-- FOXML
+|       \-- FULL
+|       \-- NDK
+|	    \-- packageid
+|	        \-- alto
+|	        \-- amdsec
+|	        \-- mastercopy
+|	        \-- txt
+|	        \-- usercopy
+|	        \-- info.xml
+|	        \-- md5.md5
+|	        \-- mets.xml
+|       \-- PREVIEW
+|       \-- RAW
+|       \-- RAW_MIX
+|       \-- RELS-EXT
+|       \-- THUMBNAIL
+|       \-- mets.xml
+|   -- manifest-md5.txt
+\   -- bagit.txt
+```
+
+### Metadata extraction
+The profile uses the main `METS` file of the NDK part of the SIP (located in `data/NDK/*/mets*.xml`) for extraction of descriptive metadata in Dublin Core and MODS and files in `data/NDK/*/admsec` for extraction of administrative metadata in PREMIS and MIX.  
+The method and amount of data extracted into ARCLib AIP XML is thus the same as in the case of NDK SIP profile.
 * [defaultCompleteWorkflowDefinition.sql](https://github.com/LIBCAS/ARCLib/wiki/sql/defaultCompleteWorkflowDefinition.sql)
 * [proarcProfiles.sql](https://github.com/LIBCAS/ARCLib/wiki/sql/proarcProfiles.sql)
 # Kramerius
+This predefined profile can be used for ingesting FOXML files exported from the [Kramerius](https://github.com/ceskaexpedice/kramerius) system. To be sure that ARCLib extracts all metadata correctly (especcialy the label of the SIP), it is highly recommended to always export FOXML files with their parents.  
+
+Since packages created by exporting FOXML from Kramerius do not contain one METS file with checksums describing all files enclosed in the SIP, the [Fixity checker](https://github.com/LIBCAS/ARCLib/wiki/ingest-workflow#fixity-checker) is not used during ingestion.
 * [workflowDefinitionWithoutFixityChecker.sql](https://github.com/LIBCAS/ARCLib/wiki/sql/workflowDefinitionWithouFixityChecker.sql)
 * [krameriusProfiles.sql](https://github.com/LIBCAS/ARCLib/wiki/sql/krameriusProfiles.sql)
 
