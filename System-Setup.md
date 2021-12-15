@@ -69,6 +69,7 @@
 ## Solr
 
 * [download](https://archive.apache.org/dist/lucene/solr/8.7.0/) and install **Solr 8.7.0**
+* [mitigate the log4j security vulnerability](https://solr.apache.org/security.html#apache-solr-affected-by-apache-log4j-cve-2021-44228) if needed
 * add **solr** command to the PATH variables
 * port **8983** should be available for Solr
 * see the GUI of the running instance of Solr: *host:***8983/**
