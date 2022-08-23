@@ -14,7 +14,7 @@
 * [System Setup on Debian (unofficial)](system-setup-on-debian)
 * [Api and Authorization](api-and-authorization)
 * [Administration of running system](administration-of-running-system)
-* [ARCLib XML Index Config](https://docs.google.com/spreadsheets/d/1OR_NyrTfajZo5emu4PV2c0-pA3D6s2E6lcyx2cJXzLU/edit?usp=sharing)
+* [ARCLib XML Index Config](https://docs.google.com/spreadsheets/d/1TfwzMOECJiH_KqRglFEMC3ZYJ2C7dTx8NiSDvRw8J4s/edit?usp=sharing)
 * [Usage@Index](usage@index)
 ## Managing Producers, Users and Roles
 * [Usage@Producers](usage@producers)
