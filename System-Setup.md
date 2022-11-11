@@ -143,7 +143,7 @@ Once the index [schema](https://github.com/LIBCAS/ARCLib/blob/master/system/src/
 
  * update the schema.xml and sorconfig.xml in the configset folder (arclib-arclibXmlC-schema)
  * `/opt/solr/server/scripts/cloud-scripts/zkcli.sh -cmd upconfig -zkhost localhost:9983 -collection arclibXmlC -confname arclibXmlC -confdir /opt/solr/server/solr/configsets/arclib-arclibXmlC-schema/conf`
- * POST http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC
+ * curl --location --request POST 'http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC'
 
 ## Prepare ARCLib service
 
