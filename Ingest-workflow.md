@@ -46,14 +46,39 @@ Just before the execution of the BPM process starts, the SIP package is preproce
 * 4. initialization of Ingest workflow and the BPM process variables
 
 ## Versioning
-ARClib automatically determines when the SIP or XML versioning needs to be performed. In case the extracted **authorial id** in combination with the **producer profile id** matches an existing authorial package in database, the versioning is triggered, otherwise new authorial package is created and no versioning is performed.
 
-a) The **XML versioning** is performed if: the SIP with the highest version number from the SIPs belonging
-the authorial package has the same checksum as the checksum of the incoming SIP
+There are two levels of versioning and two types of related AIPs linkage resolution. ARClib automatically determines the linkage and XML versioning type.
 
-b) The **SIP versioning** is performed if: the SIP with the highest version number from the SIPs belonging
- the authorial package has a different checksum as the checksum of the incoming SIP
+#### XML versioning
 
+This versioning is performed if: the **implicit linkage** is applied and the SIP with the highest version number from the SIPs belonging
+the same authorial package has the same checksum as the checksum of the incoming SIP.
+
+The SIP is ingested to produce new AIP XML which is stored to the Archival Storage next to the previous SIP. The minor version is incremented.
+
+#### SIP versioning
+
+This versioning is performed if: **the explicit linkage** is applied, or the **implicit linkage** is applied and the SIP with the highest version number from the SIPs belonging
+ the authorial package has a different checksum as the checksum of the incoming SIP.
+
+The SIP is ingested to produce new AIP XML and is stored together with the AIP XML to the Archival Storage. The major version is incremented.
+
+#### Explicit linkage
+
+Explicit linkage may apply if the *ARCLib_export_info.csv* file is present in the SIP root. The file is parsed and deleted during preprocessing and if it contained the *authorial_package_uuid property* property, then Authorial package with corresponding uuid is linked.
+* if the file is found but property is not included, implicit linkage is applied
+* if the property is included but the authorial package with provided uuid is not found, process fails
+* explicit linkage always results in SIP versioning
+
+Even if explicit linkage is applied, the incoming SIP is still scanned for the authorial ID. If the authorial ID is found on the configured path and it differs from the one recorder in DB, then authorial ID of the linked authorial package is updated at the end of the ingest.
+
+#### Implicit linkage
+
+Implicit linkage is applied if the explicit linkage is not applied.
+
+In case the extracted **authorial id** in combination with the **producer id** matches an existing authorial package in database, the SIP/XML versioning is triggered, otherwise new authorial package is created and no versioning is performed.
+
+See *Path to XML file with authorial ID* and *XPath to node with authorial ID* at [Usage@Sip profiles](usage@sip-profiles)
 # BPM tasks
 
 ## Compulsory tasks
