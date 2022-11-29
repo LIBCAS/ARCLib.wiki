@@ -3,10 +3,9 @@
 | Action | Description|
 | -------- | -------- |
 | **Show search results** | Shows search results found in the moment the search query was saved |
-| **Export search results** | Exports search results as a collection of DIP packages. User selects *time and date* of the export and the *export type*. |
+| **Export search results** | Exports search results as a collection of DIP packages. |
 | **New search based on query** | Performs new search based on the query |
 | **Delete query** | Deletes search query |
-| **Delete export routine** | Deletes export routine associated to the search query. User clicks on the *delete export routine* button next to the search query. Visible only for search queries with an existing export routine. |
 
  There are three types of export:
 - **Export just XML** - in this case only the XMLs are exported for every AIP

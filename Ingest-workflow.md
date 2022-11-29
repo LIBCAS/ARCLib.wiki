@@ -13,6 +13,7 @@
     + [Storage success verifier](#storage-success-verifier)
   * [Non compulsory tasks](#non-compulsory-tasks)
     + [Duplicate SIP check](#duplicate-sip-check)
+    + [SIP merger](#sip-merger)
     + [Fixity checker](#fixity-checker)
     + [Antivirus](#antivirus)
     + [Validator](#validator)
@@ -21,6 +22,7 @@
     + [Storage error handler](#storage-error-handler)
 - [Workflow config](#workflow-config)
   * [Duplicate SIP check](#duplicate-sip-check-1)
+  + [SIP merger](#sip-merger-1)
   * [Format identifier](#format-identifier-1)
   * [Fixity checker](#fixity-checker-1)
   * [Antivirus](#antivirus-1)
@@ -62,6 +64,8 @@ This versioning is performed if: **the explicit linkage** is applied, or the **i
  the authorial package has a different checksum as the checksum of the incoming SIP.
 
 The SIP is ingested to produce new AIP XML and is stored together with the AIP XML to the Archival Storage. The major version is incremented.
+
+If the JSON config of the ingest workflow has *deletePreviousSipVersion* option set to *true*, then [deletion request](Usage@deletion-requests) of the previous SIP version is automatically created at the end of the ingest. If the option is not set in JSON config, *default is false*.
 
 #### Explicit linkage
 
@@ -162,10 +166,10 @@ a) `ARCHIVED`:
 4. SIP content is deleted from **transfer area**
 
 b) `PROCESSING` or `PRE_PROCESSING`:
-These states indicates that AIP has been successfully transfered to Archival Storage, but Archival storage has not yet saved AIP to all the storage services (ZFS, CEPH etc.), BPM variable `aipSavedCheckAttempts` is decremented and the **Storage success verifier** task is repeated again after waiting for the time specified in the variable `aipSavedCheckAttemptsInterval`.
+These states indicates that AIP has been successfully transferred to Archival Storage, but Archival storage has not yet saved AIP to all the storage services (ZFS, CEPH etc.), BPM variable `aipSavedCheckAttempts` is decremented and the **Storage success verifier** task is repeated again after waiting for the time specified in the variable `aipSavedCheckAttemptsInterval`.
 
 c) `ARCHIVAL_FAILURE`, `ROLLED_BACK` or `ROLLBACK_FAILURE`:
-These states indicates that AIP has not been successfully transfered to Archival Storage, however failed afterwards (e.g. one of the logical storages has failed). BPM variable `aipStoreAttempts` is decremented and the BPM process execution returns back to the **Archival storage** task to repeat the AIP storage after waiting for the time specified in the variable `aipStoreAttemptsInterval`
+These states indicates that AIP has not been successfully transferred to Archival Storage, however failed afterwards (e.g. one of the logical storages has failed). BPM variable `aipStoreAttempts` is decremented and the BPM process execution returns back to the **Archival storage** task to repeat the AIP storage after waiting for the time specified in the variable `aipStoreAttemptsInterval`
 
 ## Non compulsory tasks
 
@@ -173,8 +177,16 @@ Non compulsory task may be placed at an arbitrary place within the Ingest workfl
 
 ### Duplicate SIP check
 
-If automatic [XML versioning](#versioning) is not suitable, this task may block ingest workflow (let it fail) instead of creating new XML version of the package. 
+If automatic [XML versioning](#xml-versioning) is not suitable, this task may block ingest workflow (let it fail) instead of creating new XML version of the package. 
 
+### SIP merger
+
+If SIP versioning(#sip-versioning) is applied, then this tasks downloads previous version of the package from the Archival Storage to workspace and rewrites its data with the data of incoming SIP.
+  * if incoming SIP does not contain file contained in previous version, file from previous version is kept
+  * in incoming SIP contains file not contained in previous version, file from incoming SIP si added
+  * if both, incoming SIP and previous version contain a file, file from incoming SIP overwrites file from previous version
+
+If the SIP versioning(#sip-versioning) is not applied, then this tasks passes with no action.
 ### Fixity checker
 
 Fixity checker task verifies chekcsums of SIP files. Fixity checker supports various methods of verification depending on the format of the SIP. At least one of the methods described bellow must be set in JSON config.
@@ -227,6 +239,7 @@ Sample JSON config (contains all possible configuration parameters):
   "sipProfile": "1",
   "validationProfile": "1",
   "continueOnDuplicateSip":false,
+  "deletePreviousSipVersion":false,
   "fixityCheck": {
     "0": {
       "methods": "COMMON, METS",
@@ -298,6 +311,10 @@ Documentation of all config options follows:
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|
 | `/continueOnDuplicateSip` | whether the Ingest workflow process should continue if the [XML versioning](#versioning) is detected | `true` / `false` |
+
+## SIP merger
+
+There is currently no configurable option for the SIP merger task.
 ## Format identifier
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|

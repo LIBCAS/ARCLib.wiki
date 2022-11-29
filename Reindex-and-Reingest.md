@@ -12,7 +12,7 @@ Changes of ARCLib XML structure or its Solr schema may require that upgrade is f
 *Reingest may be needed if the structure of ARCLib XML changes.*  
 
 * Reingest means running the whole ingest process of SIP which was already ingested in the past. ARCLib detects reingest and creates new AIP XML version to already present AIP (instead of treating the SIP as new package and duplicating it data). For this to work, workflow definition used for reindex must follow this:
-  * Must not contain [Duplicate SIP check](ingest-workflow#duplicate-sip-check) task
+  * Should not contain [Duplicate SIP check](ingest-workflow#duplicate-sip-check) task
   * The used SIP profile must lead ARCLib to find the same Authorial ID as the one which was found by SIP profile used for the previous ingest
     * See *Path to XML file with authorial ID* and *XPath to node with authorial ID* at [Usage@Sip profiles](usage@sip-profiles)
 * There is no support for bulk reingest - admin must simply place the packages into transfer area and activate a standard ingest routine.

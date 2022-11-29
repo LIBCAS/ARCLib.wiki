@@ -38,13 +38,16 @@
 ## User Account
 * [Usage@Sign in](usage@sign-in)
 * [Usage@My profile](usage@my-profile)
-## Archiving and Searching
+## Archiving
 * [Usage@Ingest](usage@ingest)
 * [Usage@Ingest Batches](usage@ingest-batches)
 * [Usage@Ingest Routines](usage@ingest-routines)
-* [Usage@AIP Search](Usage@aip-search)
-* [Usage@Search queries](usage@search-queries)
 * [Usage@Editation of ARCLib Xml](Usage@editation-of-arclib-Xml)
 * [Usage@Deletion Requests](Usage@deletion-requests)
+## Searching and Exporting
+* [Usage@AIP Search](Usage@aip-search)
+* [Usage@Search queries](usage@search-queries)
+* [Usage@Export](usage@export)
+
 ## Preservation Planning
 * [Usage@Preservation planning](usage@preservation-planning)

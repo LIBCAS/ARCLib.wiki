@@ -23,8 +23,10 @@ For reseting the formular and the list of results click the button **Reset** at 
 ## Actions
 | Action | Description|
 | -------- | -------- |
-| **Save search query** | User fills the query name and clicks on Save button and saves search query that can be later retrieved on page `Search queries` |
-|**Perform search** | User clisks on *Send* button and performs new search based on the query |
+| **Save search query** | User fills the query name and clicks on Save button and saves search query that can be later retrieved on page [Search queries](usage@search-queries) |
+| **Pile** | User can select subset of search results and add those records to his *Pile*. In the *Pile* section, user can remove items from the Pile or export all its items. |
+| **Perform search** | User clisks on *Send* button and performs new search based on the query |
+|
 
 After hitting the *Send* button a list of AIPs found is shown at the botton of the page. The results are organized in a table consitings of four columns:
 * **Producer name** - name of the producer that owns the ingested AIP

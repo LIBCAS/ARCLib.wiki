@@ -325,12 +325,12 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 
 ### Path to scripts
 **arclib.script**
-- ingestRoutineBatchStartScript: `classpath:batchStart.groovy` - groovy script for starting of a batch (used in the Ingest routines)<br>
-- keepAliveUpdateScript: `classpath:keepAliveUpdate.groovy` - groovy script for checking of active editation of ARClibXml at fronted and keeping alive the editation lock at authorial package <br>
-- exportRoutineAipExportScript: `classpath:aipExport.groovy` - groovy script for exporting of AIP packages
-- exportRoutineXmlExportScript: `classpath:xmlExport.groovy` - groovy script for exporting of XMLs of AIP packages
-- formatsRevisionNotificationScript: `classpath:formatsRevisionNotification.groovy` - groovy script for notifications about necessary revisions of formats
-- formatLibraryUpdateScript: `classspath:formatLibraryUpdate.groovy` - groovy script for updating of format library using PRONOM definitions
+- ingestRoutineBatchStart: `classpath:scripts/batchStart.groovy` - groovy script for starting of a batch (used in the Ingest routines)<br>
+- export: `classpath:scripts/export.groovy` - groovy script for export<br>
+- keepAliveUpdate: `classpath:scripts/keepAliveUpdate.groovy` - groovy script for checking of active editation of ARClibXml at fronted and keeping alive the editation lock at authorial package <br>
+- formatsRevisionNotification: `classpath:scripts/formatsRevisionNotification.groovy` - groovy script for notifications about necessary revisions of formats
+- reportNotification: `classpath:scripts/reportNotification.groovy` - groovy script for notification about generated reports
+
 
 ### Namespaces
 **namespaces**
