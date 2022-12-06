@@ -48,6 +48,7 @@
 * [Usage@AIP Search](Usage@aip-search)
 * [Usage@Search queries](usage@search-queries)
 * [Usage@Export](usage@export)
+* [Usage@Reports](usage@reports)
 
 ## Preservation Planning
 * [Usage@Preservation planning](usage@preservation-planning)
