@@ -36,7 +36,7 @@ After hitting the *Send* button a list of AIPs found is shown at the botton of t
 * **Xml version** - consists of two parts, before the dot - `number of SIP version`, after the dot - `number of XML version`
 * **State** - state of the AIP package, one of: `ARCHIVED`, `REMOVED`, `DELETED`
 
-Records of some state may be hidden to users withou appropriate permissions, see [Authorization sheet](https://docs.google.com/spreadsheets/d/16FW0v0bFdKAKw-tj6iYrAA56Zer325RHrecuvh1lnWI/edit?usp=sharing) for more info.
+Records of some state may be hidden to users without appropriate permissions, see [Authorization sheet](https://docs.google.com/spreadsheets/d/16FW0v0bFdKAKw-tj6iYrAA56Zer325RHrecuvh1lnWI/edit?usp=sharing) for more info.
 
 Each line represents a single ARCLib Xml. After clicking on one of the search results, user is shown with an AIP detail. This page lists all the identifiers related to the given ARCLib Xml and a file structure of the AIP package.
 
@@ -52,7 +52,7 @@ Each line represents a single ARCLib Xml. After clicking on one of the search re
 
 ## More on indexing and searching
 
-The list of indexed items is part of the external config: https://docs.google.com/spreadsheets/d/1OR_NyrTfajZo5emu4PV2c0-pA3D6s2E6lcyx2cJXzLU/edit?usp=sharing . Every item with filled *Index field name* column is indexed. The *Description* column indicates in which form section the particular field can be queried. The *Xpath* column contains the Xpath to the node in ARCLib XML.
+The list of indexed items is part of the [ARCLib XML Index Config](https://docs.google.com/spreadsheets/d/1TfwzMOECJiH_KqRglFEMC3ZYJ2C7dTx8NiSDvRw8J4s/edit?usp=sharing). Every item with filled *Index field name* column is indexed. The *Description* column indicates in which form section the particular field can be queried. The *Xpath* column contains the Xpath to the node in ARCLib XML.
 
 All filters filled in the search form are joined with logical conjunction (AND). The result list is filled with documents matching the joined filter.
 

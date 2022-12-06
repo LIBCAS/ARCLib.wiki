@@ -26,7 +26,7 @@ Only very few METS elements and attributes are mandatory.
 * `/METS:mets/METS:metsHdr/METS:agent/@TYPE`
 * `/METS:mets/METS:metsHdr/METS:agent/METS:name`
 
-For full list of mandatory and optional METS elements see [Google Docs](https://docs.google.com/spreadsheets/d/1OR_NyrTfajZo5emu4PV2c0-pA3D6s2E6lcyx2cJXzLU/edit?usp=sharing).
+For full list of mandatory and optional METS elements see [ARCLib XML Index Config](https://docs.google.com/spreadsheets/d/1TfwzMOECJiH_KqRglFEMC3ZYJ2C7dTx8NiSDvRw8J4s/edit?usp=sharing).
 
 The other sections of METS document (e.g. `METS:structMap`) can be provided/copied, except the `METS:fileSec` which _must not_ be provided by the SIP XSL template. 
 

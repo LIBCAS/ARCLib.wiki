@@ -36,7 +36,7 @@ This page describes the organization of data in ARCLib so that the administrator
 ## Lists of indexed attributes of ARClibXml
 The indexation of ARCLibXml is defined in the file [arclibXmlDefinition.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/arclibXmlDefinition.csv)
 
-Its content is identical with the document: https://docs.google.com/spreadsheets/d/1OR_NyrTfajZo5emu4PV2c0-pA3D6s2E6lcyx2cJXzLU/edit?usp=sharing
+Its content originates from the [ARCLib XML Index Config](https://docs.google.com/spreadsheets/d/1TfwzMOECJiH_KqRglFEMC3ZYJ2C7dTx8NiSDvRw8J4s/edit?usp=sharing)
 
 # Debugging
 Debugging the ARCLib running as a system service with name `arclib`:
