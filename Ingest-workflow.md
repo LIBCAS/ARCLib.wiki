@@ -5,7 +5,6 @@
   * [Versioning](#versioning)
 - [BPM tasks](#bpm-tasks)
   * [Compulsory tasks](#compulsory-tasks)
-    + [Format identifier](#format-identifier)
     + [Fixity generator](#fixity-generator)
     + [ARCLibXML extractor](#arclibxml-extractor)
     + [ARCLibXML generator](#arclibxml-generator)
@@ -14,6 +13,7 @@
   * [Non compulsory tasks](#non-compulsory-tasks)
     + [Duplicate SIP check](#duplicate-sip-check)
     + [SIP merger](#sip-merger)
+    + [Format identifier](#format-identifier)
     + [Fixity checker](#fixity-checker)
     + [Antivirus](#antivirus)
     + [Validator](#validator)
@@ -28,6 +28,7 @@
   * [Antivirus](#antivirus-1)
   * [Validator](#validator-1)
   * [ARCLibXML extractor](#arclibxml-extractor-1)
+  * [ARCLibXML generator](#arclibxml-generator-1)
 - [Error handling](#error-handling)
 - [Lifecycle of an Ingest process](#lifecycle-of-an-ingest-process)
 
@@ -86,22 +87,6 @@ See *Path to XML file with authorial ID* and *XPath to node with authorial ID* a
 # BPM tasks
 
 ## Compulsory tasks
-
-###  Format identifier
-This task performs the format analysis of files in SIP. For every file of SIP it uniquely determines a single file format.  The result is written in ARClibXml to the element `ARCLIB:formats` as the **aggregated formats** and the tool used in the identification is written as `premis:agent` (*tool name*, *tool version*). The version in case of `DROID` contains also the signature files. Moreover, the associated events are written as `premis:events`. This includes the event of a successful identification and also the events when the identification tool failed to uniquely determine the format.
-
-In some cases the identification tool identifies a file with multiple formats. It is possible to resolve the format ambiguity with the predefined values specified in *Workflow config*. If the predefined values helped to resolve the ambiguity, the config used is written to respective `premis:event` created specially for the ambiguity problem. If there are any files that are unable to be determied by the config, an new incident is created that contains information about the problematic files. After that ARCLib waits for the user to provide a new config that manually resolves the format conflic.
-
-The type of format identification tool is initialized based on the Workflow config. Currently there is only single format identification tool: `DROID`.
-
-Format identification with **DROID** consists of these stages:
-1. **run profile**: DROID is passed with variables to perform recursive search `-R`, to create profile from SIP `-a` and `-p` to save result to the specified file
-
-2. **export profile**: DROID is called to export the result of the specified profile to a **CSV file** with one row for each format for each file profiled (if a file has multiple format identifications, then a separate row will be written out for each identification made)
-
-3. **parse CSV**: from the **CSV file** with the exported profile ARCLib parses out the PUID values
-
-Placing the [format identifier](#format-identificatier) somewhere at the front is preferred, because if any ingest issue related to particular file occurs in subsequent task, the identified format will be linked with the issue.
 ### Fixity generator
 This task generates three types of fixity for the whole SIP (.zip archive with the SIP content) using algorithms `MD5`, `Sha512` and `Crc32`. The result is written in ARCLibXml to the `premis:objectCharacteristics` element of `premis:object` and the respective event is recorded in the `premis:event` of type `message digest calculation`.
 
@@ -127,7 +112,9 @@ The sample XSLT template [comprehensiveSipProfile.xsl](https://github.com/LIBCAS
 
 Elements `ARCLIB:formats`, `ARCLIB:devices`, `ARCLIB:eventAgents`, `ARCLIB:ImageCaptureMetadata` and `ARCLIB:creatingApplications` are computed using aggregation. The source values are extracted from files located in folder `amdSec` with filenames matching regex `amd*.xml`. For the details see the template.
 
-System validates the result of the extraction against XSDs (METS, PREMIS, ARCLIB and other XSDs referenced from the resulting XML), and also checks existence of required nodes documented in [arclibXmlDefinition.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/arclibXmlDefinition.csv) (those where *Check existence* = TRUE and *Data source* starts with *SIP profile XSLT*).
+System validates the result of the extraction against XSDs (METS, PREMIS, ARCLIB and other XSDs referenced from the resulting XML).
+
+System also checks existence of required nodes documented in [arclibXmlSystemWideValidationConfig.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/arclibXmlSystemWideValidationConfig.csv) (those where *Data source* starts with *SIP profile XSLT*). If some node is missing and no JSON config at *systemWideValidation* declaring how to handle this is present, incident is thrown.
 ### ARCLibXML generator
 This task generates additional parts of ARCLibXML using the extracted metadata and the values computed during the ingest workflow process. It appends these parts to the extracted metadata from the task **ARCLibXML extractor**. 
 
@@ -143,13 +130,10 @@ It consists of the following phases:
 7.  adding `METS:fileSec`
 8.  adding `METS:structMap`
 
-The generated ARCLibXML is validated using **ARCLibXmlValidator**. Validation process consists of six parts:
+The generated ARCLibXML is validated using **ARCLibXmlValidator**. Validation process consists of three parts:
 1.  **XML schema validation** - METS, ARCLIB_XSD, PREMIS
-2.  **Checking existence of required nodes** - Checks existence of required nodes documented in [arclibXmlDefinition.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/arclibXmlDefinition.csv) (those where *Check existence* = TRUE).
-3.  **Checking content of node with AIP id** - checking the consistence with the value in entity saved in database
-4.  **Checking content of node with authorial id** - checking the consistence with the value in entity saved in database
-5.  **Checking content of node with physicalVersionNumber** - checking the consistence with the value in entity saved in database
-6.  **Checking content of node with physicalVersionOf** - consistence with the value in entity saved in database
+2.  **Checking existence of required nodes** - Checks existence of required nodes documented in [arclibXmlSystemWideValidationConfig.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/arclibXmlSystemWideValidationConfig.csv) (those where *Data source* does not start with *SIP profile XSLT*). If some node is missing and no JSON config at *systemWideValidation* declaring how to handle this is present, incident is thrown.
+3.  **Checking content of some nodes against database** - checking the consistence of some XML nodes against database (AIP ID, XML ID, profiles, timestamps, related packages)
 ### Archival storage
 
 This task stores AIP to archival storage. The archival storage is accessed using *REST interface* and depending on the level of versioning of SIP it is differentiated between calling the endpoint for *XML update* and the endpoint for *storing of AIP*. When [debug mode](usage@debug-mode) is active, an internal *debugging version of archival storage* is used instead of the real archival storage. 
@@ -187,11 +171,29 @@ If SIP versioning(#sip-versioning) is applied, then this tasks downloads previou
   * if both, incoming SIP and previous version contain a file, file from incoming SIP overwrites file from previous version
 
 If the SIP versioning(#sip-versioning) is not applied, then this tasks passes with no action.
+###  Format identifier
+
+Even though Format identifier is not compulsory, the output of the format identifier is by default required in the system-wide validation done at [ARClib XML generator](#arclibxml-generator), see [arclibXmlSystemWideValidationConfig.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/arclibXmlSystemWideValidationConfig.csv). Even though this validation may be skipped by JSON config, the methodological recommendation is to include this task in your workflow.
+
+This task performs the format analysis of files in SIP. For every file of SIP it uniquely determines a single file format.  The result is written in ARClibXml to the element `ARCLIB:formats` as the **aggregated formats** and the tool used in the identification is written as `premis:agent` (*tool name*, *tool version*). The version in case of `DROID` contains also the signature files. Moreover, the associated events are written as `premis:events`. This includes the event of a successful identification and also the events when the identification tool failed to uniquely determine the format.
+
+In some cases the identification tool identifies a file with multiple formats. It is possible to resolve the format ambiguity with the predefined values specified in *Workflow config*. If the predefined values helped to resolve the ambiguity, the config used is written to respective `premis:event` created specially for the ambiguity problem. If there are any files that are unable to be determined by the config, an new incident is created that contains information about the problematic files. After that ARCLib waits for the user to provide a new config that manually resolves the format conflict.
+
+The type of format identification tool is initialized based on the Workflow config. Currently there is only single format identification tool: `DROID`.
+
+Format identification with **DROID** consists of these stages:
+1. **run profile**: DROID is passed with variables to perform recursive search `-R`, to create profile from SIP `-a` and `-p` to save result to the specified file
+
+2. **export profile**: DROID is called to export the result of the specified profile to a **CSV file** with one row for each format for each file profiled (if a file has multiple format identifications, then a separate row will be written out for each identification made)
+
+3. **parse CSV**: from the **CSV file** with the exported profile ARCLib parses out the PUID values
+
+Placing the [format identifier](#format-identificatier) somewhere at the front is preferred, because if any ingest issue related to particular file occurs in subsequent task, the identified format will be linked with the issue.
 ### Fixity checker
 
 Fixity checker task verifies chekcsums of SIP files. Fixity checker supports various methods of verification depending on the format of the SIP. At least one of the methods described bellow must be set in JSON config.
 
-Aditionally, the task may be also configured with _packageType_ (METS/BAGIT).
+Additionally, the task may be also configured with _packageType_ (METS/BAGIT).
 * COMMON - fixity checker scans whole SIP for all files with .md5/.sha1/.sha256/.sha512 extensions and verifies fixities of all files specified in those checksum files
   * checker uses following regex: `(\w+)[*\s]+(\S+)` to parse the checksum (group 1) and path to the file (2)
   * If the path starts with slash (forward or backward), system resolves the path with the SIP root folder and checks for file existence. If no file exists on that path, system falls back to the relative path resolution. Relative path resolution is done against the parent of the checksum file. 
@@ -240,6 +242,10 @@ Sample JSON config (contains all possible configuration parameters):
   "validationProfile": "1",
   "continueOnDuplicateSip":false,
   "deletePreviousSipVersion":false,
+  "systemWideValidation":{
+    "missingNodesAfterXsltAction":"IGNORE",
+    "missingNodesAfterFinalValidationAction":"CANCEL"
+  },
   "fixityCheck": {
     "0": {
       "methods": "COMMON, METS",
@@ -350,9 +356,15 @@ There is currently no configurable option for the SIP merger task.
 ## ARCLibXML extractor
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|
-| `/sipProfile`| external ID of the SIP profile to be used during ARCLibXML extractor task |
+| `/sipProfile`| external ID of the SIP profile to be used during ARCLibXML extractor task | 
+| `/systemWideValidation/missingNodesAfterXsltAction`| rule to decide whether to cancel the ingest process or ignore missing nodes and continue | one of `IGNORE`, `CANCEL` |
 
 **Note that** this value is taken into account only in overriding configs (configs of *single ingest / routine / incident solution*). Specification of the value at the Producer Profile level config is not required and is ignored. At the Producer Profile level, system will always use the SIP profile linked with the particular Producer Profile.
+
+## ARCLibXML generator
+| JSON path | Description | Supported values |
+| --------- |-------------| -----------------|
+| `/systemWideValidation/missingNodesAfterFinalValidationAction`| rule to decide whether to cancel the ingest process or ignore missing nodes and continue | one of `IGNORE`, `CANCEL` |
 
 # Error handling
 There the following types of exceptions:

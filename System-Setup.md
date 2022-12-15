@@ -359,7 +359,8 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 - level.* - allows specification of logger levels of any class or package, e.g. *logging.level.org.apache.solr: WARN*
 ### Other parameters
 **arclib**
-- arclibXmlDefinition: `classpath:index/arclibXmlDefinition.csv` - config file used during indexation and also during final AIP XML validation done by the [AIP XML generator](ingest-workflow#arclibxml-generator)<br>
+- arclibXmlIndexConfig.csv: `classpath:index/arclibXmlIndexConfig.csv` - config file used during indexation <br>
+- arclibXmlSystemWideValidationConfig: `classpath:arclibXmlSystemWideValidationConfig.csv` - config file used during validations in [ARCLibXML extractor](ingest-workflow#arclibxml-extractor) and [ARCLibXML generator](ingest-workflow#arclibxml-generator) tasks<br>
 - deleteSipFromTransferArea: `true` - if true, the SIP package is deleted from the transfer area after the ingest workflow finished successfully <br>
 - aipStoreAttempts: `3` - number of attempts to store AIP to archival storage <br>
 - aipStoreAttemptsInterval: `PT5M` - interval to wait between attempts to store AIP to archival storage (in PnYnMnDTnHnMnS or PnW format of ISO 8601)<br>

@@ -6,9 +6,9 @@ In the editation page user specifies **reason of editation** and modifies the de
 
 During the editation process the respective authorial package is locked for editation. Only a single editation of XML at a time can be performed on a certain authorial package. If there is an ongoing editation, user is shown a warning and has to wait until the current editation finishes.
 
-Before the edited XML is saved to ARCLib a validation is performed using the same validator as the one used in the [AIP XML generator](ingest-workflow#arclibxml-generator).
+Before the edited XML is saved to ARCLib the same validations as those in [ARCLibXML extractor](ingest-workflow#arclibxml-extractor) and [ARCLibXML generator](ingest-workflow#arclibxml-generator) tasks are performed.
 
-If the validation succeeds the XML is synchronously saved to archival storage.
+If the validations succeeds the XML is synchronously saved to archival storage.
 
 ### Adding update metadata
 Before the new version of ARCLib XML is saved, the following elements are updated:

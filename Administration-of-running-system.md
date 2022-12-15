@@ -34,7 +34,7 @@ This page describes the organization of data in ARCLib so that the administrator
 - represented by a folder named `arcStorageData` located in Workspace
 
 ## Lists of indexed attributes of ARClibXml
-The indexation of ARCLibXml is defined in the file [arclibXmlDefinition.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/arclibXmlDefinition.csv)
+The indexation of ARCLibXml is defined in the file [arclibXmlIndexConfig.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/arclibXmlIndexConfig.csv)
 
 Its content originates from the [ARCLib XML Index Config](https://docs.google.com/spreadsheets/d/1TfwzMOECJiH_KqRglFEMC3ZYJ2C7dTx8NiSDvRw8J4s/edit?usp=sharing)
 
