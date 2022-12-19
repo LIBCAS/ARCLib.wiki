@@ -242,7 +242,7 @@ When deploying the application for the first time, the file format database shou
 
 # Custom Settings
 ## Application.yml
-**Application.yml** located at `system/src/main/resources` is the main configuration file of ARClib. This is the list of the most important configuration parameters together with the preconfigured values.
+**Application.yml** located at `system/src/main/resources` is the main configuration file of ARClib. Bellow is the list of the most important configuration parameters together with the preconfigured values. Parameters bellow are grouped in sections, when configuring the application, you have to prefix the parameter with the header of its section, e.g. not just *url* but *spring.datasource.url*.. not just *aipSavedCheckAttempts* but *arclib.aipSavedCheckAttempts*.
 
 The file is packed in the .jar file. You can overwrite those value you want by creating another configuration file (application.yml/application.properties) and placing it to the same folder as the .jar file of the application on the server. This is useful e.g. for configuring sensitive information.
 
