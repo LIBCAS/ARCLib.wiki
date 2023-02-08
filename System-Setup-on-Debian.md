@@ -162,16 +162,16 @@ root@arclib:~# systemctl enable archival-storage.service
 root@arclib:~# systemctl start archival-storage.service
 ```
 
-The users for communication with ARCLib must be created. [BCrypt generator](https://bcrypt-generator.com/) can be used to encode chosen password, lets set it to 'arcstorageuserpassword' (will be written to ARCLib config file later in this guide), the result may be _y2$jdmwlyh2RjtpBXQQErgkae7KEyw21H6x8aThdB2fj7yl6PAP5osoG_ (BCrypt internally generates a random salt while encoding passwords and store that salt along with the encrypted password, hence you will get different encoded results for the same input every time). 
+The users for communication with ARCLib must be created. [BCrypt generator](https://bcrypt-generator.com/) can be used to encode chosen password, lets set it to 'arcstorageuserpassword' (will be written to ARCLib config file later in this guide), the result may be _$2a$12$iVcd2tjoDqagfeg45OWfluTSEVZoljql0Y20HQZIjlwqYH90k/VRS_ (BCrypt internally generates a random salt while encoding passwords and store that salt along with the encrypted password, hence you will get different encoded results for the same input every time). 
 
 ```console
 root@arclib:~# su - postgres
 postgres@arclib:~$ psql arcstorage
 ```
 ```sql
-INSERT INTO arcstorage_user VALUES ('1', NOW(), NOW(), NULL, 'arclib-read', 'y2$jdmwlyh2RjtpBXQQErgkae7KEyw21H6x8aThdB2fj7yl6PAP5osoG', 'dataspace', 'ROLE_READ', 'root@localhost');
-INSERT INTO arcstorage_user VALUES ('2', NOW(), NOW(), NULL, 'arclib-read-write', 'y2$jdmwlyh2RjtpBXQQErgkae7KEyw21H6x8aThdB2fj7yl6PAP5osoG', 'dataspace', 'ROLE_READ_WRITE', 'root@localhost');
-INSERT INTO arcstorage_user VALUES ('0', NOW(), NOW(), NULL, 'admin', 'y2$jdmwlyh2RjtpBXQQErgkae7KEyw21H6x8aThdB2fj7yl6PAP5osoG', 'dataspace', 'ROLE_ADMIN', 'root@localhost');
+INSERT INTO arcstorage_user VALUES ('1', NOW(), NOW(), NULL, 'arclib-read', '$2a$12$iVcd2tjoDqagfeg45OWfluTSEVZoljql0Y20HQZIjlwqYH90k/VRS', 'dataspace', 'ROLE_READ', 'root@localhost');
+INSERT INTO arcstorage_user VALUES ('2', NOW(), NOW(), NULL, 'arclib-read-write', '$2a$12$iVcd2tjoDqagfeg45OWfluTSEVZoljql0Y20HQZIjlwqYH90k/VRS', 'dataspace', 'ROLE_READ_WRITE', 'root@localhost');
+INSERT INTO arcstorage_user VALUES ('0', NOW(), NOW(), NULL, 'admin', '$2a$12$iVcd2tjoDqagfeg45OWfluTSEVZoljql0Y20HQZIjlwqYH90k/VRS', 'dataspace', 'ROLE_ADMIN', 'root@localhost');
 ```
 
 Last step is to create at least one datastore, for testing purposes the local file system. Copy the JSON bellow to the file _data_space.json_:
