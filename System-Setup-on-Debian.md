@@ -162,7 +162,7 @@ root@arclib:~# systemctl enable archival-storage.service
 root@arclib:~# systemctl start archival-storage.service
 ```
 
-The users for communication with ARCLib must be created. [BCrypt generator](https://bcrypt-generator.com/) can be used to encode chosen password, lets set it to 'arcstorageuserpassword' (will be written to ARCLib config file later in this guide), the result is then _y2$jdmwlyh2RjtpBXQQErgkae7KEyw21H6x8aThdB2fj7yl6PAP5osoG_. 
+The users for communication with ARCLib must be created. [BCrypt generator](https://bcrypt-generator.com/) can be used to encode chosen password, lets set it to 'arcstorageuserpassword' (will be written to ARCLib config file later in this guide), the result then may be _y2$jdmwlyh2RjtpBXQQErgkae7KEyw21H6x8aThdB2fj7yl6PAP5osoG_. 
 
 ```console
 root@arclib:~# su - postgres
