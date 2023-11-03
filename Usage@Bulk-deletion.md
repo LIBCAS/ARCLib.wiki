@@ -5,7 +5,7 @@ Such identifiers might be found for example using filters in [AIP search form](u
   * *Latest data version* flag set to false
   * XML version number = 1 (to reduce the result list, since we need AIP ID which is the same for all XML versions of the same AIP)
 
-It could have happen, that the AIP version which we have identified as "not the latest one", could be in fact the latest one in PERSISTED state. This can happen for example if the newer/newest version of the AIP has been deleted using [deletion request](usage@deletion-requests). If this happen, then deletion of such AIP in bulk request is skipped by default. User can change this behavior checking the *Delete even if newer versions have been deleted* checkbox when creating the bulk deletion request.
+It could have happened, that the AIP version which we have identified as "not the latest one", could be in fact the latest one in PERSISTED state. This can happen for example if the newer / the newest version of the AIP has been deleted using [deletion request](usage@deletion-requests). If this happens, then deletion of such AIP in bulk request is skipped by default. User can change this behavior checking the *Delete even if newer versions have been deleted* checkbox when creating the bulk deletion request.
 
 Deletion of AIP is also skipped if the AIP is already deleted, it was ingested in [debug mode](usage@debug-mode) or it is the latest AIP version (since those might be deleted only through a [deletion request](usage@deletion-requests)).
 
