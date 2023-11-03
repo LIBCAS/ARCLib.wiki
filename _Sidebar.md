@@ -44,6 +44,7 @@
 * [Usage@Ingest Routines](usage@ingest-routines)
 * [Usage@Editation of ARCLib Xml](Usage@editation-of-arclib-Xml)
 * [Usage@Deletion Requests](Usage@deletion-requests)
+* [Usage@Bulk-deletion](Usage@Bulk-deletion)
 ## Searching and Exporting
 * [Usage@AIP Search](Usage@aip-search)
 * [Usage@Search queries](usage@search-queries)

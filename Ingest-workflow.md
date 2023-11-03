@@ -165,12 +165,12 @@ If automatic [XML versioning](#xml-versioning) is not suitable, this task may bl
 
 ### SIP merger
 
-If SIP versioning(#sip-versioning) is applied, then this tasks downloads previous version of the package from the Archival Storage to workspace and rewrites its data with the data of incoming SIP.
+If [SIP versioning](#sip-versioning) is applied, then this tasks downloads previous version of the package from the Archival Storage to workspace and rewrites its data with the data of incoming SIP.
   * if incoming SIP does not contain file contained in previous version, file from previous version is kept
   * in incoming SIP contains file not contained in previous version, file from incoming SIP si added
   * if both, incoming SIP and previous version contain a file, file from incoming SIP overwrites file from previous version
 
-If the SIP versioning(#sip-versioning) is not applied, then this tasks passes with no action.
+If the [SIP versioning](#sip-versioning) is not applied, then this tasks passes with no action.
 ###  Format identifier
 
 Even though Format identifier is not compulsory, the output of the format identifier is by default required in the system-wide validation done at [ARClib XML generator](#arclibxml-generator), see [arclibXmlSystemWideValidationConfig.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/arclibXmlSystemWideValidationConfig.csv). Even though this validation may be skipped by JSON config, the methodological recommendation is to include this task in your workflow.
