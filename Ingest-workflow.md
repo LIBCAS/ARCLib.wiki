@@ -166,11 +166,14 @@ If automatic [XML versioning](#xml-versioning) is not suitable, this task may bl
 ### SIP merger
 
 If [SIP versioning](#sip-versioning) is applied, then this tasks downloads previous version of the package from the Archival Storage to workspace and rewrites its data with the data of incoming SIP or changes its content according to provided JSON config.
-  * if incoming SIP does not contain file contained in previous version, file from previous version is kept (if not set otherwise in JSON config)
+  * if incoming SIP does not contain file contained in previous version, file from previous version is kept
   * if incoming SIP contains file not contained in previous version, file from incoming SIP si added
   * if both, incoming SIP and previous version contain a file, file from incoming SIP overwrites file from previous version
 
 If the [SIP versioning](#sip-versioning) is not applied, then this tasks passes with no action.
+
+JSON config allows modification of the older SIP version before it is merged with the new incoming SIP, see [JSON config doc](#sip-merger-1).
+
 ###  Format identifier
 
 Even though Format identifier is not compulsory, the output of the format identifier is by default required in the system-wide validation done at [ARClib XML generator](#arclibxml-generator), see [arclibXmlSystemWideValidationConfig.csv](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/arclibXmlSystemWideValidationConfig.csv). Even though this validation may be skipped by JSON config, the methodological recommendation is to include this task in your workflow.
@@ -340,7 +343,7 @@ Documentation of all config options follows:
 ## SIP merger
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|
-| `/sipmerger/move` | list of {regex,replacement} pairs specifying files/folders which should be moved/renamed | - |
+| `/sipmerger/move` | list of {regex,replacement} pairs specifying files/folders which should be moved/renamed; all moves are made before any reduction (see reduction config below) | - |
 | `/sipmerger/reduce/regexes` | list of regular expressions specifying which files/folders of the previous SIP version should be deleted/kept | - |
 | `/sipmerger/reduce/mode` | file paths to files and respective predefined formats | one of `KEEP`, `DELETE` |
 
