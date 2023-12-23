@@ -165,9 +165,9 @@ If automatic [XML versioning](#xml-versioning) is not suitable, this task may bl
 
 ### SIP merger
 
-If [SIP versioning](#sip-versioning) is applied, then this tasks downloads previous version of the package from the Archival Storage to workspace and rewrites its data with the data of incoming SIP.
-  * if incoming SIP does not contain file contained in previous version, file from previous version is kept
-  * in incoming SIP contains file not contained in previous version, file from incoming SIP si added
+If [SIP versioning](#sip-versioning) is applied, then this tasks downloads previous version of the package from the Archival Storage to workspace and rewrites its data with the data of incoming SIP or changes its content according to provided JSON config.
+  * if incoming SIP does not contain file contained in previous version, file from previous version is kept (if not set otherwise in JSON config)
+  * if incoming SIP contains file not contained in previous version, file from incoming SIP si added
   * if both, incoming SIP and previous version contain a file, file from incoming SIP overwrites file from previous version
 
 If the [SIP versioning](#sip-versioning) is not applied, then this tasks passes with no action.
@@ -240,11 +240,11 @@ Sample JSON config (contains all possible configuration parameters):
 {
   "sipProfile": "1",
   "validationProfile": "1",
-  "continueOnDuplicateSip":false,
-  "deletePreviousSipVersion":false,
-  "systemWideValidation":{
-    "missingNodesAfterXsltAction":"IGNORE",
-    "missingNodesAfterFinalValidationAction":"CANCEL"
+  "continueOnDuplicateSip": false,
+  "deletePreviousSipVersion": false,
+  "systemWideValidation": {
+    "missingNodesAfterXsltAction": "IGNORE",
+    "missingNodesAfterFinalValidationAction": "CANCEL"
   },
   "fixityCheck": {
     "0": {
@@ -277,6 +277,25 @@ Sample JSON config (contains all possible configuration parameters):
           "format": "fmt/993"
         }
       }
+    }
+  },
+  "sipmerger": {
+    "move": [
+      {
+        "regex": "amdsec/amd_mets_(.+).xml",
+        "replacement": "amdsec/renamed_$1.xml"
+      },
+      {
+        "regex": "(info)_7033d800-0935-11e4-beed-5ef3fc9ae867(.xml)",
+        "replacement": "moved/$1$2"
+      }
+    ],
+    "reduce": {
+      "regexes": [
+        "alto/alto_.+_000\\d.xml",
+        "txt"
+      ],
+      "mode": "DELETE"
     }
   }
 }
@@ -319,6 +338,11 @@ Documentation of all config options follows:
 | `/continueOnDuplicateSip` | whether the Ingest workflow process should continue if the [XML versioning](#versioning) is detected | `true` / `false` |
 
 ## SIP merger
+| JSON path | Description | Supported values |
+| --------- |-------------| -----------------|
+| `/sipmerger/move` | list of {regex,replacement} pairs specifying files/folders which should be moved/renamed | - |
+| `/sipmerger/reduce/regexes` | list of regular expressions specifying which files/folders of the previous SIP version should be deleted/kept | - |
+| `/sipmerger/reduce/mode` | file paths to files and respective predefined formats | one of `KEEP`, `DELETE` |
 
 There is currently no configurable option for the SIP merger task.
 ## Format identifier
