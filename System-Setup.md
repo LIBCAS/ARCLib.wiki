@@ -206,7 +206,7 @@ spring.jpa.hibernate.ddl-auto: none
 spring.liquibase.enabled: false
 ```
 
-3) Run the application (`sudo systemctl start arclib`) - application should create Camunda BPM tables and then fail, printing: _"relation "uas_config_file" does not exist"_ to log.
+3) Run the application (`sudo systemctl start arclib`) - application should create Camunda BPM tables and then fail, printing: _"relation ... does not exist"_ to log.
 
 4) Remove the two lines added in step 2 and run the application again - application should not fail this time, it should create ARCLib tables and print: _"ARCLib instance started successfull"_ to log.
 
