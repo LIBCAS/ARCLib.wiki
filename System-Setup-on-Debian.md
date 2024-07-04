@@ -425,7 +425,7 @@ You must assign admin role to the created user:
 
 ```console
 postgres@arclib:~$ ARCLIBADMIN=$(psql -A -t arclib -c 'select id from arclib_user');
-postgres@arclib:~$ psql arclib -c "INSERT INTO public.arclib_assigned_user_role (arclib_user_id, arclib_role_id) VALUES('$ARCLIBADMIN', 'b7a43ad5-883f-4741-948b-08678fa38604');"
+postgres@arclib:~$ psql arclib -c "INSERT INTO arclib_assigned_user_role (arclib_user_id, arclib_role_id) VALUES('$ARCLIBADMIN', 'b7a43ad5-883f-4741-948b-08678fa38604');"
 ```
 
 The installation process is **finished**. You can start tu use ARCLib. See the [sample ingest](instructions-for-sample-ingest) or learn about the [ingest workflow](ingest-workflow).

@@ -1,7 +1,7 @@
-INSERT INTO public.arclib_validation_profile(id, external_id, name, created, updated, producer_id, editable, "xml") VALUES ('3b9666cf-4d88-405a-996e-f90c3fd05c7c', 'NDK Validation Profile', 'NDK Validation Profile', current_timestamp, current_timestamp,'2873084d-a73e-40e8-85ed-7d77e13b36bb', true, 
+INSERT INTO arclib_validation_profile(id, external_id, name, created, updated, producer_id, editable, "xml") VALUES ('3b9666cf-4d88-405a-996e-f90c3fd05c7c', 'NDK Validation Profile', 'NDK Validation Profile', current_timestamp, current_timestamp,'2873084d-a73e-40e8-85ed-7d77e13b36bb', true, 
 '<?xml version="1.0"?><profile xmlns="http://www.arclib.lib.cas.cz/VALIDATION_PROFILE"><rule><fileExistenceCheck><filePathGlobPattern>*</filePathGlobPattern></fileExistenceCheck></rule></profile>');
 
-INSERT INTO public.arclib_sip_profile(id, external_id, name, created, updated, producer_id,  editable, sip_metadata_path_regex, authorial_id_file_path_regex, authorial_id_xpath, xsl)
+INSERT INTO arclib_sip_profile(id, external_id, name, created, updated, producer_id,  editable, sip_metadata_path_regex, authorial_id_file_path_regex, authorial_id_xpath, xsl)
 VALUES ('dd824097-b584-4aa1-82bf-9d297ba340b4', 'NDK SIP Profile', 'NDK SIP Profile', current_timestamp, current_timestamp, '2873084d-a73e-40e8-85ed-7d77e13b36bb', true, '[^\/]+\/mets.*\.xml', '[^\/]+\/mets.*\.xml', 
 'if (/mets/@TYPE = ''Monograph'') then  	if(/mets/dmdSec[starts-with(@ID,''MODSMD_VOLUME'')]//identifier[@type=''uuid'']/text()) 		then /mets/dmdSec[starts-with(@ID,''MODSMD_VOLUME'')]//identifier[@type=''uuid'']/text() 	else 		/mets/dmdSec[starts-with(@ID,''MODSMD_SUPPL'')]//identifier[@type=''uuid'']/text() else 	if(/mets/@TYPE = ''Periodical'') then 		if(/mets/dmdSec[starts-with(@ID,''MODSMD_ISSUE'')]//identifier[@type=''uuid'']/text()) 			then /mets/dmdSec[starts-with(@ID,''MODSMD_ISSUE'')]//identifier[@type=''uuid'']/text() 		else 			/mets/dmdSec[starts-with(@ID,''MODSMD_SUPPL'')]//identifier[@type=''uuid'']/text() 	else 		null',
 '<xsl:stylesheet version="2.0"
@@ -322,5 +322,5 @@ VALUES ('dd824097-b584-4aa1-82bf-9d297ba340b4', 'NDK SIP Profile', 'NDK SIP Prof
 </xsl:stylesheet>
 ');
 
-INSERT INTO public.arclib_producer_profile(id, external_id, name, created, updated, debugging_mode_active, producer_id, validation_profile_id, sip_profile_id, workflow_definition_id, workflow_config)
+INSERT INTO arclib_producer_profile(id, external_id, name, created, updated, debugging_mode_active, producer_id, validation_profile_id, sip_profile_id, workflow_definition_id, workflow_config)
 VALUES ('5e47a646-a805-4cd3-a79b-ff8059b4d8da', 'NDK Producer Profile', 'NDK Producer Profile', current_timestamp, current_timestamp, true, '2873084d-a73e-40e8-85ed-7d77e13b36bb', '3b9666cf-4d88-405a-996e-f90c3fd05c7c', 'dd824097-b584-4aa1-82bf-9d297ba340b4', 'a8bfabaa-fdbc-4467-a215-b20d9146fe81', '{"fixityCheck":{"0":{"methods":"COMMON, METS","continueOnMissingFiles":false,"continueOnUnsupportedChecksumType":false,"continueOnInvalidChecksums":false}},"antivirus":{"0":{"type":"CLAMAV","cmd":{"0":"clamscan","1":"-r"},"infectedSipAction":"QUARANTINE"}},"formatIdentification":{"0":{"type":"DROID","pathsAndFormats":{}}}}');

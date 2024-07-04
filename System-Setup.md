@@ -233,7 +233,7 @@ If you want to run the sample ingest described in [Instructions for sample inges
 3) Assign yourself a superadmin role in DB calling this insert script (replace _user_id_ with ID of the user you find in the _arclib_user_ table, the ID can be also found in the system log):
 
 ```
-INSERT INTO public.arclib_assigned_user_role (arclib_user_id, arclib_role_id) VALUES('user_id', 'b7a43ad5-883f-4741-948b-08678fa38604');
+INSERT INTO arclib_assigned_user_role (arclib_user_id, arclib_role_id) VALUES('user_id', 'b7a43ad5-883f-4741-948b-08678fa38604');
 ```
 4) Log out and log in the ARCLib GUI again.
 

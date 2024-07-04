@@ -3,7 +3,7 @@ There are several ingest profiles created during ARCLib development tuned to par
 All predefined profiles are set to run in debug mode so no data are sent to Archival Storage.  
 All predefined profiles uses a default producer. Transfer area of the default producer is set to `default` -> folder named `default` must be created inside the folder defined at [arclib.path.fileStorage property in application.yml](system-setup#paths-to-folders). 
 ```sql
-INSERT INTO public.arclib_producer(id, created, updated, name, transfer_area_path) VALUES ('2873084d-a73e-40e8-85ed-7d77e13b36bb', current_timestamp, current_timestamp, 'DefaultProducer', 'default');
+INSERT INTO arclib_producer(id, created, updated, name, transfer_area_path) VALUES ('2873084d-a73e-40e8-85ed-7d77e13b36bb', current_timestamp, current_timestamp, 'DefaultProducer', 'default');
 ```
 If you want to edit the predefined profiles, read [tutorial for custom ingest](tutorial@custom-ingest) for more information on the rules the output of SIP profile XSLT must follow to create valid ARCLib XML.
 

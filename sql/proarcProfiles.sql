@@ -1,4 +1,4 @@
-INSERT INTO public.arclib_validation_profile(id, external_id, name, created, updated, producer_id, editable, "xml") VALUES ('c426ebb9-0571-4f76-bbb3-4ad7b7f716f6', 'Proarc Validation Profile', 'Proarc Validation Profile', current_timestamp, current_timestamp,'2873084d-a73e-40e8-85ed-7d77e13b36bb', true, 
+INSERT INTO arclib_validation_profile(id, external_id, name, created, updated, producer_id, editable, "xml") VALUES ('c426ebb9-0571-4f76-bbb3-4ad7b7f716f6', 'Proarc Validation Profile', 'Proarc Validation Profile', current_timestamp, current_timestamp,'2873084d-a73e-40e8-85ed-7d77e13b36bb', true, 
 '<profile xmlns="http://www.arclib.lib.cas.cz/VALIDATION_PROFILE">
 <!-- Kontrola přítomnosti všech složek archivního balíčku -->
   	<rule>
@@ -93,7 +93,7 @@ INSERT INTO public.arclib_validation_profile(id, external_id, name, created, upd
     </rule>
 </profile>');
 
-INSERT INTO public.arclib_sip_profile(id, external_id, name, created, updated, producer_id,  editable, sip_metadata_path_regex, authorial_id_file_path_regex, authorial_id_xpath, xsl)
+INSERT INTO arclib_sip_profile(id, external_id, name, created, updated, producer_id,  editable, sip_metadata_path_regex, authorial_id_file_path_regex, authorial_id_xpath, xsl)
 VALUES ('240fee5b-04da-47d2-9064-5515fa97fd4f', 'Proarc SIP Profile', 'Proarc SIP Profile', current_timestamp, current_timestamp, '2873084d-a73e-40e8-85ed-7d77e13b36bb', true, '[^\/]+\/data/NDK/.*/[mets|METS].*\.xml', '[^\/]+\/data/NDK/.*/[mets|METS].*\.xml', 
 'if (/mets/@TYPE = ''Monograph'') then  	if(/mets/dmdSec[starts-with(@ID,''MODSMD_VOLUME'')]//identifier[@type=''uuid'']/text()) 		then /mets/dmdSec[starts-with(@ID,''MODSMD_VOLUME'')]//identifier[@type=''uuid'']/text() 	else 		/mets/dmdSec[starts-with(@ID,''MODSMD_SUPPL'')]//identifier[@type=''uuid'']/text() else 	if(/mets/@TYPE = ''Periodical'') then 		if(/mets/dmdSec[starts-with(@ID,''MODSMD_ISSUE'')]//identifier[@type=''uuid'']/text()) 			then /mets/dmdSec[starts-with(@ID,''MODSMD_ISSUE'')]//identifier[@type=''uuid'']/text() 		else 			/mets/dmdSec[starts-with(@ID,''MODSMD_SUPPL'')]//identifier[@type=''uuid'']/text() 	else 		null',
 '<xsl:stylesheet version="2.0"
@@ -413,5 +413,5 @@ VALUES ('240fee5b-04da-47d2-9064-5515fa97fd4f', 'Proarc SIP Profile', 'Proarc SI
     </xsl:template>
 </xsl:stylesheet>');
 
-INSERT INTO public.arclib_producer_profile(id, external_id, name, created, updated, debugging_mode_active, producer_id, validation_profile_id, sip_profile_id, workflow_definition_id, workflow_config)
+INSERT INTO arclib_producer_profile(id, external_id, name, created, updated, debugging_mode_active, producer_id, validation_profile_id, sip_profile_id, workflow_definition_id, workflow_config)
 VALUES ('3accf530-d9ae-4c0f-ab47-08676103ccee', 'Proarc Producer Profile', 'Proarc Producer Profile', current_timestamp, current_timestamp, true, '2873084d-a73e-40e8-85ed-7d77e13b36bb', 'c426ebb9-0571-4f76-bbb3-4ad7b7f716f6', '240fee5b-04da-47d2-9064-5515fa97fd4f', 'a8bfabaa-fdbc-4467-a215-b20d9146fe81', '{"fixityCheck":{"0":{"methods":"COMMON, BAGIT","continueOnMissingFiles":false,"continueOnUnsupportedChecksumType":false,"continueOnInvalidChecksums":false}},"antivirus":{"0":{"type":"CLAMAV","cmd":{"0":"clamscan","1":"-r"},"infectedSipAction":"QUARANTINE"}},"formatIdentification":{"0":{"type":"DROID","pathsAndFormats":{}}}}');
