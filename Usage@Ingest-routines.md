@@ -6,7 +6,7 @@ Ingest routines are the second way to ingest SIPs next to the direct ingestion o
 | -------- | -------- |
 | **Name** | name of the ingest routine|
 | **Producer profile** | producer profile to be used in the ingest process |
-| **Tranfsfer area path** | file path to a folder which the ingest routine will be scanning for an occurrence of new data to be ingested, this path is relative to the path of the [transfer area](administration-of-running-system) of the producer |
+| **Tranfsfer area path** | file path to a folder which the ingest routine will be scanning for an occurrence of new data to be ingested, this path is relative to the path of the transfer area of the producer. See [Transfer area](administration-of-running-system) documentation for more information about it. |
 | **CRON expression** | CRON expression specifying when the batch ingestion should be triggered, expression must consist of six fields: https://riptutorial.com/spring/example/21209/cron-expression |
 | **Workflow configuration** | JSON configuration of the ingest workflow |
 | **Active** | boolean value, if it is set to true, the ingest routine is activated, otherwise deactivated |
