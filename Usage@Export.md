@@ -21,4 +21,4 @@ There are five **export scopes**:
 **Generating info file**:
 * When exporting data user can opt in to generate an *ARCLib_export_info.csv* for every exported DIP. The file currently contains only UUID of the related Authorial package which may be used for [Explicit linkage during ingest](ingest-workflow#explicit-linkage).
 
-**Note that data of ingests ingested in debug mode are not exported.**
+**Note that AIP XML and data of ingests ingested in debug mode are not exported.**
