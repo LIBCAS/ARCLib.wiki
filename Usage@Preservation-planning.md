@@ -24,7 +24,7 @@ Users with appropriate permission are able to edit all the attributes, except th
 
 ## Formats
 
-Format library can be updated manually using **Update formats using PRONOM** action from **Formats list** page, or automatically by CRON defined in [application.yml](system-setup#pronom).
+Format library can be updated manually using **Update formats using PRONOM** action from **Formats list** page, or automatically by CRON defined in [Pronom section of the application.yml](system-setup#pronom).
 
 ### Formats list
 This page lists all available file formats managed in ARCLib. The table allows sorting and filtering using the following attributes:
