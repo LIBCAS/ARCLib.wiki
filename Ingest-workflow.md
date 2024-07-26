@@ -137,7 +137,7 @@ The generated ARCLibXML is validated using **ARCLibXmlValidator**. Validation pr
 ### Archival storage
 
 This task stores AIP to archival storage. The archival storage is accessed using *REST interface* and depending on the level of versioning of SIP it is differentiated between calling the endpoint for *XML update* and the endpoint for *storing of AIP*. When [debug mode](usage@debug-mode) is active, an internal *debugging version of archival storage* is used instead of the real archival storage. 
-If the Archival Storage is unreachable or returns non-standard result then ARCLib tries to repeat the task. The count of attempts and interval between atempts is [configurable](system-setup#other-parameters.
+If the Archival Storage is unreachable or returns non-standard result then ARCLib tries to repeat the task. The count of attempts and interval between atempts is [configurable](system-setup#other-parameters).
 
 ### Storage success verifier
 This task verifies that archival storage has succeeded to persist the SIP (or to update the XML respectively).
