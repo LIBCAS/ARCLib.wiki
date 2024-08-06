@@ -222,7 +222,11 @@ During startup the system performs the following actions:
 
 ### Sample data
 
-If you want to run the sample ingest described in [Instructions for sample ingest](instructions-for-sample-ingest), you should also insert the [test profiles](https://github.com/LIBCAS/ARCLib/tree/master/system/src/test/resources/sql/sampleProfiles.sql) and initialize the format library. You can use the [format library init script](https://github.com/LIBCAS/ARCLib/tree/master/system/src/test/resources/sql/formatLibraryInit.sql) also in production just to set system faster - otherwise you will have to download the whole library (Preservation Planning GUI) - if you use the init script, then you only need to download the latest updates.
+If you want to run the sample ingest described in [Instructions for sample ingest](instructions-for-sample-ingest), you should also insert the [test profiles](https://github.com/LIBCAS/ARCLib/tree/master/system/src/test/resources/sql/sampleProfiles.sql) and assign the inserted producer to the user running the ingest (Users section in ARCLib UI).
+
+You should also initialize the format library. You can use the [format library init script](https://github.com/LIBCAS/ARCLib/tree/master/system/src/test/resources/sql/formatLibraryInit.sql) also in production just to set system faster - otherwise you will have to download the whole library (Preservation Planning GUI) - if you use the init script, then you only need to download the latest updates.
+
+After these steps you should fire reindex of the core and format library in Index section of ARCLib UI.
 
 ### Creating root superadmin user
 
@@ -306,7 +310,7 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 - fileStorage: `fileStorage` - this is the transfer area for storing of SIP package before the ingestion<br>
 
 **spring.servlet.multipart**
-- location: `${user.dir}/multipart_tmp` - directory used by spring as temporary storage for uploaded files
+- location: `${user.dir}/multipart_tmp` - directory used by spring as temporary storage for uploaded files - must be fully accessible by user running the ARCLib service
 
 ### ARCLibXml validation
 **arclib.arclibXmlValidator**<br>
