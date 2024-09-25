@@ -252,16 +252,17 @@ The file is packed in the .jar file. You can overwrite those value you want by c
 
 ### Database
 **spring.datasource**
-- url: `DB URL`<br>
+- jdbcUrl: `JDBC URL`<br>
 - username: `DB user`<br>
 - password: `DB password`<br>
 
-**liquibase**
-- url: `DB URL`<br>
-
 ### Solr
 **solr**
-- endpoint: `http://localhost:8983/solr`<br>sta
+- endpoint: `http://localhost:8983/solr`<br>
+
+**spring**
+- spring-arclib-xml-datasource.url: `JDBC URL of arclibXmlC collection.. e.g. jdbc:solr://localhost:9983/?collection=arclibXmlC`
+
 ### Archival storage
  **archivalStorage**
 - api: `http://localhost:8081/api`
@@ -281,7 +282,6 @@ The file is packed in the .jar file. You can overwrite those value you want by c
 
 **mail.sender**
 - email: `email`<br>
-- name: `Aplikace ARCLib`
 
 ### Security
 **security.basic**
@@ -291,8 +291,11 @@ The file is packed in the .jar file. You can overwrite those value you want by c
 - expiration: `900000` - expiration time in secones for the JWT token
 - secret: `somestring` - secret key used in JWT token
 
+**security.local**
+- enabled: true - enables local authentication, passwords stored in DB
+
 **security.ldap**
-- enabled: `true`
+- enabled: `false` - enables LDAP authentication
 - server: `ldap://x.x.x.x:port`
 - startTls: `true` - whether the starttls encription is used
 - bind.dn: `cn=systemAccountUsername,dc=libj,dc=cas,dc=cz` - dn used by arclib system to search through the LDAP server for users when they logs in
@@ -308,16 +311,10 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 - workspace: `workspace`<br>
 - quarantine: `workspace/quarantine`<br>
 - fileStorage: `fileStorage` - this is the transfer area for storing of SIP package before the ingestion<br>
+- reports: `exportedReports` - path of reports stored in file system<br>
 
 **spring.servlet.multipart**
 - location: `${user.dir}/multipart_tmp` - directory used by spring as temporary storage for uploaded files - must be fully accessible by user running the ARCLib service
-
-### ARCLibXml validation
-**arclib.arclibXmlValidator**<br>
-- pathToAipId: `/mets/@OBJID`<br>
-- pathToAuthorialId: `/mets/metsHdr/altRecordID[@TYPE='original SIP identifier']`<br>
-- pathToSipVersionNumber: `/mets/amdSec/digiprovMD[@ID='ARCLIB_SIP_INFO']/mdWrap/xmlData/sipInfo/sipVersionNumber`<br>
-- pathToPhysicalVersionOf: `/mets/amdSec/digiprovMD[@ID='ARCLIB_SIP_INFO']/mdWrap/xmlData/sipInfo/sipVersionOf`<br>
 
 ### Paths to the XML schemas
 **arclib**
@@ -349,7 +346,8 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 **formatLibrary**
 - formatDetailListUrl: `http://www.nationalarchives.gov.uk/PRONOM/Format/proFormatDetailListAction.aspx` - URL to fetch PRONOM format detail
 - formatListUrl: `http://www.nationalarchives.gov.uk/PRONOM/Format/proFormatListAction.aspx` - URL to fetch PRONOM list of formats
-- formatLibraryUpdateCron: `0 0 0 1 * ?` - periodicity of scheduled updates from PRONOM
+- scheduleUpdate: false - turns off/on scheduled updates
+- updateCron: `0 0 0 1 * ?` - periodicity of scheduled updates from PRONOM
 
 ### Camunda
 **camunda.bpm.job-execution**
@@ -361,6 +359,7 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 **logging**
 - path: `../logs` - path to the folder containing logs
 - level.* - allows specification of logger levels of any class or package, e.g. *logging.level.org.apache.solr: WARN*
+
 ### Other parameters
 **arclib**
 - arclibXmlIndexConfig: `classpath:index/arclibXmlIndexConfig.csv` - config file used during indexation <br>
@@ -375,7 +374,13 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 - externalProcess.timeout.sigterm: `7200` - timeout (in seconds) for any external process run by the application, e.g. ClamAV, Droid.. if this timeout is reached and process is still runing, termination signal is fired
 - externalProcess.timeout.sigkill: `1800` - timeout (in seconds) to wait for the process to gracefully shut down after receiving termination signal.. if this timeout is reached and process is still runing, kill signal is fired
 
-# Tests
+
+# ~~Tests~~
+
+**Tests wiki section is obsolete**
+
+----------------------------------------
+
 Tests uses **system/src/test/resources/application.properties** file as the configuration file for the test environment. Specified properties overwrites the properties listed in *system/src/main/resources/application.yml*. 
 
 Tests requires Solr instance running in cloud mode with 2 additional collections. Names of the required test collections are specified in application.properties file:
