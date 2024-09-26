@@ -14,7 +14,7 @@ root@arclib:~# aptitude install git`
 
 ## Java
 
-Java 11 is required. Maven is required. Java 11 is default in Debian 10. 
+Java 17 is required. Maven is required. Java 11 is default in Debian 10. 
 
 ```console
 root@arclib:~# aptitude install default-jdk
@@ -219,11 +219,12 @@ exit
 
 ## Solr set up
 
-Download [conffig sets](https://drive.google.com/file/d/1lK573qxM9GL2alARYpml2cOktmtAohyM/view?usp=sharing), copy the zip file to _/opt_ and unpack it and create sets in Solr:
+main/resources/
+
+Download [config sets](https://github.com/LIBCAS/ARCLib/tree/master/system/src/main/resources/index/config) to _/opt_ and create sets in Solr:
 
 ```console
 root@arclib:~# cd /opt
-root@arclib:~# unzip configsets.zip
 root@arclib:~# cp -va arclib-arclibXmlC-schema/ arclib-managed/ /opt/solr/server/solr/configsets/
 root@arclib:~# export SOLR_BIN=/opt/solr/bin/solr
 root@arclib:~# $SOLR_BIN delete -c arclibDomainC && $SOLR_BIN delete -c formatC && $SOLR_BIN delete -c formatDefinitionC && $SOLR_BIN delete -c ingestIssueC && $SOLR_BIN delete -c arclibXmlC

@@ -14,19 +14,21 @@
 
 ## Roles
 Role is esentially an editable named group of permissions used to link permissions with users. Every user can have multiple roles. ARCLib comes with 5 default roles: superadmin, admin, analyst, archivist and deletion acknowledgement. See [Authorization sheet](https://docs.google.com/spreadsheets/d/16FW0v0bFdKAKw-tj6iYrAA56Zer325RHrecuvh1lnWI/edit?usp=sharing) for mapping of GUI sections, API endpoints and required permissions and roles.
+
 ## Adding new user
 
 New ARCLib user can be added in two ways:
 
-Login first:
+Login first: **only if LDAP authentication is enabled**:
 1) Responsible person creates LDAP account on a LDAP server connected to ARCLib*
 2) User logs in (with the username/password obtained from LDAP admin) and see an information that he/she has to wait for ARCLib admin to assign him/her with permissions
 3) All ARCLib users with SUPER_ADMIN_PRIVILEGE permission are notified by email
 4) Any of notified users find the new user in the ARCLib GUI and assign him/her with roles
 
 Create user first:
-1) (or 2.) New user is created by user with appropriate permission in the User section of ARCLib GUI. Creating user can also assign roles to the created user straight away. The username filled when creating the user must match the username/id under which the user is looked up in the LDAP (see LDAP section of application.yml file: https://github.com/LIBCAS/ARCLib/wiki/Custom-settings).
-2) (or 1.) Responsible person creates LDAP account on LDAP server connected to ARCLib*
-3) User logs in
+1) New user is created by user with appropriate permission in the User section of ARCLib GUI. Creating user can also assign roles to the created user straight away. 
+2) User logs in
 
-*The domain name must match the pattern of the organisation running the ARCLib instance. The pattern is configured in LDAP section of the application.yml file: https://github.com/LIBCAS/ARCLib/wiki/Custom-settings
+**If LDAP authentication is enabled**
+The domain name must match the pattern of the organisation running the ARCLib instance. The pattern is configured in [LDAP section of application.yml file](system-setup#custom-settings)
+In case of "Create first" the username filled when creating the user must match the username/id under which the user is looked up in the LDAP [see LDAP section of application.yml file](system-setup#custom-settings)

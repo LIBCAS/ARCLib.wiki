@@ -44,7 +44,7 @@
 # Dependencies
 
 ## Java
-* Java 11 OpenJDK
+* Java 17 OpenJDK
 
 ## Database
 * download and install **PostgreSQL** (latest should be OK, 10.5 is guaranteed)
@@ -77,6 +77,8 @@
 In order to use all features of the system, the Solr should run in a cloud mode. Use **-c** switch to start Solr in a cloud mode (*solr start -c*). In cloud mode, the embedded Zookeeper instance is automatically started with Solr, by default listening on port 9983. Cloud mode is currently utilized in Report agenda (reports generated from the Solr datasource uses Solr JDBC interface which is available only in a cloud mode). For more details about running SOLR in cloud mode see [SolrCloud](https://lucene.apache.org/solr/guide/8_7/solrcloud.html#solrcloud) and [Getting Started with SolrCloud](https://lucene.apache.org/solr/guide/8_7/getting-started-with-solrcloud.html#getting-started-with-solrcloud).
 
 ## LDAP
+
+LDAP is optional. [See LDAP section of application.yml file](system-setup#custom-settings)
 
 ## Yarn
 
@@ -114,14 +116,16 @@ Sample httpd config:
 ### Configsets and collections
 ARCLib uses several self-managed collections to index DB records and one schema.xml managed collection used for ARCLib XML index.  
 
-Source code contains [schema.xml](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/config/schema.xml) and [solrconfig.xml](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/config/solrconfig.xml) files which are part of the configuration for the _arclibXmlC_ collection (not for the other collections). It is not guaranteed that the _arclib-arclibXmlC-schema_ directory from the [predefined configsets](https://drive.google.com/file/d/1lK573qxM9GL2alARYpml2cOktmtAohyM/view?usp=sharing) will contain these two files in their latest revision. Always run the run the [arclibXmlC schema update process](#arclibxmlc-schema-update-process) right after the initial [collections creation](#creating-the-collections).  
+Configuration is provided as [predefined configsets](https://github.com/LIBCAS/ARCLib/tree/master/system/src/main/resources/index/config)
 
-The _arclib-managed_ configset folder is considered to be up to date, as it is close to the default config and all collections initialized from this configset run in _managed_ mode, which means their schema is updated automatically when Solr consumes document with new attributes.
+Contents of _arclib-arclibXmlC-schema_ folder may change during development, see [arclibXmlC schema update process](#arclibxmlc-schema-update-process) on how to update the schema in Solr.
+
+The _arclib-managed_ configset folder is considered to be up to date with recommended Solr major version, as it is close to the default config of that major version and all collections initialized from this configset run in _managed_ mode, which means their schema is updated automatically when Solr consumes document with new attributes.
 
 If any of the collection break, you can always start from scratch and then reindex the data from their primary datasource using the [Index section](usage@index) in ARCLib GUI.
 
 ### Creating the collections
-**NOTE:** This guide assumes that the SOLR instance is installed as a system service named `solr` with work dir at `/var/solr` and there is a privileged user account for SOLR. Also the configset directory located in solr/server/solr should contain [predefined configsets](https://drive.google.com/file/d/1lK573qxM9GL2alARYpml2cOktmtAohyM/view?usp=sharing)
+**NOTE:** This guide assumes that the SOLR instance is installed as a system service named `solr` with work dir at `/var/solr` and there is a privileged user account for SOLR. Also the configset directory located in solr/server/solr should contain [predefined configsets](https://github.com/LIBCAS/ARCLib/tree/master/system/src/main/resources/index/config)
 
 ```
 sudo su solr
@@ -136,10 +140,10 @@ solr create -c formatDefinitionC -d arclib-managed
 solr create -c ingestIssueC -d arclib-managed
 solr create -c arclibXmlC -d arclib-arclibXmlC-schema
 ```
-
+ARCLib/blob/master/system/src/main/resources/index/config/arclib-arclibXmlC-schema/conf/
 ### arclibXmlC schema update process
 
-Once the index [schema](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/config/schema.xml) or [config](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/config/solrconfig.xml) of ARCLib XML changes, the changes must be uploaded to Solr, for example using the process bellow.
+Once the index [schema](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/config/arclib-arclibXmlC-schema/conf/schema.xml) or [config](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/config/arclib-arclibXmlC-schema/conf/solrconfig.xml) of ARCLib XML changes, the changes must be uploaded to Solr, for example using the process bellow.
 
  * update the schema.xml and sorconfig.xml in the configset folder (arclib-arclibXmlC-schema)
  * `/opt/solr/server/scripts/cloud-scripts/zkcli.sh -cmd upconfig -zkhost localhost:9983 -collection arclibXmlC -confname arclibXmlC -confdir /opt/solr/server/solr/configsets/arclib-arclibXmlC-schema/conf`
@@ -222,24 +226,27 @@ During startup the system performs the following actions:
 
 ### Sample data
 
-If you want to run the sample ingest described in [Instructions for sample ingest](instructions-for-sample-ingest), you should also insert the [test profiles](https://github.com/LIBCAS/ARCLib/tree/master/system/src/test/resources/sql/sampleProfiles.sql) and assign the inserted producer to the user running the ingest (Users section in ARCLib UI).
+If you want to run the sample ingest described in [Instructions for sample ingest](instructions-for-sample-ingest), you should also insert the [test profiles](https://github.com/LIBCAS/ARCLib/tree/master/system/src/main/resources/sql/sampleProfiles.sql) and assign the inserted producer to the user running the ingest (Users section in ARCLib UI).
 
-You should also initialize the format library. You can use the [format library init script](https://github.com/LIBCAS/ARCLib/tree/master/system/src/test/resources/sql/formatLibraryInit.sql) also in production just to set system faster - otherwise you will have to download the whole library (Preservation Planning GUI) - if you use the init script, then you only need to download the latest updates.
+You should also initialize the format library. You can use the [format library init script](https://github.com/LIBCAS/ARCLib/tree/master/system/src/main/resources/sql/formatLibraryInit.sql) also in production just to set system faster - otherwise you will have to download the whole library (Preservation Planning GUI) - if you use the init script, then you only need to download the latest updates.
 
 After these steps you should fire reindex of the core and format library in Index section of ARCLib UI.
 
 ### Creating root superadmin user
 
-1) Create the account in LDAP.
+* Replace 'admin' in below SQL with you LDAP username if using LDAP authentication.
+* Set producer_id to null in below SQL if you have not imported Sample data as described above this section.
+* If using LDAP auth login password is your LDAP password, otherwise password of user imported by below SQL is 'admin'.
 
-2) Log in with your credentials in ARCLib GUI (there is no need to register, ARCLib user is created automatically).
+```sql
+INSERT INTO arclib_user
+(id, username, created, updated, producer_id, "password")
+VALUES('962d8cb6-556a-4396-9c4a-2af00c3a17b9', 'admin', NOW(),  NOW(), 'aa7ddcc5-5b81-4747-bfeb-1850d952a359',  '$2a$10$1dHqt7rZG6a7MHi1j5nH1uhlPG8/gORfl8HrVf3Tg0bxFFXi76nnC');
 
-3) Assign yourself a superadmin role in DB calling this insert script (replace _user_id_ with ID of the user you find in the _arclib_user_ table, the ID can be also found in the system log):
-
+INSERT INTO arclib_assigned_user_role
+(arclib_user_id, arclib_role_id)
+VALUES('962d8cb6-556a-4396-9c4a-2af00c3a17b9', 'b7a43ad5-883f-4741-948b-08678fa38604');
 ```
-INSERT INTO arclib_assigned_user_role (arclib_user_id, arclib_role_id) VALUES('user_id', 'b7a43ad5-883f-4741-948b-08678fa38604');
-```
-4) Log out and log in the ARCLib GUI again.
 
 ## Initializing file format index
 When deploying the application for the first time, the file format database should be updated. Admin can do that in Formats section of the GUI.

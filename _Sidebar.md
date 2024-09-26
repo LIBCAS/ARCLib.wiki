@@ -3,6 +3,7 @@
 [The Ingest - Archival Process](ingest-workflow)  
 [Instructions for Sample Ingest](instructions-for-sample-ingest)  
 [Predefined Profiles](predefined-profiles)  
+[Docker](docker)  
 [Reindex and Reingest (upgrading ARCLib or its profiles)](reindex-and-reingest)
 
 ---
