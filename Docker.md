@@ -1,5 +1,3 @@
-* Docker
-
 For quick familiarization with the application or testing, you can use the ready-made Docker Compose project.
 
 ## First run
