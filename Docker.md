@@ -30,7 +30,7 @@ docker-compose start arclib-be
 * The status of the import can be monitored in the log of the **arclib-be** container.
 * Importing the format library can take tens of minutes, so we recommend not deleting the Solr volume afterwards.
 * After the import is complete, the ARCLib UI is available at: http://localhost:8000 , username: **admin**, password: **admin**
-* After logging in, you can try ingest according to the instructions [here] (instructions-for-sample-ingest) without having to manually import any other data.
+* After logging in, you can try ingest according to the instructions [here](instructions-for-sample-ingest) without having to manually import any other data.
 * Debug mode on the sample Producer Profile is by default turned off in Docker so the data of successful ingests is therefore written to the Archival Storage container.
 
 ## More information
