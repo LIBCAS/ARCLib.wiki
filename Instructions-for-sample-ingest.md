@@ -10,6 +10,7 @@ This process requires DB to be filled with sample data, see [this](system-setup#
 
 ```json
 {
+  "continueOnDuplicateSip": true,
   "fixityCheck": {
     "0": {
       "methods": "METS, COMMON",
