@@ -47,7 +47,7 @@
 * Java 17 OpenJDK
 
 ## Database
-* download and install **PostgreSQL** (latest should be OK, 10.5 is guaranteed)
+* download and install **PostgreSQL** 15 or later
 * create user with password, (our test instance uses `arclib`:`vuji61oilo`)
 * create database with the created user as the owner
 

@@ -23,7 +23,7 @@ root@arclib:~# aptitude install maven`
 
 ## Database
 
-PostgreSQL is required, default (version 11) works properly. 
+PostgreSQL is required, default (version 15) works properly. 
 
 ```console
 root@arclib:~# aptitude install postgresql
