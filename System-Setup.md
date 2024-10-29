@@ -68,8 +68,7 @@
 
 ## Solr
 
-* [download](https://archive.apache.org/dist/lucene/solr/8.7.0/) and install **Solr 8.7.0**
-* [mitigate the log4j security vulnerability](https://solr.apache.org/security.html#apache-solr-affected-by-apache-log4j-cve-2021-44228) if needed
+* [download](https://archive.apache.org/dist/solr/solr/9.7.0/) and install **Solr 9.7.0**
 * add **solr** command to the PATH variables
 * port **8983** should be available for Solr
 * see the GUI of the running instance of Solr: *host:***8983/**
@@ -131,22 +130,20 @@ If any of the collection break, you can always start from scratch and then reind
 sudo su solr
 solr delete -c arclibDomainC
 solr delete -c formatC
-solr delete -c formatDefinitionC
 solr delete -c ingestIssueC
 solr delete -c arclibXmlC
 solr create -c arclibDomainC -d arclib-managed
 solr create -c formatC -d arclib-managed
-solr create -c formatDefinitionC -d arclib-managed
 solr create -c ingestIssueC -d arclib-managed
 solr create -c arclibXmlC -d arclib-arclibXmlC-schema
 ```
-ARCLib/blob/master/system/src/main/resources/index/config/arclib-arclibXmlC-schema/conf/
+
 ### arclibXmlC schema update process
 
 Once the index [schema](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/config/arclib-arclibXmlC-schema/conf/schema.xml) or [config](https://github.com/LIBCAS/ARCLib/blob/master/system/src/main/resources/index/config/arclib-arclibXmlC-schema/conf/solrconfig.xml) of ARCLib XML changes, the changes must be uploaded to Solr, for example using the process bellow.
 
  * update the schema.xml and sorconfig.xml in the configset folder (arclib-arclibXmlC-schema)
- * `/opt/solr/server/scripts/cloud-scripts/zkcli.sh -cmd upconfig -zkhost localhost:9983 -collection arclibXmlC -confname arclibXmlC -confdir /opt/solr/server/solr/configsets/arclib-arclibXmlC-schema/conf`
+ * `solr zk -cmd upconfig -n arclibXmlC -d /opt/solr/server/solr/configsets/arclib-arclibXmlC-schema/conf -z localhost:9983 -collection arclibXmlC`
  * curl --location --request POST 'http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC'
 
 ## Prepare ARCLib service

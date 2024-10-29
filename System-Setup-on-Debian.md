@@ -50,15 +50,15 @@ root@arclib:~# cd /opt && ln -s droid-6.5/ droid && ln -s /opt/droid/droid.sh /u
 
 ## Solr
  
-ARClib required Solr 7.7.3, will be installed manually:
+ARClib required Solr 9.7.0, will be installed manually:
 
 ```console
 root@arclib:~# cd /opt
-root@arclib:~# wget https://archive.apache.org/dist/lucene/solr/7.7.3/solr-7.7.3.tgz
-root@arclib:~# tar -xvf solr-7.7.3.tgz
+root@arclib:~# wget https://archive.apache.org/dist/solr/solr/9.7.0/solr-9.7.0.tgz
+root@arclib:~# tar -xvf solr-9.7.0.tgz
 root@arclib:~# adduser solr
-root@arclib:~# chown -R solr:solr solr-7.7.3
-root@arclib:~# ln -s solr-7.7.3 solr
+root@arclib:~# chown -R solr:solr solr-9.7.0
+root@arclib:~# ln -s solr-9.7.0 solr
 root@arclib:~# usermod -d /opt/solr/server/solr solr
 ```
 
@@ -75,7 +75,7 @@ The Solr server is then started in a cloud mode.
 
 ## LDAP
 
-Users (including administrator) must be stored in LDAP. If you don't have LDAP server, you need to install and set up local one:
+Users (including administrator) might be stored in LDAP or in local database. If you choose LDAP and you don't have LDAP server, you need to install and set up local one:
 
 ```console
 root@arclib:~# aptitude install slapd ldap-utils
@@ -227,9 +227,9 @@ Download [config sets](https://github.com/LIBCAS/ARCLib/tree/master/system/src/m
 root@arclib:~# cd /opt
 root@arclib:~# cp -va arclib-arclibXmlC-schema/ arclib-managed/ /opt/solr/server/solr/configsets/
 root@arclib:~# export SOLR_BIN=/opt/solr/bin/solr
-root@arclib:~# $SOLR_BIN delete -c arclibDomainC && $SOLR_BIN delete -c formatC && $SOLR_BIN delete -c formatDefinitionC && $SOLR_BIN delete -c ingestIssueC && $SOLR_BIN delete -c arclibXmlC
-root@arclib:~# $SOLR_BIN create -c arclibDomainC -d arclib-managed && $SOLR_BIN create -c formatC -d arclib-managed && $SOLR_BIN create -c formatDefinitionC -d arclib-managed && $SOLR_BIN create -c ingestIssueC -d arclib-managed && $SOLR_BIN create -c arclibXmlC -d arclib-arclibXmlC-schema
-root@arclib:~# /opt/solr/server/scripts/cloud-scripts/zkcli.sh -cmd upconfig -zkhost localhost:9983 -collection arclibXmlC -confname root@arclib:~# arclibXmlC -confdir /opt/solr/server/solr/configsets/arclib-arclibXmlC-schema/conf
+root@arclib:~# $SOLR_BIN delete -c arclibDomainC && $SOLR_BIN delete -c formatC && $SOLR_BIN delete -c ingestIssueC && $SOLR_BIN delete -c arclibXmlC
+root@arclib:~# $SOLR_BIN create -c arclibDomainC -d arclib-managed && $SOLR_BIN create -c formatC -d arclib-managed && $SOLR_BIN create -c ingestIssueC -d arclib-managed && $SOLR_BIN create -c arclibXmlC -d arclib-arclibXmlC-schema
+root@arclib:~# $SOLR_BIN zk -cmd upconfig -n arclibXmlC -d /opt/solr/server/solr/configsets/arclib-arclibXmlC-schema/conf -z localhost:9983 -collection arclibXmlC
 root@arclib:~# curl 'http://localhost:8983/solr/admin/collections?action=RELOAD&name=arclibXmlC'
 ```
 ## Arclib build and install
