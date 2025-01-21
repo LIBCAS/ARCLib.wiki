@@ -310,6 +310,13 @@ The file is packed in the .jar file. You can overwrite those value you want by c
 
 Example: User logs in with username *bob*. ARCLib system logs in to the LDAP server with system account and searches at `ou=users,ou=Archive,o=KNAV,dc=libj,dc=cas,dc=cz` for an entry with `cn`=*bob*. Full bob's LDAP dn is: *cn=bob,ou=users,ou=Archive,o=KNAV,dc=libj,dc=cas,dc=cz*
 
+### Reingest
+**arclib.reingest**
+- transferAreaKeepFreeMb: `workspace` - minimum space to leave free in transfer area by the reingest<br>
+- workspaceKeepFreeMb: `workspace/quarantine` - minimum space to leave free in workspace by the reingest<br>
+- sharedStorage: `true` - true if workspace and transfer area shares space (on the disk)<br>
+- exportCron: `"0 * * ? * *"` - period of the reingest job<br>
+
 ### Paths to folders
 **arclib.path**
 - workspace: `workspace`<br>
