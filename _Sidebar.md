@@ -17,6 +17,7 @@
 * [Administration of running system](administration-of-running-system)
 * [ARCLib XML Index Config](https://docs.google.com/spreadsheets/d/1TfwzMOECJiH_KqRglFEMC3ZYJ2C7dTx8NiSDvRw8J4s/edit?usp=sharing)
 * [Usage@Index](usage@index)
+* [Usage@Reingest](usage@reingest)
 ## Managing Producers, Users and Roles
 * [Usage@Producers](usage@producers)
 * [Usage@Users](usage@users)

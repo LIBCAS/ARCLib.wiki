@@ -73,7 +73,7 @@ If the JSON config of the ingest workflow has *deletePreviousSipVersion* option 
 Explicit linkage may apply if the *ARCLib_export_info.csv* file is present in the SIP root. The file is parsed and deleted during preprocessing and if it contained the *authorial_package_uuid property* property, then Authorial package with corresponding uuid is linked.
 * if the file is found but property is not included, implicit linkage is applied
 * if the property is included but the authorial package with provided uuid is not found, process fails
-* explicit linkage always results in SIP versioning
+* explicit linkage always results in SIP versioning (since precnce of ARCLib_export_info.csv in the SIP ZIP implies that checksum of the SIP ZIP != checksum of the AIP ZIP)
 
 Even if explicit linkage is applied, the incoming SIP is still scanned for the authorial ID. If the authorial ID is found on the configured path and it differs from the one recorder in DB, then authorial ID of the linked authorial package is updated at the end of the ingest.
 
