@@ -132,10 +132,10 @@ solr delete -c arclibDomainC
 solr delete -c formatC
 solr delete -c ingestIssueC
 solr delete -c arclibXmlC
-solr create -c arclibDomainC -d arclib-managed
-solr create -c formatC -d arclib-managed
-solr create -c ingestIssueC -d arclib-managed
-solr create -c arclibXmlC -d arclib-arclibXmlC-schema
+solr create -c arclibDomainC -d solr/server/solr/configsets/arclib-managed
+solr create -c formatC -d solr/server/solr/configsets/arclib-managed
+solr create -c ingestIssueC -d solr/server/solr/configsets/arclib-managed
+solr create -c arclibXmlC -d solr/server/solr/configsets/arclib-arclibXmlC-schema
 ```
 
 ### arclibXmlC schema update process
