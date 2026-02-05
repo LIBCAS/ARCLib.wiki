@@ -312,8 +312,8 @@ Example: User logs in with username *bob*. ARCLib system logs in to the LDAP ser
 
 ### Reingest
 **arclib.reingest**
-- transferAreaKeepFreeMb: `workspace` - minimum space to leave free in transfer area by the reingest<br>
-- workspaceKeepFreeMb: `workspace/quarantine` - minimum space to leave free in workspace by the reingest<br>
+- transferAreaKeepFreeMb: `3000` - minimum space to leave free in transfer area by the reingest<br>
+- workspaceKeepFreeMb: `3000` - minimum space to leave free in workspace by the reingest<br>
 - sharedStorage: `true` - true if workspace and transfer area shares space (on the disk)<br>
 - exportCron: `"0 * * ? * *"` - period of the reingest job<br>
 
