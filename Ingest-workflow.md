@@ -347,7 +347,6 @@ Documentation of all config options follows:
 | `/sipmerger/reduce/regexes` | list of regular expressions specifying which files/folders of the previous SIP version should be deleted/kept | - |
 | `/sipmerger/reduce/mode` | file paths to files and respective predefined formats | one of `KEEP`, `DELETE` |
 
-There is currently no configurable option for the SIP merger task.
 ## Format identifier
 | JSON path | Description | Supported values |
 | --------- |-------------| -----------------|
